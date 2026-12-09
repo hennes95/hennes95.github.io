@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hannes Maurer · Product designer</title>
 <meta name="description" content="Hannes Maurer, product designer: I discover the problem behind the problem and build 0→1 products that solve it.">
 
@@ -119,16 +119,28 @@ em.s{font-family:"New York",ui-serif,"Instrument Serif",Georgia,serif;font-style
 html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}section[id],article[id]{scroll-margin-top:64px}
 @media (min-width:761px) and (max-width:1439px){[style*="font-size:44px;line-height:50px"]{font-size:clamp(30px,3.05vw,44px)!important;line-height:1.14!important}[style*="font-size:clamp(40px,4.6vw,64px)"]{font-size:clamp(46px,4.6vw,64px)!important}}
 @media (min-width:761px) and (max-width:1279px){[style*="max-width:1200px"],[style*="max-width:1184px"],[style*="max-width: 1200px"]{margin-left:24px!important;margin-right:24px!important}}
-#abar{display:none}
+#abar{display:none}.mnav-btn,#mnav{display:none}
 @media (max-width:760px){
  #abar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#F6F6F3;border-top:1px solid #DDDDDA;transform:translateY(0);transition:transform .35s cubic-bezier(.2,.8,.2,1),background-color .4s,border-color .4s}
  #abar .ab-in,#abar .ab-s,#abar .ab-main{transition:background-color .4s,color .4s,border-color .4s}
- #abar .ab-in{margin:0 12px;border-left:1px solid #DDDDDA;border-right:1px solid #DDDDDA;height:56px;display:flex}
- #abar .ab-s{width:56px;display:flex;align-items:center;justify-content:center;border-right:1px solid #DDDDDA;color:#121212}
- #abar .ab-main{flex:1;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#121212;color:#F6F6F3;font:600 15px/22px -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;text-decoration:none}
+ #abar .ab-in{margin:0;height:calc(56px + max(env(safe-area-inset-bottom),12px));display:flex;align-items:stretch}
+ #abar .ab-s{width:64px;display:flex;align-items:flex-start;justify-content:center;padding-top:17px;box-sizing:border-box;border-right:1px solid #DDDDDA;color:#121212}
+ #abar .ab-main{flex:1;display:flex;align-items:flex-start;justify-content:space-between;padding:17px 20px 0;background:#121212;color:#F6F6F3;font:600 15px/22px -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;text-decoration:none}
  #abar.inv{background:#121212;border-color:#33342F}#abar.inv .ab-in,#abar.inv .ab-s{border-color:#33342F}#abar.inv .ab-s{color:#F6F6F3}#abar.inv .ab-main{background:#F6F6F3;color:#121212}
  #toTop{display:none!important}
- body{padding-bottom:57px}
+ .mnav-btn,#mnav{display:flex}#mnav{display:block}
+
+ .mnav-btn{display:flex;align-items:center;justify-content:center;width:64px;align-self:stretch;margin-right:-16px;border:0;border-left:1px solid var(--seam,#DDDDDA);background:none;color:inherit;cursor:pointer;padding:0}
+ .mnav-btn i{display:block;width:20px;height:1.5px;background:currentColor;position:relative;transition:transform .3s,background-color .3s}
+ .mnav-btn i::before,.mnav-btn i::after{content:"";position:absolute;left:0;width:20px;height:1.5px;background:currentColor;transition:transform .3s,top .3s}
+ .mnav-btn i::before{top:-6px}.mnav-btn i::after{top:6px}
+ .mnav-open .mnav-btn i{background:transparent}.mnav-open .mnav-btn i::before{top:0;transform:rotate(45deg)}.mnav-open .mnav-btn i::after{top:0;transform:rotate(-45deg)}
+ #mnav{position:fixed;left:0;right:0;top:64px;z-index:9;border-bottom:1px solid var(--seam,#DDDDDA);transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+ .mnav-open #mnav{opacity:1;transform:none;pointer-events:auto}
+ #mnav a{display:flex;justify-content:space-between;align-items:center;margin:0 12px;padding:18px 16px;border-left:1px solid var(--seam,#DDDDDA);border-right:1px solid var(--seam,#DDDDDA);border-top:1px solid var(--seam,#DDDDDA);font:600 28px/34px -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;letter-spacing:-.7px;text-decoration:none;color:inherit}
+ #mnav a:first-child{border-top:0}
+ #abar .ab-main svg{margin-top:4px}
+ body{padding-bottom:calc(57px + max(env(safe-area-inset-bottom),12px))}
 }</style>
 </head><body>
 <script src="js/pt.js"></script>
@@ -319,6 +331,18 @@ class Component extends DCLogic {
 
 (function(){var r=document.getElementById('dc-root');dcMount(r,Component);r.classList.add('on');})();
 
+
+(function(){var h=document.querySelector('#dc-root header');if(!h)return;var row=h.firstElementChild,nav=row&&row.querySelector('nav');if(!nav)return;
+var b=document.createElement('button');b.className='mnav-btn';b.setAttribute('aria-label','Menu');b.setAttribute('aria-expanded','false');b.innerHTML='<i></i>';row.appendChild(b);
+var p=document.createElement('nav');p.id='mnav';p.setAttribute('aria-label','Sections');
+[].forEach.call(nav.querySelectorAll('a'),function(a){var c=document.createElement('a');c.href=a.getAttribute('href');c.innerHTML=a.textContent+'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3"><path d="M1.5 12H20.2M13 4.8L20.2 12L13 19.2"/></svg>';p.appendChild(c);});
+document.body.appendChild(p);var R=document.documentElement;
+function set(o){R.classList.toggle('mnav-open',o);b.setAttribute('aria-expanded',o?'true':'false');if(o){var cs=getComputedStyle(h);p.style.background=cs.backgroundColor;p.style.color=cs.color;p.style.setProperty('--seam',getComputedStyle(row).borderLeftColor);}}
+b.addEventListener('click',function(e){e.stopPropagation();set(!R.classList.contains('mnav-open'));});
+p.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+document.addEventListener('click',function(e){if(R.classList.contains('mnav-open')&&!p.contains(e.target))set(false);});
+window.addEventListener('scroll',function(){if(R.classList.contains('mnav-open')&&Math.abs(scrollY-(window.__my||scrollY))>40)set(false);},{passive:true});
+b.addEventListener('click',function(){window.__my=scrollY;});})();
 (function(){var b=document.getElementById('abar');if(!b)return;var L=document.getElementById('abLabel'),A=b.querySelector('.ab-main'),Z=window.ABAR_ZONES||[],D={l:L.textContent,h:A.getAttribute('href')};
 function dark(){var y=window.innerHeight-b.offsetHeight-4,L=window.ABAR_BG||[];for(var i=0;i<L.length;i++){var e=document.querySelector(L[i]);if(!e)continue;var r=e.getBoundingClientRect();if(r.top<=y&&r.bottom>=y){var m=getComputedStyle(e).backgroundColor.match(/[\d.]+/g);return !!(m&&(m.length<4||+m[3]!==0)&&(+m[0]+ +m[1]+ +m[2])/3<80);}}return false;}
 function u(){var vh=window.innerHeight,mid=vh*0.5,l=D.l,h=D.h;for(var i=0;i<Z.length;i++){var e=document.querySelector(Z[i][0]);if(!e)continue;var r=e.getBoundingClientRect();if(r.top<mid&&r.bottom>mid){l=Z[i][1];h=Z[i][2];}}if(L.textContent!==l)L.textContent=l;if(A.getAttribute('href')!==h)A.setAttribute('href',h);b.classList.toggle('inv',dark());}
