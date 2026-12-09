@@ -94,7 +94,7 @@ em.s{font-family:"New York",ui-serif,"Instrument Serif",Georgia,serif;font-style
  /* case cards: visual on top, story below; the visual is drawn at desktop size and zoomed */
  [style*="grid-template-rows:340px 280px"],[style*="grid-template-rows:380px 240px"]{grid-template-columns:1fr!important;grid-template-rows:auto auto!important}
  [style*="grid-template-rows:340px 280px"]>div,[style*="grid-template-rows:380px 240px"]>div{grid-column:auto!important;grid-row:auto!important}
- [style*="grid-template-rows:340px 280px"]>div[style*="grid-row:span 2;background"],[style*="grid-template-rows:380px 240px"]>div[style*="grid-row:span 2;background"]{order:2;height:440px}
+ [style*="grid-template-rows:340px 280px"]>div[style*="grid-row:span 2;background"],[style*="grid-template-rows:380px 240px"]>div[style*="grid-row:span 2;background"]{order:2;height:380px}
  [style*="grid-template-rows:340px 280px"]>div[style*="grid-column:span 2"],[style*="grid-template-rows:380px 240px"]>div[style*="grid-column:span 2"],[style*="grid-template-rows:380px 240px"]>div[style*="grid-column: span 2"]{order:1;zoom:.56;height:600px}
  [style*="padding:40px 40px 0"]{padding:24px 16px 0!important}
  [style*="padding:40px 40px 0"] h3{font-size:28px!important;line-height:34px!important;letter-spacing:-.7px!important}
@@ -199,7 +199,7 @@ class Component extends DCLogic {
       for (let r = 0; r < 4; r++) for (let k = 0; k < 3; k++) { const i = r * 3 + k; out[v + 'T' + i] = on ? 'rotateY(180deg)' : 'rotateY(0deg)'; out[v + 'D' + i] = (on ? k * 70 + r * 50 : (2 - k) * 45 + (3 - r) * 35) + 'ms'; }
       out[v + 'In'] = () => { if (hov()) this.setState({ [v]: true }); };
       out[v + 'Out'] = () => { if (hov()) this.setState({ [v]: false }); };
-      out[v + 'Tap'] = (ev) => { if (ev && ev.target && ev.target.closest && ev.target.closest('a')) return; if (!hov() && !this.state[v]) { this.setState({ [v]: true }); return; } if (c[6][0] === '#') window.location.hash = c[6]; else if (!/^https?:/.test(c[6])) { const a = document.querySelector('a[href="' + c[6] + '"]'); if (a) a.click(); } else window.open(c[6], '_blank', 'noopener'); };
+      out[v + 'Tap'] = (ev) => { if (ev && ev.target && ev.target.closest && ev.target.closest('a')) return; if (!hov()) { this.setState({ [v]: !this.state[v] }); return; } if (c[6][0] === '#') window.location.hash = c[6]; else if (!/^https?:/.test(c[6])) { const a = document.querySelector('a[href="' + c[6] + '"]'); if (a) a.click(); } else window.open(c[6], '_blank', 'noopener'); };
     });
     return out;
   }
