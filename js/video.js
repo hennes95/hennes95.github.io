@@ -2,7 +2,7 @@
    Set YT to the YouTube video id (and LEN to its length) to play it from YouTube;
    until then the dialog plays the clip that ships with the site. */
 (function(){
-  var YT='', LEN='';
+  var YT='aMFVna6gicA', LEN='3:28';
   var css='.vbar a{transition:background-color .2s ease,color .2s ease}.vbar a:hover,.vbar a:focus-visible{background:#121212;color:#F6F6F3;outline:none}.vbar a:hover .vb-yt,.vbar a:focus-visible .vb-yt{color:#9DB0FF!important}.vbar a:hover .vb-len{color:#A9AAA3!important}'
    +'.vdlg{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:rgba(18,18,18,.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:24px}'
    +'.vdlg.on{display:flex;animation:vdIn .25s ease}@keyframes vdIn{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){.vdlg.on{animation:none}}'
