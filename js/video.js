@@ -2,8 +2,8 @@
    Set YT to the YouTube video id (and LEN to its length) to play it from YouTube;
    until then the dialog plays the clip that ships with the site. */
 (function(){
-  var YT='aMFVna6gicA', LEN='3:28';
-  var css='.vbar a{transition:background-color .2s ease,color .2s ease}.vbar a:hover,.vbar a:focus-visible{background:#121212;color:#F6F6F3;outline:none}.vbar a:hover .vb-yt,.vbar a:focus-visible .vb-yt{color:#9DB0FF!important}.vbar a:hover .vb-len{color:#A9AAA3!important}'
+  var YT='aMFVna6gicA', LEN='3m 28s';
+  var css='.vbar a{cursor:pointer}.vbar a:focus-visible{outline:2px solid #2B4BFF;outline-offset:-2px}.vb-th img{transition:transform .5s cubic-bezier(.3,.7,.2,1)}.vb-play,.vb-cta{transition:background-color .2s ease,color .2s ease}.vbar a:hover .vb-th img,.vbar a:focus-visible .vb-th img{transform:scale(1.03)}.vbar a:hover .vb-play,.vbar a:focus-visible .vb-play{background:#F6F6F3!important;color:#121212!important}.vbar a:hover .vb-cta,.vbar a:focus-visible .vb-cta{color:#121212!important}@media (prefers-reduced-motion:reduce){.vb-th img{transition:none}}'
    +'.vdlg{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:rgba(18,18,18,.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:24px}'
    +'.vdlg.on{display:flex;animation:vdIn .25s ease}@keyframes vdIn{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){.vdlg.on{animation:none}}'
    +'.vdlg-box{width:min(1184px,100%);border:1px solid rgba(255,255,255,.14);background:#121212}'
