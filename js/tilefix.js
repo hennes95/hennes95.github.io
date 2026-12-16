@@ -2,7 +2,7 @@
    seams and 1px shifts. At rest, show the whole face as one layer on top; hide it
    the moment a flip starts and bring the matching face back when all tiles land. */
 (function(){
-  function faceContent(face){var w=face.querySelector('[style*="width:300%"],[style*="width:calc(300%"]');return w&&w.firstElementChild}
+  function faceContent(face){var w=face.querySelector('.tf-w')||face.querySelector(WSEL);return w&&w.firstElementChild}
   function setup(){
     var flips=[].slice.call(document.querySelectorAll('.ft-i, [aria-hidden="true"] > span > span[style*="preserve-3d"]'));
     var hosts=new Map();
@@ -12,7 +12,7 @@
       if(getComputedStyle(host).position==='static')host.style.position='relative';
       /* the resting layer copies the first tile's face window exactly (position and width),
          so text wraps at the same width while flipping and at rest: no reflow, no jump */
-      function mk(face){var w=face.querySelector('[style*="width:300%"],[style*="width:calc(300%"]');if(!w||!w.firstElementChild)return null;var o=document.createElement('div');o.setAttribute('aria-hidden','true');o.className='tf-o';var b=w.cloneNode(true);b.className='tf-b';o.appendChild(b);host.appendChild(o);o._w=w;place(o);return o}
+      function mk(face){var w=face.querySelector('.tf-w')||face.querySelector(WSEL);if(!w||!w.firstElementChild)return null;var o=document.createElement('div');o.setAttribute('aria-hidden','true');o.className='tf-o';var b=w.cloneNode(true);b.className='tf-b';o.appendChild(b);host.appendChild(o);o._w=w;o._place=function(){place(o)};place(o);return o}
       function place(o){var w=o._w,cs=getComputedStyle(w),t=fl[0].parentElement.getBoundingClientRect(),h=host.getBoundingClientRect(),b=o.firstChild;
         b.style.setProperty('left',(t.left-h.left+parseFloat(cs.left))+'px','important');b.style.setProperty('top',(t.top-h.top+parseFloat(cs.top))+'px','important');
         b.style.setProperty('width',cs.width,'important');b.style.setProperty('height',cs.height,'important')}
@@ -27,7 +27,6 @@
         f.addEventListener('transitioncancel',function(e){if(e.target!==f||e.propertyName!=='transform')return;moving=Math.max(0,moving-1);settle()});
       });
       settle();
-      window.addEventListener('resize',function(){front&&place(front);back&&place(back)});
     });
   }
   /* A face turned away is only hidden by backface-visibility, and Chrome on Mac can still
@@ -72,7 +71,24 @@
       window.addEventListener('resize',function(){if(flat&&!moving)build()});
     });
   }
+  /* Every flip tile shows a slice of one shared face through a "window". Size and place each
+     window in px from the card it belongs to, so the text lines up across tiles and with the
+     resting layer whatever CSS (overlaps, gaps, negative margins) the tiles use. Works for any
+     tile grid on any page. */
+  var WSEL='[style*="width:300%"],[style*="width:calc(300%"]';
+  function wins(){
+    [].slice.call(document.querySelectorAll(WSEL+',.tf-w')).forEach(function(w){
+      if(w.closest('.tf-o')||w.closest('.tf-flat'))return;
+      var face=w.parentElement,tile=face&&face.parentElement&&face.parentElement.parentElement;if(!tile)return;
+      var host=tile.parentElement;if(tile.parentElement&&getComputedStyle(tile.parentElement).display==='grid'&&tile.parentElement.getAttribute('aria-hidden')==='true')host=tile.parentElement.parentElement;
+      w.classList.add('tf-w');
+      var t=tile.getBoundingClientRect(),h=host.getBoundingClientRect();if(!h.width||!t.width)return;
+      w.style.setProperty('left',(h.left-t.left)+'px','important');w.style.setProperty('top',(h.top-t.top)+'px','important');
+      w.style.setProperty('width',h.width+'px','important');w.style.setProperty('height',h.height+'px','important');
+    });
+  }
   var st=document.createElement('style');st.textContent='.tf-hid>*{visibility:hidden!important}.tf-away{visibility:hidden!important}.tf-o{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;visibility:hidden}.tf-b{position:absolute!important;transform:none!important;box-sizing:border-box}';document.head.appendChild(st);
-  var n=0,iv=setInterval(function(){setup();faces();hero();if(++n>20)clearInterval(iv)},250);
-  window.addEventListener('load',function(){setup();faces();hero()});
+  var n=0,iv=setInterval(function(){wins();setup();faces();hero();if(++n>20)clearInterval(iv)},250);
+  window.addEventListener('load',function(){wins();setup();faces();hero()});
+  var rz=0;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){wins();[].slice.call(document.querySelectorAll('.tf-o')).forEach(function(o){o._w&&o._place&&o._place()})},60)});
 })();
