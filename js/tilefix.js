@@ -57,10 +57,15 @@
       function build(){
         drop();var cs=getComputedStyle(g);
         flat=document.createElement('div');flat.setAttribute('aria-hidden','true');flat.className='tf-flat';
-        flat.style.cssText='position:absolute;inset:0;z-index:1;pointer-events:none;display:grid;grid-template-columns:'+cs.gridTemplateColumns+';grid-template-rows:'+cs.gridTemplateRows+';gap:'+cs.gap+';background:'+cs.backgroundColor;
+        flat.style.cssText='position:absolute;inset:0;z-index:1;pointer-events:none;display:grid;grid-template-columns:'+cs.gridTemplateColumns+';grid-template-rows:'+cs.gridTemplateRows+';gap:'+cs.gap+';background:transparent';
         tiles.forEach(function(t){var cell=document.createElement('span');cell.style.cssText='position:relative;display:block;overflow:hidden';
           var face=t.children[isFlipped(t)?1:0].cloneNode(true);face.classList.remove('tf-away');face.style.transform='none';cell.appendChild(face);flat.appendChild(cell)});
-        g.appendChild(flat);tiles.forEach(function(t){t.classList.add('tf-hid')})}
+        mo.disconnect();g.appendChild(flat);tiles.forEach(function(t){t.classList.add('tf-hid')});watch()}
+      var raf=0,mo=new MutationObserver(function(rs){
+        if(!rs.some(function(r){return !(flat&&flat.contains(r.target))&&!(r.type==='attributes'&&r.attributeName==='class'&&tiles.indexOf(r.target)>-1)}))return;
+        if(moving>0)return;cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){if(moving===0&&flat)build()})});
+      function watch(){tiles.forEach(function(t){mo.observe(t,{attributes:true,childList:true,characterData:true,subtree:true})});mo.observe(g,{attributes:true,attributeFilter:['style']})}
+      watch();
       function settle(){clearTimeout(timer);timer=setTimeout(function(){if(moving>0)return;build()},40)}
       tiles.forEach(function(t){
         t.addEventListener('transitionrun',function(e){if(e.target!==t||e.propertyName!=='transform')return;moving++;drop()});
