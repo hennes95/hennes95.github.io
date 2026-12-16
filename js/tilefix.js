@@ -45,7 +45,34 @@
       rest(f);
     });
   }
-  var st=document.createElement('style');st.textContent='.tf-away{visibility:hidden!important}.tf-o{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;visibility:hidden}.tf-b{position:absolute!important;transform:none!important;box-sizing:border-box}';document.head.appendChild(st);
-  var n=0,iv=setInterval(function(){setup();faces();if(++n>20)clearInterval(iv)},250);
-  window.addEventListener('load',function(){setup();faces()});
+  /* Hero grid: at rest, draw the visible faces flat (no 3D layers at all), so the GPU has
+     nothing to leak; the real 3D tiles take over again while they move. */
+  function hero(){
+    if(still)return;
+    [].slice.call(document.querySelectorAll('span[style*="perspective"] > span[style*="preserve-3d"]')).forEach(function(f){
+      var g=f.parentElement.parentElement;if(!g||g.dataset.tfh)return;
+      var tiles=[].slice.call(g.querySelectorAll(':scope > span > span[style*="preserve-3d"]'));
+      if(getComputedStyle(g).display!=='grid'||tiles.length<12)return;g.dataset.tfh='1';
+      var moving=0,timer=0,flat=null;
+      function drop(){if(flat){flat.remove();flat=null}tiles.forEach(function(t){t.classList.remove('tf-hid')})}
+      function build(){
+        drop();var cs=getComputedStyle(g);
+        flat=document.createElement('div');flat.setAttribute('aria-hidden','true');flat.className='tf-flat';
+        flat.style.cssText='position:absolute;inset:0;z-index:1;pointer-events:none;display:grid;grid-template-columns:'+cs.gridTemplateColumns+';grid-template-rows:'+cs.gridTemplateRows+';gap:'+cs.gap+';background:'+cs.backgroundColor;
+        tiles.forEach(function(t){var cell=document.createElement('span');cell.style.cssText='position:relative;display:block;overflow:hidden';
+          var face=t.children[isFlipped(t)?1:0].cloneNode(true);face.classList.remove('tf-away');face.style.transform='none';cell.appendChild(face);flat.appendChild(cell)});
+        g.appendChild(flat);tiles.forEach(function(t){t.classList.add('tf-hid')})}
+      function settle(){clearTimeout(timer);timer=setTimeout(function(){if(moving>0)return;build()},40)}
+      tiles.forEach(function(t){
+        t.addEventListener('transitionrun',function(e){if(e.target!==t||e.propertyName!=='transform')return;moving++;drop()});
+        t.addEventListener('transitionend',function(e){if(e.target!==t||e.propertyName!=='transform')return;moving=Math.max(0,moving-1);settle()});
+        t.addEventListener('transitioncancel',function(e){if(e.target!==t||e.propertyName!=='transform')return;moving=Math.max(0,moving-1);settle()});
+      });
+      settle();
+      window.addEventListener('resize',function(){if(flat&&!moving)build()});
+    });
+  }
+  var st=document.createElement('style');st.textContent='.tf-hid>*{visibility:hidden!important}.tf-away{visibility:hidden!important}.tf-o{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;visibility:hidden}.tf-b{position:absolute!important;transform:none!important;box-sizing:border-box}';document.head.appendChild(st);
+  var n=0,iv=setInterval(function(){setup();faces();hero();if(++n>20)clearInterval(iv)},250);
+  window.addEventListener('load',function(){setup();faces();hero()});
 })();
