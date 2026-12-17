@@ -28,7 +28,9 @@ assert 'Turning a ChatGPT' in hero and 'Status quo' in status and 'The process' 
 assert 'The solution' in solution and 'Impact' in impact and 'Next up' in nextup
 
 # ---- 1 hero / intro
-hero = one(hero, '<p style="margin:0;max-width:800px;font-size:24px;line-height:34px;letter-spacing:-.3px;font-weight:600;color:#121212;text-wrap:pretty">I led design, working with our PM, our UX researcher, three AI engineers and the CEO.</p>', '')
+# role sentence under the brief, placed and styled like Aliado's ("I owned the surgeons' side, ...")
+hero = one(hero, '<p style="margin:0;max-width:800px;font-size:24px;line-height:34px;letter-spacing:-.3px;font-weight:600;color:#121212;text-wrap:pretty">I led design, working with our PM, our UX researcher, three AI engineers and the CEO.</p>',
+           '<p style="margin:-16px 0 0;max-width:800px;font-size:24px;line-height:34px;letter-spacing:-.3px;font-weight:600;color:#121212;text-wrap:pretty">I led design, working with our PM, our UX researcher, three AI engineers and the CEO.</p>')
 LBL = '<span style="display:block;font-size:12px;line-height:16px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:#55574F">'
 VAL = '<p style="margin:6px 0 0;font-size:17px;line-height:26px;font-weight:500;color:#121212">'
 hero = one(hero, VAL + '2023–2024</p></div>',
