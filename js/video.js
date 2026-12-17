@@ -7,6 +7,8 @@
    +'@media (max-width:760px){.vf .vb-play{width:64px!important;height:64px!important;margin:-32px 0 0 -32px!important}}'
    +'@media (prefers-reduced-motion:reduce){.vf-btn img{transition:none}}';
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+  var TOP=true;try{TOP=window.top===window.self}catch(e){TOP=false}
+  var EMBED=TOP&&/^https?:$/.test(location.protocol)&&location.origin!=='null'&&!/claudeusercontent\.com$|claude\.ai$|claude\.site$/.test(location.hostname);
   function init(){
     document.querySelectorAll('.vf').forEach(function(v){
       if(v.dataset.vb)return;v.dataset.vb=1;
@@ -14,7 +16,9 @@
       function fb(){if(/maxres/.test(im.src))im.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';else if(v.dataset.poster&&im.getAttribute('src')!==v.dataset.poster)im.src=v.dataset.poster;else im.style.visibility='hidden'}
       if(im){im.addEventListener('error',fb);im.addEventListener('load',function(){if(im.naturalWidth<=120&&/ytimg/.test(im.src))fb()});if(im.complete&&!im.naturalWidth)fb();}
       if(b)b.addEventListener('click',function(){
-        v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="Aliado in use" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+        /* YouTube refuses embeds without a referrer (error 153). Sandboxed previews send none, so open YouTube there instead. */
+        if(!EMBED){window.open('https://www.youtube.com/watch?v='+id,'_blank','noopener');return;}
+        v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1&origin='+encodeURIComponent(location.origin)+'" title="Aliado in use" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
         var f=v.querySelector('iframe');f&&f.focus();
       });
     });
