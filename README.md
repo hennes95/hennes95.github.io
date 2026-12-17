@@ -3,7 +3,9 @@
 Live at https://hennes95.github.io/ (GitHub Pages serves the repo root).
 
 This repo is the single home of the website: what is served, the sources it's built from, and the rules it follows.
-Raw project material (Notion exports, decks, FigJams, contracts) does **not** go here: the repo is public. It stays in the job folders in iCloud (`13_Jobs/…`).
+Raw project material (Notion exports, decks, FigJams, contracts) does **not** go here: the repo is public. It stays in the job folders in iCloud (`13_Jobs/…`). For scratch files next to the site, use `private/`: git ignores it, so it can't be pushed.
+
+On the Mac the clone lives at `Portfolio Fall 26/website.nosync`; the `.nosync` ending keeps it out of iCloud (iCloud breaks git folders). GitHub is its backup. Run `git pull` there to get the latest version.
 
 ## Layout
 
