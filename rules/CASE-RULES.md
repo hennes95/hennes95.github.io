@@ -3,7 +3,7 @@
 Every case page (Aliado, Knowunity, next Aleph Alpha) follows these rules. Aliado is the reference.
 
 ## Where things live
-- Source: `pf/<Case>.dc.html` (a DC board). The build is `gen/build_site.py` and writes `site/<case>/index.html`.
+- Source: `src/pages/<Case>.dc.html` (a DC board). The build is `src/build/build_site.py` and writes `<case>/index.html` at the repo root.
 - Shared case CSS: `CASE_M` in `build_site.py`, the Aliado rules, used by every case page.
 - Extra CSS for one case goes in its own file (e.g. `gen/kn_case.css` plus `kn_case.js`). It covers only parts Aliado doesn't have.
 - Shared scripts on every page: `pt.js`, `hs.js`, `tilefix.js` (tile text alignment), `hdr.js` (header slides away on phones), `video.js`.
@@ -40,5 +40,7 @@ Every case page (Aliado, Knowunity, next Aleph Alpha) follows these rules. Aliad
 - Placeholders are marked visibly (yellow note with a dashed outline) and must be gone before going live.
 
 ## Deploy
-- Every change goes to: the local build, the site preview artifact, the Mac `site/` folder and GitHub (always pushed).
-- Exception: a case that isn't approved yet (Knowunity right now) goes to the preview only. The preview home links to it through `index_prev.html`.
+- The GitHub repo `hennes95/hennes95.github.io` is the single home of the site: sources in `src/`, rules in `rules/`, built pages at the root.
+- Change sources, run `python3 src/build/build_site.py`, check at 1440, 1024 and 390px, then commit and push. Changes are pushed by default; say "don't push" to keep a change local.
+- The Mac copy is `Portfolio Fall 26/website.nosync`; it gets the latest with `git pull`. Never edit the built pages there by hand, only the sources.
+- Raw material never goes into the repo (it's public). Scratch files: `private/` (git ignores it).
