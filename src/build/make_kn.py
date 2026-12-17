@@ -121,6 +121,16 @@ tail = tail.replace("font-size:44px;line-height:44px;color:#2B4BFF", "font-size:
 tail = tail.replace('<div style="display:flex;gap:48px">', '<div style="display:flex;gap:32px">', 1)
 solution = solution[:k3] + tail
 
+# Step 02 MVP phone: Hannes' real MVP answer screen (screenshot) instead of the built mock (18 Dec)
+mv0 = process.index('<div style="position:relative;width:100%;height:100%;border-radius:39px;corner-shape:superellipse(1.5);overflow:hidden;background:linear-gradient(#000 0 240px,#FFFFFF 240px)">')
+depth = 0
+for m in re.finditer(r'<div\b|</div>', process[mv0:]):
+    depth += 1 if m.group() == '<div' else -1
+    if depth == 0:
+        mv1 = mv0 + m.end(); break
+process = (process[:mv0] + '<div style="position:relative;width:100%;height:100%;border-radius:39px;corner-shape:superellipse(1.5);overflow:hidden;background:#0B0B0C">'
+           '<img src="/_blob/348f911e665c2ba10a2d790cc0476d96" alt="Homework scanner MVP: the answer, with follow-ups for step-by-step, shorter or simpler terms" '
+           'style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div>' + process[mv1:])
 # ---- 5 cursor tags: roles, not names
 names = {'Benedict': 'CEO', 'Leon': 'PM', 'Linda': 'UX researcher', 'Hannes': 'Me'}
 def roles(x):
