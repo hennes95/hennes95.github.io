@@ -43,4 +43,4 @@ GitHub Pages updates about a minute after a push.
 
 ## Rules
 
-Read `rules/CASE-RULES.md` before changing a case page. A new case reuses the Aliado header, footer and "Next up" link, and adds its own CSS only for parts Aliado doesn't have.
+Read `CLAUDE.md` (how to work on this repo) and `rules/CASE-RULES.md` before changing a case page. A new case reuses the Aliado header, footer and "Next up" link, and adds its own CSS only for parts Aliado doesn't have.
