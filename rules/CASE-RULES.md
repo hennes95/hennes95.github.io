@@ -5,7 +5,7 @@ Every case page (Aliado, Knowunity, next Aleph Alpha) follows these rules. Aliad
 ## Where things live
 - Source: `src/pages/<Case>.dc.html` (a DC board). The build is `src/build/build_site.py` and writes `<case>/index.html` at the repo root.
 - Shared case CSS: `CASE_M` in `build_site.py`, the Aliado rules, used by every case page.
-- Extra CSS for one case goes in its own file (e.g. `gen/kn_case.css` plus `kn_case.js`). It covers only parts Aliado doesn't have.
+- Extra CSS for one case goes in its own file (e.g. `src/build/kn_case.css` plus `kn_case.js`). It covers only parts Aliado doesn't have.
 - Shared scripts on every page: `pt.js`, `hs.js`, `tilefix.js` (tile text alignment), `hdr.js` (header slides away on phones), `video.js`.
 
 ## Page structure (copy from Aliado)
