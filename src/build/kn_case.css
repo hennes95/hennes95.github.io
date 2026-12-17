@@ -1,0 +1,28 @@
+/* Knowunity case: phone layout for the canvas-built stages */
+@media (max-width:760px){
+ .kg{grid-template-columns:1fr!important;height:auto!important}
+ .kg>.kv,.kg>div:has(>.kv){order:2!important}
+ .kv{height:540px!important;zoom:var(--kz,.6)}
+ .kg>div:has(>.kv){height:auto!important}
+ .kg [style*="grid-template-rows:minmax(0,1.35fr)"]{grid-template-rows:auto!important}
+ .kg [style*="padding:40px 40px 44px"]{padding:32px 16px 40px!important}
+ .kg [style*="padding:28px 40px 32px"]{padding:20px 16px 24px!important}
+ .kg [style*="padding:28px 40px 32px"] svg{width:36px!important;height:36px!important}
+ .kgoal{flex-direction:column!important;gap:40px!important;padding:48px 16px!important}
+ .kgoal>[style*="position:absolute"]{display:none!important}
+ .kblue{height:auto!important;padding:40px 0!important;justify-content:flex-start!important;overflow-x:auto!important;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ .kblue::-webkit-scrollbar{display:none}
+ .kblue>div{padding:0 24px!important;gap:20px!important;flex-shrink:0}
+ .kblue figure{scroll-snap-align:center;flex-shrink:0}
+ .khero>div{zoom:.72;height:780px!important}
+ .khero img[src*="8f158ce1"]{display:none!important}
+ .kstat{flex-direction:row!important;flex-wrap:wrap!important;gap:20px 24px!important}
+ .kstat>div{min-width:0;flex:0 0 calc(50% - 12px)}
+ .kstat [style*="font-size:56px"]{font-size:48px!important;line-height:48px!important}
+}
+@media (min-width:761px) and (max-width:1279px){
+ .kv{zoom:var(--kt,1);height:calc(540px / var(--kt,1))!important}
+ .kg>div:has(>.kv){overflow:hidden}
+ .kstat{flex-wrap:wrap!important;gap:16px 28px!important}
+ .kstat [style*="font-size:56px"]{font-size:clamp(44px,4.4vw,56px)!important;line-height:1!important}
+}

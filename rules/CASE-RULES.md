@@ -1,0 +1,44 @@
+# Case page rules
+
+Every case page (Aliado, Knowunity, next Aleph Alpha) follows these rules. Aliado is the reference.
+
+## Where things live
+- Source: `pf/<Case>.dc.html` (a DC board). The build is `gen/build_site.py` and writes `site/<case>/index.html`.
+- Shared case CSS: `CASE_M` in `build_site.py`, the Aliado rules, used by every case page.
+- Extra CSS for one case goes in its own file (e.g. `gen/kn_case.css` plus `kn_case.js`). It covers only parts Aliado doesn't have.
+- Shared scripts on every page: `pt.js`, `hs.js`, `tilefix.js` (tile text alignment), `hdr.js` (header slides away on phones), `video.js`.
+
+## Page structure (copy from Aliado)
+- Header, `#contact` footer and the "Next up" link (`.nxt`) are copied from the Aliado source. Never rebuild them.
+- Content column: `max-width:1184px`, side padding 40px, 1px rails `rgba(0,0,0,.1)` left and right.
+- Full-bleed blocks use `margin:0 -40px` so they sit between the rails.
+- Section padding: 160px top and bottom on desktop (72px on phones). Process blocks: 2-column grids 540px tall, with 1px gaps as dividers.
+- Type tokens: label 12/16 uppercase with 1px tracking, `#55574F`; H2 64px (clamp 40–64); H3 44/50; body 17/26 `#3E4039`.
+- Serif (italic words in headlines, big numbers): `'New York', ui-serif, 'Instrument Serif', Georgia, serif`, italic, blue `#2B4BFF`. Never Instrument Serif alone.
+- Stat numbers: 56/56. Stat labels: 17/26, weight 400, `#3E4039`.
+- Fact icons (above a short fact in a grid cell): 32px, grey `#8A8B84`, about 2px line weight (Phosphor regular, or a 16-unit icon with stroke 1).
+- Principle and illustration icons: grey `#8A8B84` too. Blue is only for numbers, italic headline words and links.
+- Visuals inside a case (app screens, mockups, photos) may differ from project to project; the frame around them (rails, type, icons, spacing) stays the same.
+- Lines and dividers: solid `#E5E5E2` (about 7% black on `#F6F6F3`). Never semi-transparent, because overlapping seams get darker. On dark sections use solid `#33342F`.
+- Parallax: every visual block drifts slightly (±14px) as you scroll. Photos: `img.pxi`. Composed visuals (boards, phone rows, note stages): put `data-px` on the block and its children drift (shared case CSS). A section only opts out when it has its own parallax (e.g. the Knowunity hero layers). Turned off for reduced motion.
+- Hero visual: edge to edge (`margin-left: calc(50% - 50vw); width: 100vw`).
+- Footer: 40px padding at top, left and right, content aligned to the top (761px and up).
+- Lines that cross each other stay one solid colour (`#DDDDDA`), so overlapping gaps don't turn darker.
+
+## Responsive
+- Breakpoints: phone ≤760px, tablet 761–1279px, desktop ≥1280px.
+- Phone: everything stacks to one column, with text before the visual. Side padding is 16px, and full-bleed blocks use −16px.
+- Visual stages built for a fixed width (notes, phones, cursor tags) are scaled with `zoom` to fit the column, never cropped. Cursor tags are hidden when a stage is rearranged.
+- Rows of phones scroll sideways on phones (scroll snap, the next phone peeks in).
+- Stat rows wrap to two per row on phones and shrink on tablets so nothing runs off the edge.
+- Check every page at 1440, 1024 and 390px before it ships.
+
+## Content
+- Cursor tags show roles (CEO, PM, UX researcher, Me), not names.
+- Each metric appears once, with the same label everywhere it's mentioned.
+- Video: a full-width 16:9 block with the YouTube thumbnail. Clicking plays it in place (youtube-nocookie), with the local poster as a fallback image.
+- Placeholders are marked visibly (yellow note with a dashed outline) and must be gone before going live.
+
+## Deploy
+- Every change goes to: the local build, the site preview artifact, the Mac `site/` folder and GitHub (always pushed).
+- Exception: a case that isn't approved yet (Knowunity right now) goes to the preview only. The preview home links to it through `index_prev.html`.

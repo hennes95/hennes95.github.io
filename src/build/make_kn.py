@@ -1,0 +1,207 @@
+"""Build KnowunityCase.dc.html (site source) from the canvas board W9 (Variant H)
+plus the Aliado page's header/footer/helmet, with the story edits agreed on 17 Dec."""
+import re, shutil, os
+HERE = os.path.dirname(os.path.abspath(__file__))
+PAGES = os.path.join(HERE, "..", "pages")
+
+W9 = open(os.path.join(HERE, 'knowunity-canvas', 'W9.html')).read()
+W11 = open(os.path.join(HERE, 'knowunity-canvas', 'W11.html')).read()
+AL = open(os.path.join(PAGES, 'AliadoCaseV12c.dc.html')).read()
+
+def helm(s): return s[s.index('<helmet>') + 8:s.index('</helmet>')]
+def body(s): return s[s.index('</helmet>') + 9:s.index('</x-dc>')]
+
+def balanced(x):
+    return x.count('<div') == x.count('</div>')
+
+def one(s, old, new):
+    assert s.count(old) == 1, (s.count(old), old[:80])
+    return s.replace(old, new)
+
+wb = body(W9)
+ab = body(AL)
+
+# ---- pieces of the W9 board
+sec = re.split(r'(?=<section)', wb)
+hero, status, process, solution, impact, nextup = sec[1:7]
+assert 'Turning a ChatGPT' in hero and 'Status quo' in status and 'The process' in process
+assert 'The solution' in solution and 'Impact' in impact and 'Next up' in nextup
+
+# ---- 1 hero / intro
+hero = one(hero, '<p style="margin:0;max-width:800px;font-size:24px;line-height:34px;letter-spacing:-.3px;font-weight:600;color:#121212;text-wrap:pretty">I led design, working with our PM, our UX researcher, three AI engineers and the CEO.</p>', '')
+LBL = '<span style="display:block;font-size:12px;line-height:16px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:#55574F">'
+VAL = '<p style="margin:6px 0 0;font-size:17px;line-height:26px;font-weight:500;color:#121212">'
+hero = one(hero, VAL + '2023–2024</p></div>',
+           VAL + '2023–2024</p></div><div>' + LBL + 'Outcome</span>' + VAL +
+           'PMF survey 39% → 65%<br>2x app retention in the US</p></div>')
+
+# ---- 2 status quo headline
+status = one(status, 'MyAI was our bet on AI, but it was just a&nbsp;<em style="font-family:\'Instrument Serif\',serif;font-style:italic;font-weight:400;color:#2B4BFF;">ChatGPT wrapper</em>',
+             'myAI was our bet on AI, but it was <em style="font-family:\'Instrument Serif\',serif;font-style:italic;font-weight:400;color:#2B4BFF;">just a&nbsp;chat</em>')
+
+# ---- 3 process: research step 04 + dark 05
+d = process.index('<div style="margin:0 -40px;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#33342F')
+dark = process[d:]
+assert dark.endswith('</div></div></section>')
+dark = dark[:-len('</div></div></section>')]
+assert balanced(dark)
+q0 = dark.index('<div style="position:relative;width:420px')
+q1 = dark.index('user call (translated)</span></div>') + len('user call (translated)</span></div>')
+quote = dark[q0:q1]
+assert balanced(quote)
+quote = quote.replace('width:420px', 'width:380px').replace('font-size:38px;line-height:42px', 'font-size:32px;line-height:36px')
+
+CUR = ('<div aria-hidden="true" style="position:absolute;{pos};display:flex;{dir}align-items:flex-start;gap:2px;z-index:2">'
+       '<svg width="16" height="18" viewBox="0 0 16 18"{flip}><path d="M1 1L14 9L8 10.5L5 17Z" fill="{c}" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"></path></svg>'
+       '<span style="margin-top:12px;background:{c};color:#fff;border-radius:10px;padding:2px 8px;font-size:12px;font-weight:600;white-space:nowrap">{n}</span></div>')
+def cursor(n, pos, c='#121212', left=False):
+    return CUR.format(n=n, pos=pos, c=c, dir='flex-direction:row-reverse;' if left else '',
+                      flip=' style="transform:scaleX(-1)"' if left else '')
+
+ICON_CHAT = ('<svg viewBox="0 0 16 16" width="48" height="48" aria-hidden="true" fill="none" stroke="#8A8B84" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="display:block">'
+             '<path d="M2 3.5C2 2.67 2.67 2 3.5 2H12.5C13.33 2 14 2.67 14 3.5V9.5C14 10.33 13.33 11 12.5 11H6.5L3.5 13.8V11H3.5C2.67 11 2 10.33 2 9.5V3.5Z"></path><path d="M5 5.5H11"></path><path d="M5 8H9"></path></svg>')
+ICON_PPL = ('<svg viewBox="0 0 16 16" width="48" height="48" aria-hidden="true" fill="none" stroke="#8A8B84" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="display:block">'
+            '<circle cx="6" cy="5.5" r="2.5"></circle><path d="M1.5 13.5C1.5 11.29 3.51 9.5 6 9.5C8.49 9.5 10.5 11.29 10.5 13.5"></path><circle cx="11.5" cy="6" r="2"></circle><path d="M11.5 9.5C13.16 9.5 14.5 10.84 14.5 12.5"></path></svg>')
+FACT = ('<div style="background:#F6F6F3;padding:28px 40px 32px;display:flex;flex-direction:column;justify-content:flex-end">{i}'
+        '<span style="display:block;margin-top:6px;font-size:17px;line-height:26px;font-weight:400;color:#55574F">{t}</span></div>')
+PLACE = ('<div style="position:absolute;right:28px;bottom:18px;width:240px;box-sizing:border-box;background:#FFF8C4;border-radius:4px;'
+         'box-shadow:0 1px 2px rgba(18,18,18,.10),0 6px 14px -6px rgba(18,18,18,.22);transform:rotate(3deg);padding:16px 18px;z-index:3;outline:2px dashed #E0A800;outline-offset:3px">'
+         '<p style="margin:0;font-family:Caveat,cursive;font-weight:500;font-size:24px;line-height:27px;color:#121212">“[Placeholder: a student quote on feeling judged or graded]”</p>'
+         '<span style="display:block;margin-top:8px;font-size:12px;line-height:16px;font-weight:500;color:#55574F">UX research study · add the real quote</span></div>')
+block04 = (
+    '<div style="margin:0 -40px;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(0,0,0,.12);height:540px;border-top:1px solid rgba(0,0,0,.12);border-bottom:1px solid rgba(0,0,0,.12)">'
+    '<div style="position:relative;background-color:#EFEEE9;background-image:radial-gradient(rgba(18,18,18,.16) 1px,transparent 1.2px);background-size:22px 22px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:40px 40px 96px;box-sizing:border-box">'
+    + cursor('Me', 'left:470px;top:72px', '#2B4BFF') + cursor('UX researcher', 'left:64px;top:404px', '#121212', left=True)
+    + quote + '</div>'
+    '<div style="display:grid;grid-template-rows:minmax(0,1.35fr) minmax(0,1fr);gap:1px;background:rgba(0,0,0,.12)">'
+    '<div style="background:#F6F6F3;padding:40px 40px 44px;display:flex;flex-direction:column">'
+    '<span style="display:block;font-size:12px;line-height:16px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:#55574F">04 · Listening to students</span>'
+    '<h3 style="margin:16px 0 0;font-weight:500;font-size:44px;line-height:50px;letter-spacing:-1.2px;text-wrap:pretty;color:#121212;max-width:520px">So we asked students what they liked and disliked about AI</h3></div>'
+    '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(0,0,0,.12)">'
+    + FACT.format(i=ICON_CHAT, t='Our UX researcher’s study on how students feel about AI help')
+    + FACT.format(i=ICON_PPL, t='My interviews with teachers on what frustrates students')
+    + '</div></div></div>')
+assert balanced(block04)
+
+block05 = (
+    '<div style="margin:0 -40px;background:#121212;padding:120px 40px;text-align:center">'
+    '<span style="display:block;font-size:12px;line-height:16px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:#A9AAA3">05 · The problem behind it</span>'
+    '<h3 style="margin:16px auto 0;font-weight:500;font-size:64px;line-height:1.06;letter-spacing:-1.8px;text-wrap:balance;color:#F6F6F3;max-width:900px">They wanted to understand, <em style="font-family:\'Instrument Serif\',serif;font-style:italic;font-weight:400;color:#6F8BFF;">without being judged</em></h3>'
+    '<p style="margin:24px auto 0;max-width:560px;font-size:17px;line-height:26px;color:#C9CAC3;text-wrap:pretty">The flow data, our Lower Grades research, our UX researcher’s study and my teacher interviews all pointed the same way: students want help without the frustration and judgement they know from school.</p></div>')
+process = process[:d] + block04 + block05 + '</div></div></section>'
+
+# ---- 4 solution
+solution = one(solution, 'Watch how it supports students from the moment they get stuck to the days after.',
+               'From the moment students get stuck to the days after.')
+solution = one(solution, '>2-day AI use in week 1<', '>AI use in week 1<')
+solution = one(solution, 'and students choose which ones they get.', 'and students choose which check-ins they get.')
+# Step 03: blue Home of AI (canvas board "Steps 02–03", version B) in the page's phone frame
+k = solution.index('The new Home of AI: the tutor at the center')
+f = solution.rfind('<figure', 0, k)
+kp0 = solution.index('<div class="kp">', f)
+kp1 = solution.rindex('<figcaption', 0, k)
+assert balanced(solution[kp0:kp1])
+wi = W11.index('B · Plus the check-in as a thread')
+wf = W11.rfind('<figure', 0, wi)
+scr0 = W11.index('<div style="position:relative;width:100%;height:100%;border-radius:39px', wf)
+scr1 = W11.rindex('</div></div><figcaption', 0, wi) + len('</div>')
+screen = W11[scr0:scr1]
+assert balanced(screen), (screen.count('<div'), screen.count('</div>'))
+screen = screen.replace('border-radius:39px;corner-shape:superellipse(1.5);', '', 1)
+newphone = ('<div class="kp"><div class="ks"><div style="position:absolute;left:0;top:0;width:266px;height:566px;'
+            'transform:scale(.9248);transform-origin:0 0">' + screen + '</div></div></div>')
+solution = solution[:kp0] + newphone + solution[kp1:]
+
+# Step 03 numbers: same size and gap as Steps 01-02
+k3 = solution.index('Turns into a learning companion')
+tail = solution[k3:]
+tail = tail.replace("font-size:44px;line-height:44px;color:#2B4BFF", "font-size:72px;line-height:72px;color:#2B4BFF")
+tail = tail.replace('<div style="display:flex;gap:48px">', '<div style="display:flex;gap:32px">', 1)
+solution = solution[:k3] + tail
+
+# ---- 5 cursor tags: roles, not names
+names = {'Benedict': 'CEO', 'Leon': 'PM', 'Linda': 'UX researcher', 'Hannes': 'Me'}
+def roles(x):
+    for a, b in names.items():
+        x = re.sub(r'(font-weight:600[^"]*">)' + a + '</span>', r'\g<1>' + b + '</span>', x)
+    return x
+hero, status, process, solution = map(roles, (hero, status, process, solution))
+
+# ---- 6 next up -> Aliado (Aliado page's .nxt markup)
+an = ab.index('class="nxt"'); s0 = ab.rfind('<section', 0, an); s1 = ab.index('</section>', an) + 10
+nxt = ab[s0:s1].replace('href="MainV12.dc.html"', 'href="AliadoCaseV12.dc.html"').replace('>Back to all work<', '>Aliado<')
+
+# ---- assemble
+root = ab[:ab.index('<header')]
+header = ab[ab.index('<header'):ab.index('</header>') + 9]
+footer = ab[ab.index('<section id="contact"'):]
+newbody = root + header + hero + status + process + solution + nxt + footer
+
+def tag(x):
+    x = x.replace('<div style="margin:0 -40px;display:grid;grid-template-columns:1fr 1fr', '<div class="kg" style="margin:0 -40px;display:grid;grid-template-columns:1fr 1fr')
+    x = re.sub(r'<div style="(position:relative;(?:height:100%;)?background-color:#EFEEE9;background-image)', r'<div class="kv" style="\1', x)
+    x = x.replace('<div style="position:relative;background:#D6D6D2;order:-1', '<div class="kv" style="position:relative;background:#D6D6D2;order:-1')
+    x = x.replace('<div style="margin:0 -40px;position:relative;background-color:#EFEEE9', '<div class="kgoal" style="margin:0 -40px;position:relative;background-color:#EFEEE9')
+    x = re.sub(r'<div style="(height:680px;background:#DCE4FE)', r'<div class="kblue" style="\1', x)
+    x = x.replace('<div style="margin:72px -40px 0">', '<div class="khero" style="margin:72px -40px 0">')
+    x = re.sub(r'<div style="(display:flex;gap:32px)">(?=<div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:\'Instrument Serif\')', r'<div class="kstat" style="\1">', x)
+    return x
+newbody = tag(newbody)
+for c in ('kg', 'kv', 'kgoal', 'kblue', 'khero', 'kstat'):
+    print(c, newbody.count('class="' + c + '"'))
+leftover = ' '.join(re.findall(r'>(Benedict|Leon|Linda|Hannes)<', newbody))
+assert not leftover, leftover
+
+title = 'Knowunity · Hannes Maurer'
+js = AL[AL.index('<script type="text/x-dc"'):]
+js = re.sub(r'data-props=\'[^\']*\'', 'data-props=\'{"$preview":{"width":1440,"height":9000}}\'', js, count=1)
+out = (AL[:AL.index('<x-dc>')] + '<x-dc>\n<helmet>' + helm(AL) + helm(W9).replace('<title>', '<!--t-->').replace('</title>', '<!--/t-->') + '</helmet>' + newbody + '</x-dc>\n' + js)
+out = re.sub(r'<title>.*?</title>', '<title>' + title + '</title>', out, count=1)
+# hero parallax at half strength (Hannes' edit in the preview, 17 Dec)
+for a_, b_ in (('translate:0 60px', 'translate:0 30px'), ('translate:0 -120px', 'translate:0 -60px'),
+               ('translate:0 -220px', 'translate:0 -110px'), ('translate:0 -320px', 'translate:0 -160px')):
+    assert out.count(a_) == 1, a_
+    out = out.replace(a_, b_)
+# ---- consistency with Aliado (17 Dec audit)
+def rep(o, a_, b_, expect=None):
+    n = o.count(a_)
+    assert n and (expect is None or n == expect), (a_, n)
+    return o.replace(a_, b_)
+out = rep(out, 'rgba(0,0,0,.12)', 'rgba(0,0,0,.1)')
+out = rep(out, "font-family:'Instrument Serif',serif", "font-family:'New York',ui-serif,'Instrument Serif',Georgia,serif")
+out = rep(out, 'width="48" height="48" aria-hidden="true" fill="none" stroke="#8A8B84"', 'width="32" height="32" aria-hidden="true" fill="none" stroke="#8A8B84"', 6)
+out = rep(out, 'font-size:17px;line-height:26px;font-weight:400;color:#55574F', 'font-size:17px;line-height:26px;font-weight:400;color:#3E4039')
+out = rep(out, 'font-size:56px;line-height:56px;color:#2B4BFF', 'font-size:72px;line-height:72px;color:#2B4BFF')
+out = rep(out, '<span style="font-size:15px;line-height:22px;color:#55574F">', '<span style="font-size:17px;line-height:26px;color:#3E4039">')
+out = rep(out, 'margin-top:6px;font-size:17px;line-height:26px;font-weight:500;color:#121212', 'margin-top:6px;font-size:17px;line-height:26px;font-weight:400;color:#3E4039')
+# hero visual edge to edge, like Aliado
+out = rep(out, '<div class="khero" style="margin:72px -40px 0">', '<div class="khero" style="position:relative;margin:72px 0 0 calc(50% - 50vw);width:100vw">', 1)
+# hero 30% taller, composition centred (17 Dec)
+out = rep(out, 'height:640px;position:relative;overflow:hidden;background:#DCE4FE', 'height:832px;position:relative;overflow:hidden;background:#DCE4FE', 1)
+out = rep(out, 'position:absolute;left:50%;top:-1px;width:1000px;height:600px;margin-left:-500px', 'position:absolute;left:50%;top:95px;width:1000px;height:600px;margin-left:-500px', 1)
+# eyebrow: keep the product name's own casing (not "MYAI")
+out = rep(out, '>Knowunity MYAI<', '>Knowunity · <span style="text-transform:none;letter-spacing:.2px">myAI</span><', 1)
+# Step 03 numbers count up like Steps 01-02 (Hannes' edit in the preview, 17 Dec)
+out = rep(out, '.cu::after{--n:var(--to);counter-reset:n var(--n);content:counter(n) "%"}\n',
+          '.cu::after{--n:var(--to);counter-reset:n var(--n);content:counter(n) "%"}\n'
+          "@property --w{syntax:'<integer>';inherits:false;initial-value:0}\n"
+          "@property --f{syntax:'<integer>';inherits:false;initial-value:0}\n"
+          '.cu.cu-d::after{--w:calc((var(--n) - 5) / 10);--f:calc(var(--n) - var(--w) * 10);counter-reset:w var(--w) f var(--f);content:"+" counter(w) "." counter(f) "%"}\n', 1)
+NUM = "font-family:'New York',ui-serif,'Instrument Serif',Georgia,serif;font-style:italic;font-size:72px;line-height:72px;color:#2B4BFF"
+out = rep(out, '<span style="' + NUM + '">+6.5%</span>', '<span style="' + NUM + ';--to:65" class="cu cu-d" aria-label="+6.5%"></span>', 1)
+out = rep(out, '<span style="' + NUM + '">+50%</span>', '<span style="' + NUM + ';--to:50" class="cu cu-p" aria-label="+50%"></span>', 1)
+# fact cells: icon on top, text at the bottom (Aliado's cell layout)
+out = re.sub(r'padding:28px 40px 32px;display:flex;flex-direction:column;justify-content:flex-end', 'padding:28px 40px 32px;display:flex;flex-direction:column;justify-content:space-between;gap:24px', out)
+# stat numbers 56px (17 Dec: 72 felt massive)
+out = rep(out, 'font-size:72px;line-height:72px;color:#2B4BFF', 'font-size:56px;line-height:56px;color:#2B4BFF')
+# slight parallax on every visual block (rule): the shared case CSS drifts children of [data-px]
+out = out.replace('<div class="kv" style="position:relative;background-color', '<div class="kv" data-px style="position:relative;background-color')
+out = out.replace('<div class="kv" style="position:relative;height:100%;background-color', '<div class="kv" data-px style="position:relative;height:100%;background-color')
+out = rep(out, '<div style="position:absolute;inset:0;background-color:#EFEEE9', '<div data-px style="position:absolute;inset:0;background-color:#EFEEE9', 1)
+out = out.replace('<div class="kblue" style=', '<div class="kblue" data-px style=').replace('<div class="kgoal" style=', '<div class="kgoal" data-px style=')
+# Step 01: drop the weak 15% stat (17 Dec)
+out = re.sub(r'<div style="display:flex;flex-direction:column;gap:4px"><span style="[^"]*--to:15" class="cu" aria-label="15%"></span><span style="[^"]*">finished all 10–12 steps</span></div>', '', out)
+assert 'finished all 10–12 steps' not in out
+for p in (os.path.join(PAGES, 'KnowunityCase.dc.html'),):
+    open(p, 'w').write(out)
+print('ok', len(out))
