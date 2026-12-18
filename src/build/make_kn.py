@@ -93,7 +93,7 @@ block05 = (
 # Option A (18 Dec): no separate research step. The data step (03) shows what students did; this panel says why,
 # naming its sources, with the student quote on its left (the original layout).
 dark = one(dark, 'They didn’t want to copy. They wanted to&nbsp;<em style="font-family:\'Instrument Serif\',serif;font-style:italic;font-weight:400;color:#6F8BFF;">understand</em>',
-           'They wanted to understand, <em style="font-family:\'Instrument Serif\',serif;font-style:italic;font-weight:400;color:#6F8BFF;">without being judged</em>')
+           'They didn’t want a plain solution. They wanted to understand, <em style="font-family:\'Instrument Serif\',serif;font-style:italic;font-weight:400;color:#6F8BFF;">without being judged</em>')
 process = process[:d] + dark + '</div></div></section>'
 
 # ---- 4 solution
