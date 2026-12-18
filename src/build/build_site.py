@@ -106,6 +106,7 @@ def page(title, helmet, body, js_mount, prefix, extra_css='', extra_html='', ext
 <script src="{prefix}js/hdr.js"></script>
 <script src="{prefix}js/video.js"></script>
 <script src="{prefix}js/keydark.js"></script>
+<script src="{prefix}js/px.js"></script>
 <script>
 window.ABAR_BG=['#proc'];
 (function(){{if(!matchMedia('(hover:hover)').matches)return;[].forEach.call(document.querySelectorAll('.fx'),function(f){{var b=f.closest('.bleed')||f;
@@ -143,12 +144,7 @@ html.kdk{--seam:#33342F}
 html.kdk section{border-color:#33342F!important}html.kdk #toTop{background:#121212!important;color:#F6F6F3!important;border-color:#33342F!important}html.kdk .bleed,html.kdk .bleed-t{--line:#33342F!important}
 /* story sections 40% further apart (18 Dec): 96 -> 134px, the turning point's extra margin 64 -> 90px */
 @media (min-width:761px){[style*="gap:96px"]{gap:134px!important}.bleed.tp[style*="margin:64px 0"]{margin:90px 0!important}}
-/* rule: slight parallax on every visual block, unless a section sets its own (hero layers) */
-@media (prefers-reduced-motion:no-preference){
- [data-px]{view-timeline:--pxv block}
- [data-px]>*{animation:pxDrift linear both;animation-timeline:--pxv;animation-range:cover 0% cover 100%}
- @keyframes pxDrift{from{translate:0 -14px}to{translate:0 14px}}
-}
+/* rule: slight parallax on every visual: js/px.js */
 
 [style*="background:rgba(0,0,0,.1)"]{background-color:#DDDDDA!important}
 @media (hover:hover){.bleed:hover .ft-i,.bleed.ph .ft-i,.fx:focus .ft-i{transform:none}.bleed:not(.sol) .ft-i{transform:none!important}.bleed.sol .ft-i{transform:rotateY(180deg)!important}.fx{cursor:default}.fx.solz{cursor:pointer}}
