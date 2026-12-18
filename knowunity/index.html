@@ -20,6 +20,18 @@ em.s{font-family:"New York",ui-serif,"Instrument Serif",Georgia,serif;font-style
 #proc{transition:background-color .7s ease}#proc.dk{background:#121212}#proc>div{transition:border-color .7s ease}#proc.dk>div{border-color:#33342F!important}#proc h2,#proc>div>div:first-child>span,#proc>div>div:first-child>p{transition:color .7s ease}#proc.dk h2{color:#F6F6F3}#proc.dk h2 em{color:#9DB0FF!important}#proc.dk>div>div:first-child>span,#proc.dk>div>div:first-child>p{color:#A9AAA3!important}.pstep{transition:opacity .7s ease}#proc.dk .pstep:not(.tp){opacity:.35}</style>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&amp;family=Inter:wght@400;500;600&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet"><style>body{margin:0}@keyframes hxF{0%,100%{translate:0 0}50%{translate:0 -10px}}.hx-f1{animation:hxF 6s ease-in-out infinite}.hx-f2{animation:hxF 7.5s ease-in-out -2s infinite}.hx-f3{animation:hxF 5.2s ease-in-out -3.5s infinite}@media (prefers-reduced-motion:reduce){.hx-f{animation:none!important}}a{color:#121212}.cu.cu-p::after{content:"+" counter(n) "%"}span[style*="Instrument Serif"]+span{max-width:10em;text-wrap:balance}@keyframes pxBack{from{translate:0 0}to{translate:0 30px}}@keyframes pxMid{from{translate:0 0}to{translate:0 -60px}}@keyframes pxNear{from{translate:0 0}to{translate:0 -110px}}@keyframes pxNearest{from{translate:0 0}to{translate:0 -160px}}@supports (animation-timeline:scroll()){.px-back,.px-mid,.px-near,.px-nearest{animation-timing-function:linear;animation-fill-mode:both;animation-timeline:scroll(root block);animation-range:0 900px}.px-back{animation-name:pxBack}.px-mid{animation-name:pxMid}.px-near{animation-name:pxNear}.px-nearest{animation-name:pxNearest}}@media (prefers-reduced-motion:reduce){.px-back,.px-mid,.px-near,.px-nearest{animation:none!important}}</style>
 <style>
+/* key moment: the whole page goes dark with #proc.dk (js/keydark.js) */
+body,header,section:not(#proc),header *,section:not(#proc) h2,section:not(#proc) h3,section:not(#proc) p,section:not(#proc) span{transition:background-color .7s ease,color .7s ease,border-color .7s ease,opacity .7s ease}
+html.kdk,html.kdk body{background:#121212}
+html.kdk header{background:#121212!important;color:#F6F6F3!important;border-color:#33342F!important;box-shadow:none!important}
+html.kdk header *{color:#F6F6F3!important;border-color:#33342F!important}
+html.kdk section:not(#proc):not(#contact){background:#121212!important}
+html.kdk section:not(#proc):not(#contact)>div{border-color:#33342F!important}
+html.kdk section:not(#proc):not(#contact) h2,html.kdk section:not(#proc):not(#contact) h3,html.kdk .nxt span{color:#F6F6F3!important}
+html.kdk section:not(#proc):not(#contact)>div>div:first-child>span,html.kdk section:not(#proc):not(#contact)>div>div:first-child>p{color:#A9AAA3!important}
+html.kdk section:not(#proc):not(#contact)>div>div:not(:first-child){opacity:.35}
+html.kdk{--seam:#33342F}
+html.kdk section{border-color:#33342F!important}html.kdk #toTop{background:#121212!important;color:#F6F6F3!important;border-color:#33342F!important}html.kdk .bleed,html.kdk .bleed-t{--line:#33342F!important}
 /* story sections 40% further apart (18 Dec): 96 -> 134px, the turning point's extra margin 64 -> 90px */
 @media (min-width:761px){[style*="gap:96px"]{gap:134px!important}.bleed.tp[style*="margin:64px 0"]{margin:90px 0!important}}
 /* rule: slight parallax on every visual block, unless a section sets its own (hero layers) */
@@ -225,6 +237,7 @@ header{box-shadow:inset 0 1px 0 var(--seam,#E5E5E2)}
 <script src="../js/tilefix.js"></script>
 <script src="../js/hdr.js"></script>
 <script src="../js/video.js"></script>
+<script src="../js/keydark.js"></script>
 <script>
 window.ABAR_BG=['#proc'];
 (function(){if(!matchMedia('(hover:hover)').matches)return;[].forEach.call(document.querySelectorAll('.fx'),function(f){var b=f.closest('.bleed')||f;

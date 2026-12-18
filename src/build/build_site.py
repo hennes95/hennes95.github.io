@@ -105,6 +105,7 @@ def page(title, helmet, body, js_mount, prefix, extra_css='', extra_html='', ext
 <script src="{prefix}js/tilefix.js"></script>
 <script src="{prefix}js/hdr.js"></script>
 <script src="{prefix}js/video.js"></script>
+<script src="{prefix}js/keydark.js"></script>
 <script>
 window.ABAR_BG=['#proc'];
 (function(){{if(!matchMedia('(hover:hover)').matches)return;[].forEach.call(document.querySelectorAll('.fx'),function(f){{var b=f.closest('.bleed')||f;
@@ -128,6 +129,18 @@ mount=js[js.index('componentDidMount() {')+len('componentDidMount() {'):js.index
 mount=mount.rstrip().rstrip('}')
 body=body.replace('href="MainV12.dc.html"','href="../"')
 CASE_M='''
+/* key moment: the whole page goes dark with #proc.dk (js/keydark.js) */
+body,header,section:not(#proc),header *,section:not(#proc) h2,section:not(#proc) h3,section:not(#proc) p,section:not(#proc) span{transition:background-color .7s ease,color .7s ease,border-color .7s ease,opacity .7s ease}
+html.kdk,html.kdk body{background:#121212}
+html.kdk header{background:#121212!important;color:#F6F6F3!important;border-color:#33342F!important;box-shadow:none!important}
+html.kdk header *{color:#F6F6F3!important;border-color:#33342F!important}
+html.kdk section:not(#proc):not(#contact){background:#121212!important}
+html.kdk section:not(#proc):not(#contact)>div{border-color:#33342F!important}
+html.kdk section:not(#proc):not(#contact) h2,html.kdk section:not(#proc):not(#contact) h3,html.kdk .nxt span{color:#F6F6F3!important}
+html.kdk section:not(#proc):not(#contact)>div>div:first-child>span,html.kdk section:not(#proc):not(#contact)>div>div:first-child>p{color:#A9AAA3!important}
+html.kdk section:not(#proc):not(#contact)>div>div:not(:first-child){opacity:.35}
+html.kdk{--seam:#33342F}
+html.kdk section{border-color:#33342F!important}html.kdk #toTop{background:#121212!important;color:#F6F6F3!important;border-color:#33342F!important}html.kdk .bleed,html.kdk .bleed-t{--line:#33342F!important}
 /* story sections 40% further apart (18 Dec): 96 -> 134px, the turning point's extra margin 64 -> 90px */
 @media (min-width:761px){[style*="gap:96px"]{gap:134px!important}.bleed.tp[style*="margin:64px 0"]{margin:90px 0!important}}
 /* rule: slight parallax on every visual block, unless a section sets its own (hero layers) */
