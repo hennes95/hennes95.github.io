@@ -25,6 +25,18 @@
     if(blk.querySelector('[data-sc]')||blk.querySelector('#aaCmp'))return;var f=blk.querySelector('[style*="translate(-50%,-50%)"]');if(!f)return;
     if(!blk.dataset.h)blk.dataset.h=blk.style.height;var h=f.getBoundingClientRect().height;if(h<40)return;blk.style.height=small?Math.round(h+(innerWidth<761?64:120))+'px':blk.dataset.h;});}
   addEventListener('resize',frames);addEventListener('load',frames);setTimeout(frames,300);
+  /* mock windows that shrink by width (not by transform) scale their corner radius too, like a screenshot would */
+  var rws=null;
+  function rr(){
+    if(!rws){rws=[];document.querySelectorAll('section [style*="border-radius"]').forEach(function(e){
+      var m=/(?:^|;)\s*width:\s*(\d+)px/.exec(e.getAttribute('style')||''),own=m?+m[1]:0,ref=e;
+      if(!own&&/inset:\s*0/.test(e.getAttribute('style')||'')){var pm=/(?:^|;)\s*width:\s*(\d+)px/.exec(e.parentElement.getAttribute('style')||'');if(pm){own=+pm[1];ref=e.parentElement}}
+      var r=parseFloat(getComputedStyle(e).borderTopLeftRadius)||parseFloat(getComputedStyle(e).borderTopRightRadius);
+      if(own>=600&&r>=6&&e.style.borderRadius&&!/[%/]/.test(e.style.borderRadius))rws.push({e:e,ref:ref,w:own,r:e.style.borderRadius});});}
+    rws.forEach(function(o){var k=Math.min(1,o.ref.offsetWidth/o.w);
+      o.e.style.borderRadius=k<0.98?o.r.split(/\s+/).map(function(v){return (parseFloat(v)*k).toFixed(1)+'px'}).join(' '):o.r;});
+  }
+  addEventListener('resize',rr);addEventListener('load',rr);setTimeout(rr,350);
   addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);fit();setTimeout(fit,300);
 
   var cmp=document.getElementById('aaCmp');if(!cmp)return;
