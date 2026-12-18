@@ -17,6 +17,7 @@ Every case page (Aliado, Knowunity, next Aleph Alpha) follows these rules. Aliad
 - Serif (italic words in headlines, big numbers): `'New York', ui-serif, 'Instrument Serif', Georgia, serif`, italic, blue `#2B4BFF`. Never Instrument Serif alone.
 - Stat numbers: 56/56. Stat labels: 17/26, weight 400, `#3E4039`.
 - Fact icons (above a short fact in a grid cell): 32px, grey `#8A8B84`, about 2px line weight (Phosphor regular, or a 16-unit icon with stroke 1).
+- Fact and stat tiles: the icon or number sits right above its text (16px gap), together at the bottom of the tile. Texts of tiles in the same row get the same height (`js/tiles.js`), so icons and numbers line up; keep paired texts to the same number of lines where you can.
 - Principle and illustration icons: grey `#8A8B84` too. Blue is only for numbers, italic headline words and links.
 - Visuals inside a case (app screens, mockups, photos) may differ from project to project; the frame around them (rails, type, icons, spacing) stays the same.
 - Lines and dividers: solid `#E5E5E2` (about 7% black on `#F6F6F3`). Never semi-transparent, because overlapping seams get darker. On dark sections use solid `#33342F`.

@@ -273,3 +273,14 @@ def _solid(t):
 for _f in ('index.html', 'aliado/index.html', 'knowunity/index.html'):
     _p = OUT + _f; _t = open(_p).read(); open(_p, 'w').write(_solid(_t))
 print('seams solid')
+
+# ---------------- fact & stat tiles (18 Dec): icon or number sits right above its text, at the bottom of the tile;
+# texts in one row get the same height (js/tiles.js) so icons and numbers line up
+TILE_OLD = 'padding:28px 40px 32px;display:flex;flex-direction:column;justify-content:space-between;gap:24px'
+TILE_NEW = 'padding:28px 40px 32px;display:flex;flex-direction:column;justify-content:flex-end;gap:16px'
+for _f in ('aliado/index.html', 'knowunity/index.html'):
+    _p = OUT + _f; _t = open(_p).read()
+    _n = _t.count('<div style="background:#F6F6F3;' + TILE_OLD + '"')
+    _t = _t.replace('<div style="background:#F6F6F3;' + TILE_OLD + '"', '<div class="ctile" style="background:#F6F6F3;' + TILE_NEW + '"')
+    _t = _t.replace('</body>', '<script src="../js/tiles.js"></script>\n</body>', 1)
+    open(_p, 'w').write(_t); print('tiles', _f, _n)
