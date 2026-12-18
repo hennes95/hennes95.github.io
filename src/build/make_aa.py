@@ -106,13 +106,13 @@ main{max-width:1184px;margin:0 auto;padding:160px 40px;box-sizing:border-box;bor
 h1{margin:16px auto 0;max-width:760px;font-weight:500;font-size:clamp(36px,5vw,64px);line-height:1.06;letter-spacing:-1.8px;text-wrap:balance}
 h1 em{font-family:'New York',ui-serif,'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#2B4BFF}
 p{margin:16px auto 0;max-width:460px;font-size:17px;line-height:26px;color:#3E4039}
-form{margin:48px auto 0;max-width:420px;display:flex;border:1px solid #121212;border-radius:999px;overflow:hidden;background:#fff}
+form{margin:48px auto 0;max-width:420px;display:flex;border:1px solid #121212;border-radius:0;overflow:hidden;background:#fff}
 input{flex:1;min-width:0;border:0;padding:0 22px;height:56px;font:inherit;font-size:16px;background:transparent;outline:none}
 button{border:0;background:#121212;color:#F6F6F3;font:inherit;font-size:15px;font-weight:600;padding:0 24px;cursor:pointer}
-form:focus-within{box-shadow:0 0 0 3px rgba(43,75,255,.25)}
+form:focus-within{outline:2px solid #2B4BFF;outline-offset:2px}
 .err{min-height:22px;margin-top:14px;font-size:14px;color:#C2362B}
 .chk main{visibility:hidden}.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-@media (max-width:760px){.g-top div{padding:0 16px;margin:0 16px}main{padding:72px 16px;margin:0 16px}form{flex-direction:column;border-radius:16px}button{height:52px}}
+@media (max-width:760px){.g-top div{padding:0 16px;margin:0 16px}main{padding:72px 16px;margin:0 16px}form{flex-direction:column}input{flex:none;height:52px}button{height:52px}}
 </style></head><body>
 <div class="g-top"><div><a href="../"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M22 12H4M11 4.8L3.8 12 11 19.2"/></svg>Back</a></div></div>
 <main>
