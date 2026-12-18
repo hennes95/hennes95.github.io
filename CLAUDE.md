@@ -49,7 +49,7 @@ Instructions for Claude (Claude Code or a claude.ai chat) when working on this r
   - whether to rename "Control Plane" to "Studio" in the vision screen
   - whether the engineer in the session photo has agreed to appear
 - **Small leftovers:**
-  - Aleph Alpha needs one rebuild on the Mac (`AA_SRC=../aleph-alpha-source python3 src/build/build_site.py`) to pick up `js/parallax.js` and the scoped step-gap rule; after that, delete `js/px.js` (the old parallax, kept only for the encrypted page).
+  - Aleph Alpha needs one rebuild on the Mac (`AA_SRC=../aleph-alpha-source python3 src/build/build_site.py`) to pick up everything from 19 Dec: `js/parallax.js`, `js/countup.js`, the shared number/heading/tile rules and the scoped step-gap rule. Check its numbers, headings and tiles at 390 after that; then delete `js/px.js` (the old parallax, kept only for the encrypted page).
   - the "Final" page captures on the canvas are from before 18 Dec afternoon
 
 ## Style of working with Hannes
