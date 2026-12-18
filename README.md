@@ -28,6 +28,7 @@ rules/CASE-RULES.md      design rules every case page follows
 ```sh
 python3 src/build/make_kn.py      # only when the Knowunity source changes
 python3 src/build/build_site.py   # writes index.html, aliado/, knowunity/
+python3 src/build/check_site.py   # regression check, run before every push
 ```
 
 Images in sources are referenced as `/_blob/<id>`; the build maps them to `assets/<id>.<ext>`, so every image must exist in `assets/`.
