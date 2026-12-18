@@ -55,7 +55,9 @@
  #top [style*="linear-gradient(90deg,transparent 0,rgba(0,0,0,.1)"]{background:rgba(0,0,0,.1)!important}
  [style*="linear-gradient(90deg,transparent 0,var(--line)"]{background:var(--line)!important}
  /* card text: impact follows the headline instead of sitting at the bottom */
- [style*="padding:40px 40px 0"] [style*="margin-top:auto;padding-bottom:36px"]{margin-top:24px!important;padding-bottom:0!important}
+ /* impact block: at the bottom of the card, 16px below it like the 16px on the left (19 Dec) */
+ [style*="padding:40px 40px 0"] [style*="margin-top:auto;padding-bottom:40px"]{margin-top:auto!important;padding-top:24px;padding-bottom:16px!important}
+ html.fitm [style*="padding:40px 40px 0"] [style*="margin-top:auto;padding-bottom:40px"]{margin-top:0!important}
 }
 @media (max-width:760px){
  /* type audit: headings stay semibold at phone sizes (desktop uses medium) */
