@@ -236,6 +236,10 @@ out = rep(out, '<div style="position:absolute;left:50%;top:95px;width:1000px;hei
 # Step 01: drop the weak 15% stat (17 Dec)
 out = re.sub(r'<div style="display:flex;flex-direction:column;gap:4px"><span style="[^"]*--to:15" class="cu" aria-label="15%"></span><span style="[^"]*">finished all 10–12 steps</span></div>', '', out)
 assert 'finished all 10–12 steps' not in out
+# impact numbers (19 Dec): the CSS-only count-up (scroll timeline + style queries) breaks on iOS Safari. The number is
+# now plain text again and js/countup.js animates it, like every impact number on every case page
+out, _n = re.subn(r'<span style="([^"]*);--to:[\d.]+" class="cu[^"]*" aria-label="([^"]*)"></span>', r'<span class="cu" style="\1">\2</span>', out)
+assert _n == 6, _n
 for p in (os.path.join(PAGES, 'KnowunityCase.dc.html'),):
     open(p, 'w').write(out)
 print('ok', len(out))

@@ -15,7 +15,7 @@ Every case page (Aliado, Knowunity, next Aleph Alpha) follows these rules. Aliad
 - Section padding: 160px top and bottom on desktop (72px on phones). Process blocks: 2-column grids 540px tall, with 1px gaps as dividers.
 - Type tokens: label 12/16 uppercase with 1px tracking, `#55574F`; H2 64px (clamp 40–64); H3 44/50; body 17/26 `#3E4039`.
 - Serif (italic words in headlines, big numbers): `'New York', ui-serif, 'Instrument Serif', Georgia, serif`, italic, blue `#2B4BFF`. Never Instrument Serif alone.
-- Stat numbers: 56/56. Blue only for impact numbers (results, e.g. retention); numbers that describe the effort (interviews, tests, days) are grey `#8A8B84`. Stat labels: 17/26, weight 400, `#3E4039`.
+- Stat numbers: one style for every number on a case page (stat tiles, solution stats, problem figures): 56/56, 44–56 on tablets, 48/48 on phones; the % is the same size as the digits (19 Dec). Every impact number (blue) counts up from 0 when it scrolls into view (`js/countup.js`); effort numbers and figures don't. Blue only for impact numbers (results, e.g. retention); numbers that describe the effort (interviews, tests, days) are grey `#8A8B84`. Stat labels: 17/26, weight 400, `#3E4039`.
 - Fact icons (above a short fact in a grid cell): 32px, grey `#8A8B84`, about 2px line weight (Phosphor regular, or a 16-unit icon with stroke 1).
 - Fact and stat tiles: the icon or number sits right above its text (16px gap), together at the bottom of the tile. Texts of tiles in the same row get the same height (`js/tiles.js`), so icons and numbers line up; keep paired texts to the same number of lines where you can.
 - Principle and illustration icons: grey `#8A8B84` too. Blue is only for numbers, italic headline words and links.

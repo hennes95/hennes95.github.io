@@ -110,6 +110,7 @@ def page(title, helmet, body, js_mount, prefix, extra_css='', extra_html='', ext
 <script src="{prefix}js/video.js"></script>
 <script src="{prefix}js/keydark.js"></script>
 <script src="{prefix}js/parallax.js"></script>
+<script src="{prefix}js/countup.js"></script>
 <script>
 window.ABAR_BG=['#proc'];
 (function(){{if(!matchMedia('(hover:hover)').matches)return;[].forEach.call(document.querySelectorAll('.fx'),function(f){{var b=f.closest('.bleed')||f;
@@ -148,6 +149,14 @@ html.kdk section{border-color:#33342F!important}html.kdk #toTop{background:#1212
 /* story sections 40% further apart (18 Dec): 96 -> 134px, the turning point's extra margin 64 -> 90px */
 @media (min-width:761px){[style*="flex-direction:column;gap:96px"]{gap:134px!important}.bleed.tp[style*="margin:64px 0"]{margin:90px 0!important}}
 /* rule: slight parallax on every visual: js/parallax.js */
+/* numbers (19 Dec): every stat number on a case page has one style, 56/56 (44-56 on tablets, 48 on phones);
+   impact numbers count up via js/countup.js (the old CSS counter is switched off) */
+.cu,.cu::after{animation:none!important}.cu::after{content:none!important}
+.ctile>[style*="New York"],.kstat [style*="New York"],.sg [style*="New York"]{font-size:56px!important;line-height:56px!important}
+.sg [style*="New York"]>span{font-size:inherit!important}
+@media (min-width:761px) and (max-width:1279px){.ctile>[style*="New York"],.kstat [style*="New York"],.sg [style*="New York"]{font-size:clamp(44px,4.4vw,56px)!important;line-height:1!important}}
+@media (max-width:760px){.ctile>[style*="New York"],.kstat [style*="New York"],.sg [style*="New York"]{font-size:48px!important;line-height:48px!important}}
+
 /* tablet: every section heading scales like Aliado's (clamp 46-64px) */
 @media (min-width:761px) and (max-width:1439px){section:not(#contact) h2:not([style*="New York"]){font-size:clamp(46px,4.6vw,64px)!important}}
 
@@ -311,6 +320,8 @@ for _f in ('aliado/index.html', 'knowunity/index.html'):
     _p = OUT + _f; _t = open(_p).read()
     _n = _t.count('<div style="background:#F6F6F3;' + TILE_OLD + '"')
     _t = _t.replace('<div style="background:#F6F6F3;' + TILE_OLD + '"', '<div class="ctile" style="background:#F6F6F3;' + TILE_NEW + '"')
+    # stat tiles built without the fact-tile style (Aliado's 5 / 16 / 3) are tiles too (19 Dec)
+    _t = _t.replace('<div style="background:#F6F6F3;padding:28px 40px 32px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end', '<div class="ctile" style="background:#F6F6F3;padding:28px 40px 32px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end')
     _t = _t.replace('</body>', '<script src="../js/tiles.js"></script>\n</body>', 1)
     open(_p, 'w').write(_t); print('tiles', _f, _n)
 
