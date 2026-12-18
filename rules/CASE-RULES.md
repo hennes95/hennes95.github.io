@@ -30,7 +30,8 @@ Every case page (Aliado, Knowunity, next Aleph Alpha) follows these rules. Aliad
 
 ## Responsive
 - Breakpoints: phone ≤760px, tablet 761–1279px, desktop ≥1280px.
-- Phone: everything stacks to one column, with text before the visual. Side padding is 16px, and full-bleed blocks use −16px.
+- Phone: everything stacks to one column. Process steps show the visual first, then the text (19 Dec). Side padding is 16px, and full-bleed blocks use −16px.
+- Phone: fact and stat tiles in a row of two stay side by side; their text under the icon or number is 15/22 (19 Dec).
 - Visual stages built for a fixed width (notes, phones, cursor tags) are scaled with `zoom` to fit the column, never cropped. Cursor tags are hidden when a stage is rearranged.
 - Rows of phones scroll sideways on phones (scroll snap, the next phone peeks in).
 - Stat rows wrap to two per row on phones and shrink on tablets so nothing runs off the edge.

@@ -97,6 +97,8 @@ html.kdk section{border-color:#33342F!important}html.kdk #toTop{background:#1212
  [style*="padding:28px 40px 32px"] svg{width:32px!important;height:32px!important}
  [style*="padding:28px 40px 32px"] [style*="font-size:72px"]{display:block}
  [style*="padding:28px 40px 32px"] [style*="font-size:17px"]{margin-top:0!important}
+ /* fact and stat tiles: a row of two stays side by side (19 Dec, Hannes) */
+ div:has(>.ctile:nth-child(2):last-child){grid-template-columns:1fr 1fr!important}
  /* features: text first, then the clip, so its ↑ caption sits right under it */
  .bleed>.fx{order:-1}
  [style*="color:#C9CAC3;text-wrap:pretty"]{font-size:15px!important;line-height:22px!important}

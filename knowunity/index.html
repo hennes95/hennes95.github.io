@@ -97,6 +97,8 @@ html.kdk section{border-color:#33342F!important}html.kdk #toTop{background:#1212
  [style*="padding:28px 40px 32px"] svg{width:32px!important;height:32px!important}
  [style*="padding:28px 40px 32px"] [style*="font-size:72px"]{display:block}
  [style*="padding:28px 40px 32px"] [style*="font-size:17px"]{margin-top:0!important}
+ /* fact and stat tiles: a row of two stays side by side (19 Dec, Hannes) */
+ div:has(>.ctile:nth-child(2):last-child){grid-template-columns:1fr 1fr!important}
  /* features: text first, then the clip, so its ↑ caption sits right under it */
  .bleed>.fx{order:-1}
  [style*="color:#C9CAC3;text-wrap:pretty"]{font-size:15px!important;line-height:22px!important}
@@ -117,7 +119,7 @@ html.kdk section{border-color:#33342F!important}html.kdk #toTop{background:#1212
 }/* Knowunity case: phone layout for the canvas-built stages */
 @media (max-width:760px){
  .kg{grid-template-columns:1fr!important;height:auto!important}
- .kg>.kv,.kg>div:has(>.kv){order:2!important}
+ .kg>.kv,.kg>div:has(>.kv){order:-1!important}
  .kv{height:540px!important;zoom:var(--kz,.6)}
  .kg>div:has(>.kv){height:auto!important}
  .kg [style*="grid-template-rows:minmax(0,1.35fr)"]{grid-template-rows:auto!important}
@@ -138,6 +140,7 @@ html.kdk section{border-color:#33342F!important}html.kdk #toTop{background:#1212
  [style*="background:#F6F6F3"][style$="padding:40px"],[style*="padding:72px 40px 40px"]{padding:24px 16px 28px!important}
  .kstat{flex-direction:row!important;flex-wrap:wrap!important;gap:20px 24px!important}
  .kstat>div{min-width:0;flex:0 0 calc(50% - 12px)}
+ .kstat [style*="font-size:17px"]{font-size:15px!important;line-height:22px!important}
  .kstat [style*="font-size:56px"]{font-size:48px!important;line-height:48px!important}
 }
 @media (min-width:761px) and (max-width:1279px){

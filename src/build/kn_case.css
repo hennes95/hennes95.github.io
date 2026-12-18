@@ -1,7 +1,7 @@
 /* Knowunity case: phone layout for the canvas-built stages */
 @media (max-width:760px){
  .kg{grid-template-columns:1fr!important;height:auto!important}
- .kg>.kv,.kg>div:has(>.kv){order:2!important}
+ .kg>.kv,.kg>div:has(>.kv){order:-1!important}
  .kv{height:540px!important;zoom:var(--kz,.6)}
  .kg>div:has(>.kv){height:auto!important}
  .kg [style*="grid-template-rows:minmax(0,1.35fr)"]{grid-template-rows:auto!important}
@@ -22,6 +22,7 @@
  [style*="background:#F6F6F3"][style$="padding:40px"],[style*="padding:72px 40px 40px"]{padding:24px 16px 28px!important}
  .kstat{flex-direction:row!important;flex-wrap:wrap!important;gap:20px 24px!important}
  .kstat>div{min-width:0;flex:0 0 calc(50% - 12px)}
+ .kstat [style*="font-size:17px"]{font-size:15px!important;line-height:22px!important}
  .kstat [style*="font-size:56px"]{font-size:48px!important;line-height:48px!important}
 }
 @media (min-width:761px) and (max-width:1279px){
