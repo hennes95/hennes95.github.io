@@ -60,6 +60,8 @@ def assemble(root, sd):
     b = b.replace('opacity:{{ tagOp }}', 'opacity:0')
     b = re.sub(r'\s(?:value|onChange|onPointerDown|onPointerUp|onBlur)="\{\{ \w+ \}\}"', '', b)
     b = b.replace('<input class="cmp-in" type="range"', '<input class="cmp-in" type="range" value="50"')
+    b = b.replace('href="MainV12.dc.html"', 'href="../"').replace('href="AliadoCaseV12.dc.html"', 'href="../aliado/"')
+    assert '.dc.html' not in b
     left = re.findall(r'\{\{[^}]*\}\}', b)
     assert not left, left[:5]
     # scaled product mocks: mark them so aa_case.js can fit them to any width
