@@ -45,3 +45,4 @@ Every case page (Aliado, Knowunity, next Aleph Alpha) follows these rules. Aliad
 - Change sources, run `python3 src/build/build_site.py`, check at 1440, 1024 and 390px, then commit and push. Changes are pushed by default; say "don't push" to keep a change local.
 - The Mac copy is `Portfolio Fall 26/website.nosync`; it gets the latest with `git pull`. Never edit the built pages there by hand, only the sources.
 - Raw material never goes into the repo (it's public). Scratch files: `private/` (git ignores it).
+- Story steps: 134px apart on desktop (78px on phones). The "problem behind" step (`.tp`) turns the whole process section dark while it crosses the middle of the screen; the other steps fade to 35%.

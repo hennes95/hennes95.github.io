@@ -128,6 +128,8 @@ mount=js[js.index('componentDidMount() {')+len('componentDidMount() {'):js.index
 mount=mount.rstrip().rstrip('}')
 body=body.replace('href="MainV12.dc.html"','href="../"')
 CASE_M='''
+/* story sections 40% further apart (18 Dec): 96 -> 134px, the turning point's extra margin 64 -> 90px */
+@media (min-width:761px){[style*="gap:96px"]{gap:134px!important}.bleed.tp[style*="margin:64px 0"]{margin:90px 0!important}}
 /* rule: slight parallax on every visual block, unless a section sets its own (hero layers) */
 @media (prefers-reduced-motion:no-preference){
  [data-px]{view-timeline:--pxv block}
@@ -169,7 +171,7 @@ CASE_M='''
  [style*="font-size:44px"]{font-size:28px!important;line-height:34px!important;letter-spacing:-.7px!important}
  [style*="font-size:24px"]{font-size:20px!important;line-height:28px!important}
  ul[style*="grid-template-columns:repeat(3"]{display:none!important}
- [style*="gap:96px"]{gap:56px!important}
+ [style*="gap:96px"]{gap:78px!important}
  .fx{height:400px}
  .fx [style*="padding:40px 40px 36px"]>[style*="margin-top:auto"],.fx [style*="padding:40px 40px 36px"]>[style*="margin:auto 0 0"]{margin-top:20px!important}
  header>div{margin:0 16px!important;padding:0 16px!important}
@@ -292,6 +294,38 @@ for _f in ('aliado/index.html', 'knowunity/index.html'):
     _t = _t.replace('</body>', '<script src="../js/tiles.js"></script>\n</body>', 1)
     open(_p, 'w').write(_t); print('tiles', _f, _n)
 
+# ---------------- "problem behind" moment (18 Dec): like Aliado, the process section turns dark while the
+# problem-behind block crosses the middle of the screen (Aliado's #proc/.tp script does the toggling)
+DARK_CSS = ('#proc{transition:background-color .7s ease}#proc.dk{background:#121212}'
+            '#proc>div{transition:border-color .7s ease}#proc.dk>div{border-color:#33342F!important}'
+            '#proc h2,#proc>div>div:first-child>span,#proc>div>div:first-child>p{transition:color .7s ease}'
+            '#proc.dk h2{color:#F6F6F3}#proc.dk h2 em{color:#9DB0FF!important}'
+            '#proc.dk>div>div:first-child>span,#proc.dk>div>div:first-child>p{color:#A9AAA3!important}'
+            '.pstep{transition:opacity .7s ease}#proc.dk .pstep:not(.tp){opacity:.35}')
+def problem_dark(h, marker):
+    i = h.find('>The process<'); assert i > 0
+    st = h.rfind('<section', 0, i)
+    assert h[st:st + 9] == '<section ' and 'id="proc"' not in h[st:st + 200]
+    h = h[:st] + '<section id="proc" ' + h[st + 9:]
+    c = h.find('<div style="margin-top:80px;display:flex;flex-direction:column;gap:96px">', st)
+    assert c > 0
+    pos = h.index('>', c) + 1; out = []; n_tp = 0
+    while True:
+        m = re.compile(r'<div\b|</div>').search(h, pos)
+        if m.group(0) == '</div>': break  # end of the steps container
+        cs = m.start(); depth = 0
+        for k in re.finditer(r'<div\b|</div>', h[cs:]):
+            depth += 1 if k.group(0) != '</div>' else -1
+            if depth == 0: ce = cs + k.end(); break
+        out.append((cs, ce)); pos = ce
+    for cs, ce in reversed(out):
+        tp = marker in h[cs:ce]; n_tp += tp
+        h = h[:cs] + '<div class="pstep' + (' tp' if tp else '') + '" ' + h[cs + 5:]
+    assert n_tp == 1, (marker, n_tp)
+    return h.replace('</style>', DARK_CSS + '</style>', 1)
+for _f, _mk in (('knowunity/index.html', '04 · The problem behind it'),):
+    _p = OUT + _f; _t = problem_dark(open(_p).read(), _mk); open(_p, 'w').write(_t); print('problem dark', _f)
+
 # ---------------- Aleph Alpha case (18 Dec): built from a private source, published only encrypted (see make_aa.py)
 import sys as _sys
 _sys.path.insert(0, GEN)
@@ -303,6 +337,7 @@ if _sd:
     _amount = _js[_js.index('componentDidMount() {') + len('componentDidMount() {'):_js.index('renderVals()')].rstrip().rstrip('}')
     _html = page(_t, _h, _b, _amount, '../', CASE_M + '@media (max-width:760px){[style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}[style*="grid-template-columns:repeat(2"],[style*="grid-template-columns:1fr 1fr"]:not(.kg){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}[style*="grid-template-columns"]>*{min-width:0}}', abar('All work', '../#work'), open(GEN + 'aa_case.js').read())
     _html = _solid(_html)
+    _html = problem_dark(_html, '04 · Turning point')
     _t2 = _html.count('<div style="background:#F6F6F3;' + TILE_OLD + '"')
     _html = _html.replace('<div style="background:#F6F6F3;' + TILE_OLD + '"', '<div class="ctile" style="background:#F6F6F3;' + TILE_NEW + '"')
     _html = _html.replace('</body>', '<script src="../js/tiles.js"></script>\n</body>', 1)

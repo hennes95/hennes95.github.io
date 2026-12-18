@@ -20,6 +20,8 @@ em.s{font-family:"New York",ui-serif,"Instrument Serif",Georgia,serif;font-style
 </style>
 
 <style>
+/* story sections 40% further apart (18 Dec): 96 -> 134px, the turning point's extra margin 64 -> 90px */
+@media (min-width:761px){[style*="gap:96px"]{gap:134px!important}.bleed.tp[style*="margin:64px 0"]{margin:90px 0!important}}
 /* rule: slight parallax on every visual block, unless a section sets its own (hero layers) */
 @media (prefers-reduced-motion:no-preference){
  [data-px]{view-timeline:--pxv block}
@@ -61,7 +63,7 @@ em.s{font-family:"New York",ui-serif,"Instrument Serif",Georgia,serif;font-style
  [style*="font-size:44px"]{font-size:28px!important;line-height:34px!important;letter-spacing:-.7px!important}
  [style*="font-size:24px"]{font-size:20px!important;line-height:28px!important}
  ul[style*="grid-template-columns:repeat(3"]{display:none!important}
- [style*="gap:96px"]{gap:56px!important}
+ [style*="gap:96px"]{gap:78px!important}
  .fx{height:400px}
  .fx [style*="padding:40px 40px 36px"]>[style*="margin-top:auto"],.fx [style*="padding:40px 40px 36px"]>[style*="margin:auto 0 0"]{margin-top:20px!important}
  header>div{margin:0 16px!important;padding:0 16px!important}
