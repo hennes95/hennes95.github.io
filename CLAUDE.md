@@ -42,14 +42,14 @@ Instructions for Claude (Claude Code or a claude.ai chat) when working on this r
 
 ## Where we left off (18 Dec, Friday deadline)
 
-- All three cases are live and match the rules, including today's ones: grey effort numbers, the intro as one block, parallax via `js/px.js`, the whole page going dark at the key moment.
+- All three cases are live and match the rules, including today's ones: grey effort numbers, the intro as one block, parallax via `js/parallax.js`, the whole page going dark at the key moment.
 - **Regression check:** `python3 src/build/check_site.py` (built 18 Dec). Run it before every push; it must say OK. It loads every page at 1440, 1024 and 390 and fails on horizontal overflow, process steps not stacking under 761px, broken images, an element with two `class` attributes, dead internal links, and the Aleph Alpha gate (wrong password errors, right one unlocks). For Aleph Alpha's readable page build with `AA_SRC=../aleph-alpha-source AA_PLAIN=/tmp/aa-plain.html` and run the check with the same two variables; without them those parts are skipped and the output says so. Needs Python Playwright (`pip3 install playwright && python3 -m playwright install chromium`).
 - **Open questions for Hannes:**
   - the iteration count for Aleph Alpha's second stat ("3–5 hypotheses a week")
   - whether to rename "Control Plane" to "Studio" in the vision screen
   - whether the engineer in the session photo has agreed to appear
 - **Small leftovers:**
-  - Knowunity step 01: on phones, the Hypothesis note and PM cursor touch the right edge by a few px
+  - Aleph Alpha needs one rebuild on the Mac (`AA_SRC=../aleph-alpha-source python3 src/build/build_site.py`) to pick up `js/parallax.js` and the scoped step-gap rule; after that, delete `js/px.js` (the old parallax, kept only for the encrypted page).
   - the "Final" page captures on the canvas are from before 18 Dec afternoon
 
 ## Style of working with Hannes

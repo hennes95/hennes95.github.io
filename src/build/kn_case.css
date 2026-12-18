@@ -10,18 +10,25 @@
  .kg [style*="padding:28px 40px 32px"] svg{width:36px!important;height:36px!important}
  .kgoal{flex-direction:column!important;gap:40px!important;padding:48px 16px!important}
  .kgoal>[style*="position:absolute"]{display:none!important}
+ /* goals: the notes' and phone's stickers hang over their edges; scale the stage so they fit the column (414 = phone + PMF sticker on both sides) */
+ .kgoal>*{zoom:var(--gz,1)}
  .kblue{height:auto!important;padding:40px 0!important;justify-content:flex-start!important;overflow-x:auto!important;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
  .kblue::-webkit-scrollbar{display:none}
  .kblue>div{padding:0 24px!important;gap:20px!important;flex-shrink:0}
  .kblue figure{scroll-snap-align:center;flex-shrink:0}
  .khero>div{zoom:.72;height:780px!important}
  .khero img[src*="8f158ce1"]{display:none!important}
+ /* solution steps: text and stat cells get the phone padding like every other cell */
+ [style*="background:#F6F6F3"][style$="padding:40px"],[style*="padding:72px 40px 40px"]{padding:24px 16px 28px!important}
  .kstat{flex-direction:row!important;flex-wrap:wrap!important;gap:20px 24px!important}
  .kstat>div{min-width:0;flex:0 0 calc(50% - 12px)}
  .kstat [style*="font-size:56px"]{font-size:48px!important;line-height:48px!important}
 }
 @media (min-width:761px) and (max-width:1279px){
  .kv{zoom:var(--kt,1);height:calc(540px / var(--kt,1))!important}
+ /* the stage is drawn taller than its 540px design so it fills the cell; its centred content moves down by half the extra,
+    so pinned items (cursor tags, notes) move with it and the composition stays together */
+ .kv>:is([style*="position:absolute"],[style*="position: absolute"]):not([style*="inset"]){margin-top:calc((540px / var(--kt,1) - 540px) / 2)}
  .kg>div:has(>.kv){overflow:hidden}
  .kstat{flex-wrap:wrap!important;gap:16px 28px!important}
  .kstat [style*="font-size:56px"]{font-size:clamp(44px,4.4vw,56px)!important;line-height:1!important}

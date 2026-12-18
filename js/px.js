@@ -1,3 +1,4 @@
+/* OLD parallax, kept only for the encrypted Aleph Alpha page until it is rebuilt (it then loads js/parallax.js). Delete after that rebuild. */
 /* Rule: every visual on a case page drifts slightly (±14px) as you scroll, like the Aliado photos (img.pxi).
    - children of a composed block marked [data-px] drift inside it
    - every other picture (img, video, svg) drifts on its own; a cropped photo (object-fit:cover) is scaled up just enough

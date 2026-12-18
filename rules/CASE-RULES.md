@@ -21,10 +21,12 @@ Every case page (Aliado, Knowunity, next Aleph Alpha) follows these rules. Aliad
 - Principle and illustration icons: grey `#8A8B84` too. Blue is only for numbers, italic headline words and links.
 - Visuals inside a case (app screens, mockups, photos) may differ from project to project; the frame around them (rails, type, icons, spacing) stays the same.
 - Lines and dividers: solid `#E5E5E2` (about 7% black on `#F6F6F3`). Never semi-transparent, because overlapping seams get darker. On dark sections use solid `#33342F`.
-- Parallax: every image, video and visual block drifts slightly (±14px) as you scroll, handled for the whole page by `js/px.js` (no tagging needed). Pictures that fill their frame are scaled up just enough that no edge shows. Composed visuals (boards, phone rows, note stages) can carry `data-px` so their children drift together. Photos tagged `img.pxi` keep the Aliado script. A section with its own motion opts out with `data-nopx`. Off for reduced motion.
+- Parallax: every image, video and visual block drifts slightly (±14px) as you scroll, handled for the whole page by `js/parallax.js` (no tagging needed). Pictures that fill their frame are scaled up just enough that no edge shows. Composed visuals (boards, phone rows, note stages) can carry `data-px` so their children drift together. Photos tagged `img.pxi` keep the Aliado script. A section with its own motion opts out with `data-nopx`. Off for reduced motion.
 - Hero visual: edge to edge (`margin-left: calc(50% - 50vw); width: 100vw`).
 - Footer: 40px padding at top, left and right, content aligned to the top (761px and up).
 - Lines that cross each other stay one solid colour (`#DDDDDA`), so overlapping gaps don't turn darker.
+
+- Scripts never write `el.style` on page elements: that re-serialises the style attribute (`left:8px` becomes `left: 8px`) and silently breaks every `[style*="…"]` rule on the element. Use a class or a rule in a script-owned stylesheet (see `js/parallax.js`).
 
 ## Responsive
 - Breakpoints: phone ≤760px, tablet 761–1279px, desktop ≥1280px.
