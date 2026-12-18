@@ -139,8 +139,8 @@ mount=js[js.index('componentDidMount() {')+len('componentDidMount() {'):js.index
 mount=mount.rstrip().rstrip('}')
 body=body.replace('href="MainV12.dc.html"','href="../"')
 CASE_M='''
-/* tile icons on phones (19 Dec): 14px (40% under the 24px tried first), so two tiles fit side by side calmly */
-@media (max-width:760px){:is(.ctile,.kstat) svg,.kg :is(.ctile,.kstat) svg{width:14px!important;height:14px!important}}
+/* tile icons on phones (19 Dec): 28px, twice the 14px tried before; two tiles still fit side by side */
+@media (max-width:760px){:is(.ctile,.kstat) svg,.kg :is(.ctile,.kstat) svg{width:28px!important;height:28px!important}}
 /* smooth phone corners everywhere (19 Dec): browsers without corner-shape (Safari) get the same superellipse(1.5) corner
    as a mask; a mask would also cut off the frame's shadow, so there the shadow is drawn by the frame's parent */
 @supports not (corner-shape:superellipse(1.5)){
@@ -171,11 +171,11 @@ html.kdon .kdx{opacity:.35}
 /* numbers (19 Dec): every stat number on a case page has one style, 56/56 (44-56 on tablets, 48 on phones);
    impact numbers count up via js/countup.js (the old CSS counter is switched off) */
 .cu,.cu::after{animation:none!important}.cu::after{content:none!important}
-.ctile>[style*="New York"],.kstat [style*="New York"],.sg [style*="New York"]{font-size:56px!important;line-height:56px!important}
+.ctile>[style*="New York"],.kstat [style*="New York"],.sg [style*="New York"],.aaq{font-size:56px!important;line-height:56px!important}
 .sg [style*="New York"]>span{font-size:inherit!important}
-@media (min-width:761px) and (max-width:1279px){.ctile>[style*="New York"],.kstat [style*="New York"],.sg [style*="New York"]{font-size:clamp(44px,4.4vw,56px)!important;line-height:1!important}}
+@media (min-width:761px) and (max-width:1279px){.ctile>[style*="New York"],.kstat [style*="New York"],.sg [style*="New York"],.aaq{font-size:clamp(44px,4.4vw,56px)!important;line-height:1!important}}
 /* phones: 36/36 (19 Dec: a quarter smaller than 48, Hannes) */
-@media (max-width:760px){.ctile>[style*="New York"],.kstat [style*="New York"],.sg [style*="New York"]{font-size:36px!important;line-height:36px!important}}
+@media (max-width:760px){.ctile>[style*="New York"],.kstat [style*="New York"],.sg [style*="New York"],.aaq{font-size:36px!important;line-height:36px!important}}
 
 /* tablet: every section heading scales like Aliado's (clamp 46-64px) */
 @media (min-width:761px) and (max-width:1439px){section:not(#contact) h2:not([style*="New York"]){font-size:clamp(46px,4.6vw,64px)!important}}
@@ -242,8 +242,8 @@ html.kdon .kdx{opacity:.35}
  .nxt{padding:32px 16px!important}
  /* steps: icon/number on top, text right below; icons 14px on phones (19 Dec) */
  [style*="padding:28px 40px 32px"]{justify-content:flex-start!important;gap:12px!important;padding:24px 16px 28px!important}
- [style*="padding:28px 40px 32px"]>span[style*="width:52px"]{width:14px!important;height:14px!important;justify-content:flex-start!important}
- [style*="padding:28px 40px 32px"] svg{width:14px!important;height:14px!important}
+ [style*="padding:28px 40px 32px"]>span[style*="width:52px"]{width:28px!important;height:28px!important;justify-content:flex-start!important}
+ [style*="padding:28px 40px 32px"] svg{width:28px!important;height:28px!important}
  [style*="padding:28px 40px 32px"] [style*="font-size:72px"]{display:block}
  [style*="padding:28px 40px 32px"] [style*="font-size:17px"]{margin-top:0!important}
  /* fact and stat tiles: a row of two stays side by side (19 Dec, Hannes) */
@@ -416,6 +416,8 @@ if _sd:
     _html = case_post(_html)
     _t2 = _html.count('<div style="background:#F6F6F3;' + TILE_OLD + '"')
     _html = _html.replace('<div style="background:#F6F6F3;' + TILE_OLD + '"', '<div class="ctile" style="background:#F6F6F3;' + TILE_NEW + '"')
+    _html = _html.replace('<div style="background:#F6F6F3;' + TILE_NEW + '"', '<div class="ctile" style="background:#F6F6F3;' + TILE_NEW + '"')  # stat/fact tiles already written in the new style
+    _html = _html.replace('<div style="background:#F6F6F3;padding:28px 40px 32px;display:flex;flex-direction:column;justify-content:flex-start;gap:24px"', '<div class="ctile" style="background:#F6F6F3;padding:28px 40px 32px;display:flex;flex-direction:column;justify-content:flex-start;gap:24px"')  # step 01's tiles
     _html = _html.replace('</body>', '<script src="../js/tiles.js"></script>\n</body>', 1)
     _pw = os.environ.get('AA_PASS') or open(os.path.join(_sd, 'password.txt')).read().strip()
     os.makedirs(OUT + 'aleph-alpha', exist_ok=True)

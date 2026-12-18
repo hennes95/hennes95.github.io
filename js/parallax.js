@@ -27,7 +27,7 @@
     var pr=e.parentElement.getBoundingClientRect();
     if(Math.abs(r.width-pr.width)<4&&Math.abs(r.height-pr.height)<4){
       /* a cropped photo is scaled just enough to hide the drift; a framed screenshot moves with its frame, never cropped */
-      if(getComputedStyle(e).objectFit==='cover')add(e,(1+30/r.height).toFixed(3));else add(e.parentElement);
+      if(getComputedStyle(e).objectFit==='cover'||e.parentElement.hasAttribute('data-crop'))add(e,(1+30/r.height).toFixed(3));else add(e.parentElement);
     }else add(e);return false})}
   /* each frame: work out where every visual should be, then move it a fifth of the way there, until all have arrived */
   var tgt=new Map(),run=0;
