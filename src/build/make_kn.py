@@ -90,7 +90,11 @@ block05 = (
     '<span style="display:block;font-size:12px;line-height:16px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:#A9AAA3">05 · The problem behind it</span>'
     '<h3 style="margin:16px auto 0;font-weight:500;font-size:64px;line-height:1.06;letter-spacing:-1.8px;text-wrap:balance;color:#F6F6F3;max-width:900px">They wanted to understand, <em style="font-family:\'Instrument Serif\',serif;font-style:italic;font-weight:400;color:#6F8BFF;">without being judged</em></h3>'
     '<p style="margin:24px auto 0;max-width:560px;font-size:17px;line-height:26px;color:#C9CAC3;text-wrap:pretty">The flow data, our Lower Grades research, our UX researcher’s study and my teacher interviews all pointed the same way: students want help without the frustration and judgement they know from school.</p></div>')
-process = process[:d] + block04 + block05 + '</div></div></section>'
+# Option A (18 Dec): no separate research step. The data step (03) shows what students did; this panel says why,
+# naming its sources, with the student quote on its left (the original layout).
+dark = one(dark, 'They didn’t want to copy. They wanted to&nbsp;<em style="font-family:\'Instrument Serif\',serif;font-style:italic;font-weight:400;color:#6F8BFF;">understand</em>',
+           'They wanted to understand, <em style="font-family:\'Instrument Serif\',serif;font-style:italic;font-weight:400;color:#6F8BFF;">without being judged</em>')
+process = process[:d] + dark + '</div></div></section>'
 
 # ---- 4 solution
 solution = one(solution, 'Watch how it supports students from the moment they get stuck to the days after.',
@@ -181,7 +185,7 @@ def rep(o, a_, b_, expect=None):
     return o.replace(a_, b_)
 out = rep(out, 'rgba(0,0,0,.12)', 'rgba(0,0,0,.1)')
 out = rep(out, "font-family:'Instrument Serif',serif", "font-family:'New York',ui-serif,'Instrument Serif',Georgia,serif")
-out = rep(out, 'width="48" height="48" aria-hidden="true" fill="none" stroke="#8A8B84"', 'width="32" height="32" aria-hidden="true" fill="none" stroke="#8A8B84"', 6)
+out = rep(out, 'width="48" height="48" aria-hidden="true" fill="none" stroke="#8A8B84"', 'width="32" height="32" aria-hidden="true" fill="none" stroke="#8A8B84"', 4)
 out = rep(out, 'font-size:17px;line-height:26px;font-weight:400;color:#55574F', 'font-size:17px;line-height:26px;font-weight:400;color:#3E4039')
 out = rep(out, 'font-size:56px;line-height:56px;color:#2B4BFF', 'font-size:72px;line-height:72px;color:#2B4BFF')
 out = rep(out, '<span style="font-size:15px;line-height:22px;color:#55574F">', '<span style="font-size:17px;line-height:26px;color:#3E4039">')
