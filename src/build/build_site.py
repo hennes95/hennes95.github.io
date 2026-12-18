@@ -33,6 +33,8 @@ def abar(label, href):
             + ic(PH_ENV,'Email','mailto:hannes@designspace.studio') + ic(PH_LI,'LinkedIn','https://www.linkedin.com/in/hannes-m/')
             + f'<a class="ab-main" href="{href}"><span id="abLabel">{label}</span>{ARW}</a></div></nav>')
 ABAR_CSS='''
+/* iOS: no text autosizing. Visuals scaled with zoom (home cards, note stages) would otherwise get their small text enlarged and wrapped */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}section[id],article[id]{scroll-margin-top:64px}
 header{box-shadow:inset 0 1px 0 var(--seam,rgba(0,0,0,.1))}
 .rails::before,.rails::after{background:var(--seam,rgba(0,0,0,.1))!important}

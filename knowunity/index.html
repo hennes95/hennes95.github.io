@@ -159,6 +159,8 @@ html.kdk section{border-color:#33342F!important}html.kdk #toTop{background:#1212
  .kstat [style*="font-size:56px"]{font-size:clamp(44px,4.4vw,56px)!important;line-height:1!important}
 }
 
+/* iOS: no text autosizing. Visuals scaled with zoom (home cards, note stages) would otherwise get their small text enlarged and wrapped */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}section[id],article[id]{scroll-margin-top:64px}
 header{box-shadow:inset 0 1px 0 var(--seam,#E5E5E2)}
 .rails::before,.rails::after{background:var(--seam,#E5E5E2)!important}
