@@ -17,7 +17,7 @@
   }
   /* sketch panels on phones: shrink compositions wider than the panel */
   function sk(){[].forEach.call(document.querySelectorAll('[style*="background-color:#EFEEE9"],[style*="background-color:#2A2B27"]'),function(p){
-    [].forEach.call(p.children,function(c){c.style.zoom='';if(innerWidth>760)return;var w=Math.max(c.scrollWidth,c.getBoundingClientRect().width),pw=p.clientWidth;
+    [].forEach.call(p.children,function(c){c.style.zoom='';if(getComputedStyle(c).position==='absolute')return;var w=Math.max(c.scrollWidth,c.getBoundingClientRect().width),pw=p.clientWidth;
       if(w>pw*0.96){c.style.zoom=(pw*0.9/w).toFixed(3);}});});}
   addEventListener('resize',sk);addEventListener('load',sk);setTimeout(sk,300);
   /* plain screenshot frames (no data-sc) centred in a tall dark block: shrink the block with the image */

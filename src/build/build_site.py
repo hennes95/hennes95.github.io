@@ -344,7 +344,7 @@ if _sd:
     _t, _h, _b = make_aa.assemble(ROOT, _sd)
     _js = split(PF + 'AliadoCaseV12c.dc.html')[3]
     _amount = _js[_js.index('componentDidMount() {') + len('componentDidMount() {'):_js.index('renderVals()')].rstrip().rstrip('}')
-    _html = page(_t, _h, _b, _amount, '../', CASE_M + '@media (max-width:760px){[style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}[style*="grid-template-columns:repeat(2"],[style*="grid-template-columns:1fr 1fr"]:not(.kg){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}[style*="grid-template-columns"]>*{min-width:0}}', abar('All work', '../#work'), open(GEN + 'aa_case.js').read())
+    _html = page(_t, _h, _b, _amount, '../', CASE_M + '@media (max-width:1279px){[style*="right:56px;bottom:56px;transform:rotate(-6deg)"]{right:24px!important;bottom:24px!important;zoom:.8}}@media (max-width:760px){[style*="right:56px;bottom:56px;transform:rotate(-6deg)"]{right:12px!important;bottom:10px!important;zoom:.55}}@media (max-width:760px){[style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}[style*="grid-template-columns:repeat(2"],[style*="grid-template-columns:1fr 1fr"]:not(.kg){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}[style*="grid-template-columns"]>*{min-width:0}}', abar('All work', '../#work'), open(GEN + 'aa_case.js').read())
     _html = _solid(_html)
     _html = problem_dark(_html, '04 · Turning point')
     _t2 = _html.count('<div style="background:#F6F6F3;' + TILE_OLD + '"')
