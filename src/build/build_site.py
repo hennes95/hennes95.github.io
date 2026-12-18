@@ -329,7 +329,12 @@ def problem_dark(h, marker):
         out.append((cs, ce)); pos = ce
     for cs, ce in reversed(out):
         tp = marker in h[cs:ce]; n_tp += tp
-        h = h[:cs] + '<div class="pstep' + (' tp' if tp else '') + '" ' + h[cs + 5:]
+        cls = 'pstep' + (' tp' if tp else '')
+        tag_end = h.index('>', cs); mc = re.match(r'<div class="([^"]*)"', h[cs:tag_end])
+        if mc:  # keep the step's own class (e.g. Knowunity's .kg, which stacks it on phones): one class attribute only
+            h = h[:cs] + '<div class="' + cls + ' ' + mc.group(1) + '"' + h[cs + mc.end():]
+        else:
+            h = h[:cs] + '<div class="' + cls + '" ' + h[cs + 5:]
     assert n_tp == 1, (marker, n_tp)
     return h.replace('</style>', DARK_CSS + '</style>', 1)
 for _f, _mk in (('knowunity/index.html', '04 · The problem behind it'),):
