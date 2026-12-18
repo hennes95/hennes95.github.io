@@ -23,6 +23,8 @@
  .kblue{padding:32px 0!important}
  .kblue>div{padding:0 32px!important;gap:27px!important;flex-shrink:0;zoom:.75}
  .kblue figure{scroll-snap-align:center;flex-shrink:0}
+ /* step 02 widget (19 Dec, board KnS2W5M): the desktop stage, shrunk like the other phone rows and centred */
+ .kblue>.kw5{padding:0!important;margin:0 auto;zoom:.7}
  .khero>div{zoom:.72;height:780px!important}
  .khero img[src*="8f158ce1"]{display:none!important}
  /* solution steps: text and stat cells get the phone padding like every other cell */

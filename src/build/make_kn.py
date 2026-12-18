@@ -6,6 +6,8 @@ PAGES = os.path.join(HERE, "..", "pages")
 
 W9 = open(os.path.join(HERE, 'knowunity-canvas', 'W9.html')).read()
 W11 = open(os.path.join(HERE, 'knowunity-canvas', 'W11.html')).read()
+E8 = open(os.path.join(HERE, 'knowunity-canvas', 'KnHomeItE8.html')).read()   # canvas board KnHomeItE8 (19 Dec handoff)
+W5 = open(os.path.join(HERE, 'knowunity-canvas', 'KnS2W5.html')).read()       # canvas board KnS2W5 (19 Dec handoff)
 AL = open(os.path.join(PAGES, 'AliadoCaseV12c.dc.html')).read()
 
 def helm(s): return s[s.index('<helmet>') + 8:s.index('</helmet>')]
@@ -120,6 +122,38 @@ screen = screen.replace('border-radius:39px;corner-shape:superellipse(1.5);', ''
 newphone = ('<div class="kp"><div class="ks"><div style="position:absolute;left:0;top:0;width:266px;height:566px;'
             'transform:scale(.9248);transform-origin:0 0">' + screen + '</div></div></div>')
 solution = solution[:kp0] + newphone + solution[kp1:]
+# Step 03 home screen (19 Dec handoff, board KnHomeItE8): the same phone frame, the new screen inside it
+e0 = E8.index('<div class="kp">')
+d = 0
+for m in re.finditer(r'<div\b|</div>', E8[e0:]):
+    d += 1 if m.group() == '<div' else -1
+    if d == 0:
+        e1 = e0 + m.end(); break
+newhome = E8[e0:e1]
+assert 'Welcome to Knowunity' in newhome and 'Repeat your English vocab' in newhome
+k = solution.index(newphone)
+solution = solution[:k] + newhome + solution[k + len(newphone):]
+# Step 02 (19 Dec handoff, board KnS2W5): the check-in widget types its question, a day gets picked and it slides
+# into its slot on the home screen; 9s loop. Only the board's 760x600 stage is used, cropped to the 500px the phone
+# and the widget take, so the phone sits in the middle of the blue block (phones: see kn_case.css, from KnS2W5M)
+w0 = W5.index('<div style="position:absolute;left:252px;top:40px;width:760px;height:600px;transform:scale(1.0);transform-origin:0 0">')
+w0 = W5.index('>', w0) + 1
+w1 = W5.rindex('</div></div>\n</x-dc>')
+stage = W5[w0:w1]
+assert balanced(stage), (stage.count('<div'), stage.count('</div>'))
+css = W5[W5.index('@keyframes knPop'):W5.index('</style>', W5.index('@keyframes knPop'))]
+# reduced motion: the end state (the widget in its slot, Thursday picked) instead of the first frame
+css += ('\n@media (prefers-reduced-motion: reduce){.wslot{transform:translate(108.1px,43.9px) scale(.8138)}'
+        '.wch{background:#2B4BFF!important;color:#fff!important}.wsl{box-shadow:none!important;background:none!important}}')
+k = solution.index('Learns about each student')
+b1 = solution.rindex('<div class="k3"', 0, k)
+d = 0
+for m in re.finditer(r'<div\b|</div>', solution[b1:]):
+    d += 1 if m.group() == '<div' else -1
+    if d == 0:
+        b2 = b1 + m.end(); break
+assert 'When is your next Maths exam?' in solution[b1:b2]
+solution = solution[:b1] + '<style>' + css + '</style><div class="kw5" style="position:relative;width:500px;height:600px;flex-shrink:0">' + stage + '</div>' + solution[b2:]
 
 # Step 03 numbers: same size and gap as Steps 01-02
 k3 = solution.index('Turns into a learning companion')
@@ -254,7 +288,7 @@ out, _n = re.subn(r'<span style="([^"]*);--to:[\d.]+" class="cu[^"]*" aria-label
 assert _n == 6, _n
 # no captions inside the visuals (19 Dec): the step text says it; the phones stand on their own
 out, _n = re.subn(r'<figcaption>[^<]*</figcaption>', '', out)
-assert _n == 4, _n
+assert _n == 2, _n   # 4 until the step 02 phones (and their captions) gave way to the widget board
 for p in (os.path.join(PAGES, 'KnowunityCase.dc.html'),):
     open(p, 'w').write(out)
 print('ok', len(out))
