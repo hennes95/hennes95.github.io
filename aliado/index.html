@@ -69,34 +69,34 @@ html.kdon .kdx{opacity:.35}
 .bleed.ph .ft-i{transform:rotateY(180deg)}
 @media (max-width:760px){
  /* the generic phone swaps below never reach inside a scaled-down visual (stage, goals, hero, solution phones): those keep their desktop layout and only shrink as a whole (19 Dec) */
- [style*="padding:0 40px"]:not(:where(.kv,.kgoal,.khero,.kblue) *){padding-left:16px!important;padding-right:16px!important}
- [style*="padding:80px 40px 0"]:not(:where(.kv,.kgoal,.khero,.kblue) *){padding:48px 16px 0!important}
- [style*="padding:160px 40px 160px"]:not(:where(.kv,.kgoal,.khero,.kblue) *){padding:72px 16px!important}
- [style*="padding:160px 40px 56px"]:not(:where(.kv,.kgoal,.khero,.kblue) *){padding:72px 16px 40px!important}
- [style*="margin:0 -40px"]:not(:where(.kv,.kgoal,.khero,.kblue) *),[style*="margin:80px -40px 0"]:not(:where(.kv,.kgoal,.khero,.kblue) *){margin-left:-16px!important;margin-right:-16px!important}
- [style*="margin:80px -40px 0"]:not(:where(.kv,.kgoal,.khero,.kblue) *){margin-top:40px!important}
- [style*="margin:72px 0 0 calc"]:not(:where(.kv,.kgoal,.khero,.kblue) *){margin-top:40px!important}
- [style*="padding:48px 40px 48px"]:not(:where(.kv,.kgoal,.khero,.kblue) *){padding:32px 16px!important}
- [style*="padding:40px 40px"]:not(:where(.kv,.kgoal,.khero,.kblue) *){padding:24px 16px 28px!important}
- [style*="padding:28px 40px 32px"]:not(:where(.kv,.kgoal,.khero,.kblue) *),[style*="padding:32px 40px 32px"]:not(:where(.kv,.kgoal,.khero,.kblue) *),[style*="padding:40px 40px 44px"]:not(:where(.kv,.kgoal,.khero,.kblue) *){padding:24px 16px!important}
- [style*="grid-template-columns"]:not(:where(.kv,.kgoal,.khero,.kblue) *){grid-template-columns:1fr!important}
- [style*="grid-template-columns:1fr 1fr"]:not(:where(.kv,.kgoal,.khero,.kblue) *){grid-template-columns:1fr 1fr!important}
- [style*="grid-template-columns:repeat(4"]:not(:where(.kv,.kgoal,.khero,.kblue) *){grid-template-columns:1fr 1fr!important}
- [style*="grid-column:"]:not(:where(.kv,.kgoal,.khero,.kblue) *){grid-column:auto!important}[style*="grid-row:"]:not(:where(.kv,.kgoal,.khero,.kblue) *){grid-row:auto!important}
+ [style*="padding:0 40px"]:not(:where(.kv,.kgoal,.khero,.kblue,.aav) *){padding-left:16px!important;padding-right:16px!important}
+ [style*="padding:80px 40px 0"]:not(:where(.kv,.kgoal,.khero,.kblue,.aav) *){padding:48px 16px 0!important}
+ [style*="padding:160px 40px 160px"]:not(:where(.kv,.kgoal,.khero,.kblue,.aav) *){padding:72px 16px!important}
+ [style*="padding:160px 40px 56px"]:not(:where(.kv,.kgoal,.khero,.kblue,.aav) *){padding:72px 16px 40px!important}
+ [style*="margin:0 -40px"]:not(:where(.kv,.kgoal,.khero,.kblue,.aav) *),[style*="margin:80px -40px 0"]:not(:where(.kv,.kgoal,.khero,.kblue,.aav) *){margin-left:-16px!important;margin-right:-16px!important}
+ [style*="margin:80px -40px 0"]:not(:where(.kv,.kgoal,.khero,.kblue,.aav) *){margin-top:40px!important}
+ [style*="margin:72px 0 0 calc"]:not(:where(.kv,.kgoal,.khero,.kblue,.aav) *){margin-top:40px!important}
+ [style*="padding:48px 40px 48px"]:not(:where(.kv,.kgoal,.khero,.kblue,.aav) *){padding:32px 16px!important}
+ [style*="padding:40px 40px"]:not(:where(.kv,.kgoal,.khero,.kblue,.aav) *){padding:24px 16px 28px!important}
+ [style*="padding:28px 40px 32px"]:not(:where(.kv,.kgoal,.khero,.kblue,.aav) *),[style*="padding:32px 40px 32px"]:not(:where(.kv,.kgoal,.khero,.kblue,.aav) *),[style*="padding:40px 40px 44px"]:not(:where(.kv,.kgoal,.khero,.kblue,.aav) *){padding:24px 16px!important}
+ [style*="grid-template-columns"]:not(:where(.kv,.kgoal,.khero,.kblue,.aav) *){grid-template-columns:1fr!important}
+ [style*="grid-template-columns:1fr 1fr"]:not(:where(.kv,.kgoal,.khero,.kblue,.aav) *){grid-template-columns:1fr 1fr!important}
+ [style*="grid-template-columns:repeat(4"]:not(:where(.kv,.kgoal,.khero,.kblue,.aav) *){grid-template-columns:1fr 1fr!important}
+ [style*="grid-column:"]:not(:where(.kv,.kgoal,.khero,.kblue,.aav) *){grid-column:auto!important}[style*="grid-row:"]:not(:where(.kv,.kgoal,.khero,.kblue,.aav) *){grid-row:auto!important}
  .bleed[style*="height:540px"]{grid-template-columns:1fr!important;height:auto!important}
  .bleed[style*="height:540px"]>div[style*="isolation:isolate"]{height:260px;order:-1}
  .bleed[style*="height:540px"] [style*="grid-template-rows:minmax"]{grid-template-rows:auto!important}
- div[style*="grid-template-columns:repeat(3:not(:where(.kv,.kgoal,.khero,.kblue) *),minmax(0,1fr))"]:not([aria-hidden])>div{text-align:center;align-items:center!important}
- [style*="height:640px"]:not(:where(.kv,.kgoal,.khero,.kblue) *){height:260px!important}
- [style*="height:min(56vw:not(:where(.kv,.kgoal,.khero,.kblue) *),880px)"]{height:300px!important;min-height:0!important}
- img[style*="height:96px"]:not(:where(.kv,.kgoal,.khero,.kblue) *){height:56px!important}
- [style*="font-size:76px"]:not(:where(.kv,.kgoal,.khero,.kblue) *){font-size:40px!important;line-height:44px!important;letter-spacing:-1.2px!important}
- [style*="font-size:72px"]:not(:where(.kv,.kgoal,.khero,.kblue) *){font-size:56px!important;line-height:56px!important}
- [style*="font-size:64px"]:not(:where(.kv,.kgoal,.khero,.kblue) *){font-size:48px!important;line-height:48px!important}
- [style*="font-size:44px"]:not(:where(.kv,.kgoal,.khero,.kblue) *){font-size:28px!important;line-height:34px!important;letter-spacing:-.7px!important}
- [style*="font-size:24px"]:not(:where(.kv,.kgoal,.khero,.kblue) *){font-size:20px!important;line-height:28px!important}
- ul[style*="grid-template-columns:repeat(3"]:not(:where(.kv,.kgoal,.khero,.kblue) *){display:none!important}
- [style*="flex-direction:column;gap:96px"]:not(:where(.kv,.kgoal,.khero,.kblue) *){gap:78px!important}
+ div[style*="grid-template-columns:repeat(3:not(:where(.kv,.kgoal,.khero,.kblue,.aav) *),minmax(0,1fr))"]:not([aria-hidden])>div{text-align:center;align-items:center!important}
+ [style*="height:640px"]:not(:where(.kv,.kgoal,.khero,.kblue,.aav) *){height:260px!important}
+ [style*="height:min(56vw:not(:where(.kv,.kgoal,.khero,.kblue,.aav) *),880px)"]{height:300px!important;min-height:0!important}
+ img[style*="height:96px"]:not(:where(.kv,.kgoal,.khero,.kblue,.aav) *){height:56px!important}
+ [style*="font-size:76px"]:not(:where(.kv,.kgoal,.khero,.kblue,.aav) *){font-size:40px!important;line-height:44px!important;letter-spacing:-1.2px!important}
+ [style*="font-size:72px"]:not(:where(.kv,.kgoal,.khero,.kblue,.aav) *){font-size:56px!important;line-height:56px!important}
+ [style*="font-size:64px"]:not(:where(.kv,.kgoal,.khero,.kblue,.aav) *){font-size:48px!important;line-height:48px!important}
+ [style*="font-size:44px"]:not(:where(.kv,.kgoal,.khero,.kblue,.aav) *){font-size:28px!important;line-height:34px!important;letter-spacing:-.7px!important}
+ [style*="font-size:24px"]:not(:where(.kv,.kgoal,.khero,.kblue,.aav) *){font-size:20px!important;line-height:28px!important}
+ ul[style*="grid-template-columns:repeat(3"]:not(:where(.kv,.kgoal,.khero,.kblue,.aav) *){display:none!important}
+ [style*="flex-direction:column;gap:96px"]:not(:where(.kv,.kgoal,.khero,.kblue,.aav) *){gap:78px!important}
  .fx{height:400px}
  .fx [style*="padding:40px 40px 36px"]>[style*="margin-top:auto"],.fx [style*="padding:40px 40px 36px"]>[style*="margin:auto 0 0"]{margin-top:20px!important}
  header>div{margin:0 16px!important;padding:0 16px!important}

@@ -1,0 +1,19 @@
+/* Aleph Alpha only (the shared phone rules in CASE_M key on Aliado's exact padding strings).
+   Visuals (.aav: mock windows, boards, sketch stages) keep their desktop layout on phones and only shrink: no phone swaps reach inside them. */
+@media (max-width:1279px){[style*="right:56px;bottom:56px;transform:rotate(-6deg)"]{right:24px!important;bottom:24px!important;zoom:.8}}
+/* step grids: as tall as their content (540px at least on desktop and tablet) */
+@media (min-width:761px){.pstep[style*="height:540px"]{height:auto!important;min-height:540px}.pstep[style*="height:540px"] [style*="grid-template-rows:minmax(0,1.35fr)"]{grid-template-rows:1.35fr 1fr!important}}
+@media (max-width:760px){
+ [style*="right:56px;bottom:56px;transform:rotate(-6deg)"]{right:12px!important;bottom:10px!important;zoom:.55}
+ .pstep[style*="height:540px"]{height:auto!important}
+ [style*="grid-template-rows:minmax(0,1"]:not(:where(.aav *)){grid-template-rows:auto!important}
+ [style*="grid-template-columns"]:not(:where(.aav *)){grid-template-columns:minmax(0,1fr)!important}
+ [style*="grid-template-columns:repeat(2"]:not(:where(.aav *)),[style*="grid-template-columns:1fr 1fr"]:not(:where(.aav *)):not(.kg){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+ [style*="grid-template-columns"]:not(:where(.aav *))>*{min-width:0}
+ /* paddings written in other shorthands than Aliado's */
+ [style*="padding:48px 40px;"]:not(:where(.aav *)){padding:32px 16px!important}
+ [style*="padding:40px;"]:not(:where(.aav *)):not(.aav){padding:24px 16px 28px!important}
+ [style*="padding:32px 40px;"]:not(:where(.aav *)){padding:24px 16px!important}
+ [style*="padding:32px 40px 40px"]:not(:where(.aav *)){padding:24px 16px 28px!important}
+ [style*="padding:64px 40px"]:not(:where(.aav *)){padding:48px 16px!important}
+}
