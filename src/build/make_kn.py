@@ -163,6 +163,10 @@ def tag(x):
     x = re.sub(r'<div style="(display:flex;gap:32px)">(?=<div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:\'Instrument Serif\')', r'<div class="kstat" style="\1">', x)
     return x
 newbody = tag(newbody)
+# Step 02: my own cursor next to the MVP note (18 Dec)
+_mvp = 'Built fast and rough: scan, get the answer</p></div>'
+assert newbody.count(_mvp) == 1
+newbody = newbody.replace(_mvp, _mvp + '<div aria-hidden="true" style="position:absolute;right:64px;top:214px;z-index:2;display:flex;align-items:flex-start;gap:2px"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M1 1L14 9L8 10.5L5 17Z" fill="#2B4BFF" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"></path></svg><span style="margin-top:12px;background:#2B4BFF;color:#fff;border-radius:10px;padding:2px 8px;font-size:12px;font-weight:600">Me</span></div>')
 for c in ('kg', 'kv', 'kgoal', 'kblue', 'khero', 'kstat'):
     print(c, newbody.count('class="' + c + '"'))
 leftover = ' '.join(re.findall(r'>(Benedict|Leon|Linda|Hannes)<', newbody))
