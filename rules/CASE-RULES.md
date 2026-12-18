@@ -46,4 +46,5 @@ Every case page (Aliado, Knowunity, next Aleph Alpha) follows these rules. Aliad
 - The Mac copy is `Portfolio Fall 26/website.nosync`; it gets the latest with `git pull`. Never edit the built pages there by hand, only the sources.
 - Raw material never goes into the repo (it's public). Scratch files: `private/` (git ignores it).
 - Story steps: 134px apart on desktop (78px on phones). The "problem behind" step (`.tp`) turns the whole process section dark while it crosses the middle of the screen; the other steps fade to 35%.
+- Intro: the paragraphs under the hero (what it is, my role) read as one block, 16px apart, not as separate blocks.
 - Key moment rule: every case has one "problem behind" step (`.tp`). While it is in view the whole page goes dark (top bar, process section and the visible parts of the neighbouring sections; `js/keydark.js`), and switches back to light once it has passed.
