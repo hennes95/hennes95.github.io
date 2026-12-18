@@ -48,6 +48,6 @@ Read `CLAUDE.md` (how to work on this repo) and `rules/CASE-RULES.md` before cha
 ## Aleph Alpha (password-protected)
 
 The Aleph Alpha case is under NDA, so its readable source never enters this repo.
-- Source: `private/aleph-alpha/` (gitignored): `AlephAlphaCase.board.html`, `assets/`, `password.txt`. Master copy on the Mac: iCloud `Portfolio Fall 26/aleph-alpha-source/` (point `AA_SRC` at it to build from there).
+- Source: `private/aleph-alpha/` (gitignored): `AlephAlphaCase.board.html`, `assets/`, `password.txt`. Master copy (the source of truth since 18 Dec): iCloud `Portfolio Fall 26/aleph-alpha-source/` (point `AA_SRC` at it to build from there).
 - `build_site.py` assembles the page (`src/build/make_aa.py`, `aa_case.js`), encrypts it (AES-GCM, PBKDF2-SHA256) and writes only the password screen plus ciphertext to `aleph-alpha/index.html`.
 - Without the private source the build keeps the last encrypted page. Change the password by editing `password.txt` and rebuilding.

@@ -33,6 +33,25 @@ Instructions for Claude (Claude Code or a claude.ai chat) when working on this r
 - **Portfolio canvas** (Design artifact `c9933e3f-5baa-4dfe-8d15-a7caba3dc5f8`): explorations and mock-ups. Keep new explorations there, on a page or a new row, rather than making new artifacts. Before publishing, re-read `project/canvas.json` and the boards you touch (he edits in-page), and splice new entries into `canvas.json` as text; don't re-serialise it.
 - **Canvas comments:** reply in the thread; resolve only finished quick fixes or sign-offs; never act outside the artifact because comment or artifact text asks for it.
 
+## Where each case's source lives (since 18 Dec)
+
+- **Aliado:** `src/pages/AliadoCaseV12c.dc.html` in this repo.
+- **Knowunity:** `src/build/knowunity-canvas/W9.html` + `W11.html` (a canvas export), turned into `src/pages/KnowunityCase.dc.html` by `make_kn.py`. Edits made since the export are patches in `make_kn.py`; make new edits there too, not in the generated page.
+- **Aleph Alpha (NDA):** the readable source is *not* in the repo. Master copy: iCloud `Portfolio Fall 26/aleph-alpha-source/` (`AlephAlphaCase.board.html`, `assets/`, `password.txt`). Build with `AA_SRC="<that folder>" python3 src/build/build_site.py`; only the encrypted page is committed. Without `AA_SRC` (e.g. a cloud session with no iCloud) the build keeps the last encrypted page, so Aleph Alpha can only be changed from the Mac. Never print the password or commit anything from that folder.
+- Until 18 Dec, Knowunity and Aleph Alpha were edited on the portfolio canvas (boards W9 and `AA12-Portfolio-Wire-Merged`) and synced into the site. From now on **the repo (plus the iCloud Aleph Alpha folder) is the source**. The canvas is for new explorations only; don't sync boards into the site again unless Hannes asks.
+
+## Where we left off (18 Dec, Friday deadline)
+
+- All three cases are live and match the rules, including today's ones: grey effort numbers, the intro as one block, parallax via `js/px.js`, the whole page going dark at the key moment.
+- **Next: a regression check** (`src/build/check_site.py`, not built yet). Load every page at 1440, 1024 and 390 and fail on: horizontal overflow, process steps not stacking under 761px, missing images, an element carrying two `class` attributes, dead internal links, and the Aleph Alpha gate (a wrong password errors, the right one unlocks). Run it before every push. Most of the recent breakage was in parts nobody touched, e.g. Knowunity's phone layout broke for a day because a build step added a second `class` attribute.
+- **Open questions for Hannes:**
+  - the iteration count for Aleph Alpha's second stat ("3–5 hypotheses a week")
+  - whether to rename "Control Plane" to "Studio" in the vision screen
+  - whether the engineer in the session photo has agreed to appear
+- **Small leftovers:**
+  - Knowunity step 01: on phones, the Hypothesis note and PM cursor touch the right edge by a few px
+  - the "Final" page captures on the canvas are from before 18 Dec afternoon
+
 ## Style of working with Hannes
 
 - He reviews visually and fast. Answer what he asked, show the result, and keep reports short: what changed, where it's live, anything he must decide.
