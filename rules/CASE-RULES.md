@@ -58,3 +58,11 @@ Every case page (Aliado, Knowunity, next Aleph Alpha) follows these rules. Aliad
 - Story steps: 134px apart on desktop (78px on phones). The "problem behind" step (`.tp`) turns the whole process section dark while it crosses the middle of the screen; the other steps fade to 35%.
 - Intro: the paragraphs under the hero (what it is, my role) read as one block, 16px apart, not as separate blocks.
 - Key moment rule: every case has one "problem behind" step (`.tp`, already inverted). While it crosses the middle of the screen everything else on the page dims to 35% (top bar and fixed bars excepted; `js/keydark.js`), and comes back once it has passed. The step itself stays as it is; the page doesn't go dark (19 Dec).
+
+## Product mock-ups (app screens built in HTML, e.g. Aleph Alpha's Studio)
+- Corner radii: 8px on windows, 4px on tags and buttons, 3px on checkboxes and keys.
+- Icons are always vertically centred with their text.
+- Tags have no outline: a tinted background and a filled icon.
+- Icons are Material Symbols Outlined; scores and other figures use JetBrains Mono.
+- A mock keeps its design size (e.g. the app window renders at 1640×923, the detail view at 1736×920) and is scaled to the column width, so text sizes stay as designed.
+- Before/after slider: the whole window is the handle (mouse and touch; touch keeps vertical scrolling, a drag starts after 4px sideways). Chips "Before"/"After" show while hovering or dragging; the hint "Drag to see the before" shows until the first drag; the divider slides in from the before when the window comes into view.

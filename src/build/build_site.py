@@ -28,7 +28,8 @@ PH_ENV='M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A
 PH_LI='M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z'
 ARW='<svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;display:block" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M1.5 12H20.2M13 4.8L20.2 12L13 19.2"/></svg>'
 def abar(label, href):
-    ic=lambda d,a,h: f'<a class="ab-s" href="{h}" aria-label="{a}"{" target=\"_blank\" rel=\"noopener\"" if h.startswith("http") else ""}><svg viewBox="0 0 256 256" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="{d}"/></svg></a>'
+    TB=' target="_blank" rel="noopener"'  # (no backslashes inside f-string expressions: keeps the build running on Python 3.9)
+    ic=lambda d,a,h: f'<a class="ab-s" href="{h}" aria-label="{a}"{TB if h.startswith("http") else ""}><svg viewBox="0 0 256 256" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="{d}"/></svg></a>'
     return (f'<nav id="abar" aria-label="Quick actions"><div class="ab-in">'
             + ic(PH_ENV,'Email','mailto:hannes@designspace.studio') + ic(PH_LI,'LinkedIn','https://www.linkedin.com/in/hannes-m/')
             + f'<a class="ab-main" href="{href}"><span id="abLabel">{label}</span>{ARW}</a></div></nav>')
