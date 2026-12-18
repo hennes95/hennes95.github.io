@@ -169,6 +169,10 @@ newbody = tag(newbody)
 # Step 02: my own cursor next to the MVP note (18 Dec)
 _mvp = 'Built fast and rough: scan, get the answer</p></div>'
 assert newbody.count(_mvp) == 1
+# solution phones: no captions, the screens speak for themselves (18 Dec)
+for _cap in ('Scan, then get an explanation', 'Work through it step by step', 'Finish and celebrate'):
+    assert newbody.count('<figcaption>' + _cap + '</figcaption>') == 1, _cap
+    newbody = newbody.replace('<figcaption>' + _cap + '</figcaption>', '')
 # PM cursor on the hypothesis note (step 01), 18 Dec
 _hyp = '>Help with homework, a daily task, and students come back more often</p></div>'
 assert newbody.count(_hyp) == 1
