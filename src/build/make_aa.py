@@ -131,9 +131,9 @@ function show(html){document.open();document.write(html);document.close();}
 async function key(pw){var k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
 return crypto.subtle.deriveKey({name:'PBKDF2',salt:b(P.s),iterations:P.n,hash:'SHA-256'},k,{name:'AES-GCM',length:256},true,['decrypt']);}
 async function open_(k){var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b(P.i)},k,b(P.c));return new TextDecoder().decode(pt);}
-(async function(){var r=null;try{r=localStorage.getItem('aa-k')}catch(_){}if(!r)return;document.documentElement.classList.add('chk');try{if(document.readyState!=='complete')await new Promise(function(z){addEventListener('load',z)});var k=await crypto.subtle.importKey('raw',b(r),'AES-GCM',true,['decrypt']);show(await open_(k));}catch(e){try{localStorage.removeItem('aa-k')}catch(_){}document.documentElement.classList.remove('chk');}})();
+(async function(){var r=null;try{localStorage.removeItem('aa-k');r=sessionStorage.getItem('aa-k')}catch(_){}if(!r)return;document.documentElement.classList.add('chk');try{if(document.readyState!=='complete')await new Promise(function(z){addEventListener('load',z)});var k=await crypto.subtle.importKey('raw',b(r),'AES-GCM',true,['decrypt']);show(await open_(k));}catch(e){try{sessionStorage.removeItem('aa-k')}catch(_){}document.documentElement.classList.remove('chk');}})();
 document.getElementById('f').addEventListener('submit',async function(e){e.preventDefault();var pw=document.getElementById('pw').value,er=document.getElementById('err');er.textContent='';
-try{var k=await key(pw);var html=await open_(k);try{var raw=new Uint8Array(await crypto.subtle.exportKey('raw',k));localStorage.setItem('aa-k',btoa(String.fromCharCode.apply(null,raw)));}catch(_){}show(html);}
+try{var k=await key(pw);var html=await open_(k);try{var raw=new Uint8Array(await crypto.subtle.exportKey('raw',k));sessionStorage.setItem('aa-k',btoa(String.fromCharCode.apply(null,raw)));}catch(_){}show(html);}
 catch(x){er.textContent='That password doesn’t match. Try again, or write me for access.';var f=document.getElementById('f');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');}});
 </script>
 </body></html>'''
