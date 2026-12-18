@@ -98,7 +98,7 @@ process = process[:d] + dark + '</div></div></section>'
 
 # ---- 4 solution
 solution = one(solution, 'Watch how it supports students from the moment they get stuck to the days after.',
-               'From the moment students get stuck to the days after.')
+               'Students wanted to understand, not copy. So myAI now teaches step by step, learns each student’s week and checks in before tests.')
 solution = one(solution, '>2-day AI use in week 1<', '>AI use in week 1<')
 solution = one(solution, 'and students choose which ones they get.', 'and students choose which check-ins they get.')
 # Step 03: blue Home of AI (canvas board "Steps 02–03", version B) in the page's phone frame
