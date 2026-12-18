@@ -28,7 +28,7 @@ def src_dir(root):
 def _img_data(path):
     from PIL import Image
     im = Image.open(path)
-    im = im.convert('RGB')
+    im = im.convert('RGBA' if im.mode in ('RGBA', 'LA', 'P') and 'transparency' in im.info or im.mode in ('RGBA', 'LA') else 'RGB')  # keep the alpha of logos
     if im.width > 2000:
         im = im.resize((2000, round(im.height * 2000 / im.width)), Image.LANCZOS)
     b = io.BytesIO()
@@ -54,12 +54,6 @@ def assemble(root, sd):
     footer = ab[ab.index('<section id="contact"'):]
     root_div = ab[:ab.index('<header')]
     b = root_div + header + content + nxt + footer
-    # canvas bindings -> static values (the slider is driven by aa_case.js)
-    b = b.replace('ref="{{ setCmp }}"', 'id="aaCmp"')
-    b = b.replace('width:{{ beforeW }}', 'width:50%').replace('left:{{ beforeW }}', 'left:50%')
-    b = b.replace('opacity:{{ tagOp }}', 'opacity:0')
-    b = re.sub(r'\s(?:value|onChange|onPointerDown|onPointerUp|onBlur)="\{\{ \w+ \}\}"', '', b)
-    b = b.replace('<input class="cmp-in" type="range"', '<input class="cmp-in" type="range" value="50"')
     b = b.replace('href="MainV12.dc.html"', 'href="../"').replace('href="AliadoCaseV12.dc.html"', 'href="../aliado/"')
     assert '.dc.html' not in b
     left = re.findall(r'\{\{[^}]*\}\}', b)
