@@ -230,6 +230,9 @@ out = out.replace('<div class="kv" style="position:relative;background-color', '
 out = out.replace('<div class="kv" style="position:relative;height:100%;background-color', '<div class="kv" data-px style="position:relative;height:100%;background-color')
 out = rep(out, '<div style="position:absolute;inset:0;background-color:#EFEEE9', '<div data-px style="position:absolute;inset:0;background-color:#EFEEE9', 1)
 out = out.replace('<div class="kblue" style=', '<div class="kblue" data-px style=').replace('<div class="kgoal" style=', '<div class="kgoal" data-px style=')
+# hero (19 Dec): the illustration is centred on the phone (its centre sits 321px into the 1000x600 stage), so it stays in the
+# middle whatever the hero's height (phones use a shorter hero); its pieces drift like every other visual
+out = rep(out, '<div style="position:absolute;left:50%;top:95px;width:1000px;height:600px;margin-left:-500px">', '<div data-px style="position:absolute;left:50%;top:calc(50% - 321px);width:1000px;height:600px;margin-left:-500px">', 1)
 # Step 01: drop the weak 15% stat (17 Dec)
 out = re.sub(r'<div style="display:flex;flex-direction:column;gap:4px"><span style="[^"]*--to:15" class="cu" aria-label="15%"></span><span style="[^"]*">finished all 10–12 steps</span></div>', '', out)
 assert 'finished all 10–12 steps' not in out
