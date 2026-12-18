@@ -1,7 +1,7 @@
 /* Rule: every visual on a case page drifts slightly (±14px) as you scroll, like the Aliado photos (img.pxi).
    - children of a composed block marked [data-px] drift inside it
-   - every other picture (img, video, svg) drifts on its own; one that fills its frame is scaled up just
-     enough (30px) that the drift never shows an edge
+   - every other picture (img, video, svg) drifts on its own; a cropped photo (object-fit:cover) is scaled up just enough
+     (30px) that the drift never shows an edge; a screenshot that fills its frame moves together with the frame
    Opt out with data-nopx on a section that has its own motion. Off for reduced motion. */
 (function(){
   if(!document.getElementById('proc')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
@@ -19,8 +19,10 @@
     for(var a=e.parentElement;a;a=a.parentElement)if(seen.has(a))return false;
     if(r.width*r.height<40000)return false;
     var pr=e.parentElement.getBoundingClientRect();
-    if(Math.abs(r.width-pr.width)<4&&Math.abs(r.height-pr.height)<4)e.style.scale=(1+30/r.height).toFixed(3);
-    add(e);return false})}
+    if(Math.abs(r.width-pr.width)<4&&Math.abs(r.height-pr.height)<4){
+      /* a cropped photo is scaled just enough to hide the drift; a framed screenshot moves with its frame, never cropped */
+      if(getComputedStyle(e).objectFit==='cover'){e.style.scale=(1+30/r.height).toFixed(3);add(e)}else add(e.parentElement);
+    }else add(e);return false})}
   function f(){var vh=innerHeight||900;classify(vh);items.forEach(function(el){var r=el.getBoundingClientRect();
     var cur=parseFloat((el.style.translate||'0 0').split(' ')[1])||0,top=r.top-cur;
     if(r.bottom<-100||top>vh+100)return;

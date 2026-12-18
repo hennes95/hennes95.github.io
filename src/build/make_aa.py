@@ -66,7 +66,7 @@ def assemble(root, sd):
     assert not left, left[:5]
     # scaled product mocks: mark them so aa_case.js can fit them to any width
     b = b.replace('<div style="position:relative;width:1736px;height:920px;transform:scale(', '<div data-sc="1736x920" style="position:relative;width:1736px;height:920px;transform:scale(')
-    b = b.replace('<div style="position:absolute;left:0;top:0;width:2048px;height:994px;transform:scale(', '<div data-sc="2048x994" style="position:absolute;left:0;top:0;width:2048px;height:994px;transform:scale(')
+    b = re.sub(r'<div style="position:absolute;left:0;top:0;width:(\d+)px;height:(\d+)px;transform:scale\(', r'<div data-sc="\1x\2" style="position:absolute;left:0;top:0;width:\1px;height:\2px;transform:scale(', b)
     b = b.replace('<div style="position:relative;width:1264px;height:711px;', '<div data-sc="1264x711" style="transform-origin:0 0;position:relative;width:1264px;height:711px;')
     # images inline
     ad = os.path.join(sd, 'assets')
