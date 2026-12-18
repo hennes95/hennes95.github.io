@@ -35,6 +35,8 @@ html.kdk section{border-color:#33342F!important}html.kdk #toTop{background:#1212
 /* story sections 40% further apart (18 Dec): 96 -> 134px, the turning point's extra margin 64 -> 90px */
 @media (min-width:761px){[style*="flex-direction:column;gap:96px"]{gap:134px!important}.bleed.tp[style*="margin:64px 0"]{margin:90px 0!important}}
 /* rule: slight parallax on every visual: js/parallax.js */
+/* tablet: every section heading scales like Aliado's (clamp 46-64px) */
+@media (min-width:761px) and (max-width:1439px){section:not(#contact) h2:not([style*="New York"]){font-size:clamp(46px,4.6vw,64px)!important}}
 
 [style*="background:#E5E5E2"]{background-color:#E5E5E2!important}
 @media (hover:hover){.bleed:hover .ft-i,.bleed.ph .ft-i,.fx:focus .ft-i{transform:none}.bleed:not(.sol) .ft-i{transform:none!important}.bleed.sol .ft-i{transform:rotateY(180deg)!important}.fx{cursor:default}.fx.solz{cursor:pointer}}
@@ -82,6 +84,10 @@ html.kdk section{border-color:#33342F!important}html.kdk #toTop{background:#1212
 @media (max-width:760px){
  /* type audit scale */
  h2[style*="clamp(40px,4.6vw,64px)"]{font-size:32px!important;line-height:36px!important;letter-spacing:-.8px!important}
+ /* every section heading (not only Aliado's markup) gets the same phone size, so it stands apart from the 24px step headings (19 Dec) */
+ section:not(#contact) h2:not([style*="New York"]){font-size:32px!important;line-height:36px!important;letter-spacing:-.8px!important}
+ /* step caption -> step heading: 8px on phones (19 Dec, Hannes) */
+ span+h3{margin-top:8px!important}
  [style*="font-size:44px"]{font-size:24px!important;line-height:30px!important;letter-spacing:-.4px!important}
  [style*="font-size:72px"],[style*="font-size:64px"]{font-size:28px!important;line-height:34px!important}
  #contact h2{font-size:32px!important;line-height:36px!important;letter-spacing:-.3px!important}
