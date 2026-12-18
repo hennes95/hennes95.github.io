@@ -44,3 +44,10 @@ GitHub Pages updates about a minute after a push.
 ## Rules
 
 Read `CLAUDE.md` (how to work on this repo) and `rules/CASE-RULES.md` before changing a case page. A new case reuses the Aliado header, footer and "Next up" link, and adds its own CSS only for parts Aliado doesn't have.
+
+## Aleph Alpha (password-protected)
+
+The Aleph Alpha case is under NDA, so its readable source never enters this repo.
+- Source: `private/aleph-alpha/` (gitignored): `AlephAlphaCase.board.html`, `assets/`, `password.txt`. Master copy on the Mac: iCloud `Portfolio Fall 26/aleph-alpha-source/` (point `AA_SRC` at it to build from there).
+- `build_site.py` assembles the page (`src/build/make_aa.py`, `aa_case.js`), encrypts it (AES-GCM, PBKDF2-SHA256) and writes only the password screen plus ciphertext to `aleph-alpha/index.html`.
+- Without the private source the build keeps the last encrypted page. Change the password by editing `password.txt` and rebuilding.

@@ -232,6 +232,13 @@ title,helmet,body,js=split(PF+'MainV12.dc.html')
 body=body.replace('href="AliadoCaseV12.dc.html"','href="aliado/"').replace('<header style="--fg:{{ hFg }};','<header style="--hbg:{{ hBg }};--fg:{{ hFg }};',1)
 js=js.replace("'AliadoCaseV12.dc.html'","'aliado/'").replace("/\\.dc\\.html$/.test(c[6])","!/^https?:/.test(c[6])")
 assert "!/^https?:/.test(c[6])" in js
+# Aleph Alpha (18 Dec): the card opens the password-protected case
+if os.path.exists(OUT + 'aleph-alpha/index.html'):
+    assert body.count('<a href="#work-aa" class="cta-rise"') == 1
+    body = body.replace('<a href="#work-aa" class="cta-rise"', '<a href="aleph-alpha/" class="cta-rise"', 1)
+    _ea = "ea: ['#F6F6F3', '#121212', 'rgba(0,0,0,.1)', '#121212', '#F6F6F3', '#33342F', '']"
+    assert js.count(_ea) == 1
+    js = js.replace(_ea, _ea[:-3] + "'aleph-alpha/']")
 LAND_M=open(GEN+'landing_mobile.css').read() if os.path.exists(GEN+'landing_mobile.css') else ''
 html=f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -284,3 +291,26 @@ for _f in ('aliado/index.html', 'knowunity/index.html'):
     _t = _t.replace('<div style="background:#F6F6F3;' + TILE_OLD + '"', '<div class="ctile" style="background:#F6F6F3;' + TILE_NEW + '"')
     _t = _t.replace('</body>', '<script src="../js/tiles.js"></script>\n</body>', 1)
     open(_p, 'w').write(_t); print('tiles', _f, _n)
+
+# ---------------- Aleph Alpha case (18 Dec): built from a private source, published only encrypted (see make_aa.py)
+import sys as _sys
+_sys.path.insert(0, GEN)
+import make_aa
+_sd = make_aa.src_dir(ROOT)
+if _sd:
+    _t, _h, _b = make_aa.assemble(ROOT, _sd)
+    _js = split(PF + 'AliadoCaseV12c.dc.html')[3]
+    _amount = _js[_js.index('componentDidMount() {') + len('componentDidMount() {'):_js.index('renderVals()')].rstrip().rstrip('}')
+    _html = page(_t, _h, _b, _amount, '../', CASE_M + '@media (max-width:760px){[style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}[style*="grid-template-columns:repeat(2"],[style*="grid-template-columns:1fr 1fr"]:not(.kg){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}[style*="grid-template-columns"]>*{min-width:0}}', abar('All work', '../#work'), open(GEN + 'aa_case.js').read())
+    _html = _solid(_html)
+    _t2 = _html.count('<div style="background:#F6F6F3;' + TILE_OLD + '"')
+    _html = _html.replace('<div style="background:#F6F6F3;' + TILE_OLD + '"', '<div class="ctile" style="background:#F6F6F3;' + TILE_NEW + '"')
+    _html = _html.replace('</body>', '<script src="../js/tiles.js"></script>\n</body>', 1)
+    _pw = os.environ.get('AA_PASS') or open(os.path.join(_sd, 'password.txt')).read().strip()
+    os.makedirs(OUT + 'aleph-alpha', exist_ok=True)
+    open(OUT + 'aleph-alpha/index.html', 'w').write(make_aa.gate(make_aa.encrypt(_html, _pw)))
+    if os.environ.get('AA_PLAIN'):  # local check only, never inside the repo
+        open(os.environ['AA_PLAIN'], 'w').write(_html)
+    print('aleph-alpha (encrypted)', len(_html))
+else:
+    print('aleph-alpha: no private source, kept the last encrypted page')
