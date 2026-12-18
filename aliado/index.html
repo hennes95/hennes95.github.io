@@ -20,8 +20,22 @@ em.s{font-family:"New York",ui-serif,"Instrument Serif",Georgia,serif;font-style
 </style>
 
 <style>
-/* tile icons on phones (19 Dec): 24px, about 25-33% smaller than desktop's 32px, so two tiles fit side by side calmly */
-@media (max-width:760px){:is(.ctile,.kstat) svg{width:24px!important;height:24px!important}}
+/* tile icons on phones (19 Dec): 14px (40% under the 24px tried first), so two tiles fit side by side calmly */
+@media (max-width:760px){:is(.ctile,.kstat) svg,.kg :is(.ctile,.kstat) svg{width:14px!important;height:14px!important}}
+/* smooth phone corners everywhere (19 Dec): browsers without corner-shape (Safari) get the same superellipse(1.5) corner
+   as a mask; a mask would also cut off the frame's shadow, so there the shadow is drawn by the frame's parent */
+@supports not (corner-shape:superellipse(1.5)){
+ .kp{--sr:46px}.ks{--sr:37px}
+ [style*="corner-shape:superellipse(1.5)"][style*="border-radius:48px"]{--sr:48px}
+ [style*="corner-shape:superellipse(1.5)"][style*="border-radius:46px"]{--sr:46px}
+ [style*="corner-shape:superellipse(1.5)"][style*="border-radius:44px"]{--sr:44px}
+ [style*="corner-shape:superellipse(1.5)"][style*="border-radius:39px"]{--sr:39px}
+ [style*="corner-shape:superellipse(1.5)"][style*="border-radius:37px"]{--sr:37px}
+ [style*="corner-shape:superellipse(1.5)"][style*="border-radius:35px"]{--sr:35px}
+ :is(.kp,.ks,[style*="corner-shape:superellipse(1.5)"]:is([style*="border-radius:48px"],[style*="border-radius:46px"],[style*="border-radius:44px"],[style*="border-radius:39px"],[style*="border-radius:37px"],[style*="border-radius:35px"])){-webkit-mask-box-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Cpath d='M200.0 0.0 L214.5 0.2 L223.7 0.6 L231.5 1.4 L238.5 2.4 L244.8 3.8 L250.7 5.4 L256.2 7.4 L261.3 9.7 L266.0 12.2 L270.4 15.1 L274.5 18.3 L278.3 21.7 L281.7 25.5 L284.9 29.6 L287.8 34.0 L290.3 38.7 L292.6 43.8 L294.6 49.3 L296.2 55.2 L297.6 61.5 L298.6 68.5 L299.4 76.3 L299.8 85.5 L300.0 100.0 L300.0 200.0 L299.8 214.5 L299.4 223.7 L298.6 231.5 L297.6 238.5 L296.2 244.8 L294.6 250.7 L292.6 256.2 L290.3 261.3 L287.8 266.0 L284.9 270.4 L281.7 274.5 L278.3 278.3 L274.5 281.7 L270.4 284.9 L266.0 287.8 L261.3 290.3 L256.2 292.6 L250.7 294.6 L244.8 296.2 L238.5 297.6 L231.5 298.6 L223.7 299.4 L214.5 299.8 L200.0 300.0 L100.0 300.0 L85.5 299.8 L76.3 299.4 L68.5 298.6 L61.5 297.6 L55.2 296.2 L49.3 294.6 L43.8 292.6 L38.7 290.3 L34.0 287.8 L29.6 284.9 L25.5 281.7 L21.7 278.3 L18.3 274.5 L15.1 270.4 L12.2 266.0 L9.7 261.3 L7.4 256.2 L5.4 250.7 L3.8 244.8 L2.4 238.5 L1.4 231.5 L0.6 223.7 L0.2 214.5 L0.0 200.0 L0.0 100.0 L0.2 85.5 L0.6 76.3 L1.4 68.5 L2.4 61.5 L3.8 55.2 L5.4 49.3 L7.4 43.8 L9.7 38.7 L12.2 34.0 L15.1 29.6 L18.3 25.5 L21.7 21.7 L25.5 18.3 L29.6 15.1 L34.0 12.2 L38.7 9.7 L43.8 7.4 L49.3 5.4 L55.2 3.8 L61.5 2.4 L68.5 1.4 L76.3 0.6 L85.5 0.2 L100.0 0.0Z'/%3E%3C/svg%3E") 100 / var(--sr) stretch;mask-border:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Cpath d='M200.0 0.0 L214.5 0.2 L223.7 0.6 L231.5 1.4 L238.5 2.4 L244.8 3.8 L250.7 5.4 L256.2 7.4 L261.3 9.7 L266.0 12.2 L270.4 15.1 L274.5 18.3 L278.3 21.7 L281.7 25.5 L284.9 29.6 L287.8 34.0 L290.3 38.7 L292.6 43.8 L294.6 49.3 L296.2 55.2 L297.6 61.5 L298.6 68.5 L299.4 76.3 L299.8 85.5 L300.0 100.0 L300.0 200.0 L299.8 214.5 L299.4 223.7 L298.6 231.5 L297.6 238.5 L296.2 244.8 L294.6 250.7 L292.6 256.2 L290.3 261.3 L287.8 266.0 L284.9 270.4 L281.7 274.5 L278.3 278.3 L274.5 281.7 L270.4 284.9 L266.0 287.8 L261.3 290.3 L256.2 292.6 L250.7 294.6 L244.8 296.2 L238.5 297.6 L231.5 298.6 L223.7 299.4 L214.5 299.8 L200.0 300.0 L100.0 300.0 L85.5 299.8 L76.3 299.4 L68.5 298.6 L61.5 297.6 L55.2 296.2 L49.3 294.6 L43.8 292.6 L38.7 290.3 L34.0 287.8 L29.6 284.9 L25.5 281.7 L21.7 278.3 L18.3 274.5 L15.1 270.4 L12.2 266.0 L9.7 261.3 L7.4 256.2 L5.4 250.7 L3.8 244.8 L2.4 238.5 L1.4 231.5 L0.6 223.7 L0.2 214.5 L0.0 200.0 L0.0 100.0 L0.2 85.5 L0.6 76.3 L1.4 68.5 L2.4 61.5 L3.8 55.2 L5.4 49.3 L7.4 43.8 L9.7 38.7 L12.2 34.0 L15.1 29.6 L18.3 25.5 L21.7 21.7 L25.5 18.3 L29.6 15.1 L34.0 12.2 L38.7 9.7 L43.8 7.4 L49.3 5.4 L55.2 3.8 L61.5 2.4 L68.5 1.4 L76.3 0.6 L85.5 0.2 L100.0 0.0Z'/%3E%3C/svg%3E") 100 fill / var(--sr) stretch;border-radius:0!important}
+ :is(.kp,[style*="corner-shape:superellipse(1.5)"][style*="box-shadow:0 30px 60px"]){box-shadow:none!important}
+ :has(>:is(.kp,[style*="corner-shape:superellipse(1.5)"][style*="box-shadow:0 30px 60px"])){filter:drop-shadow(0 22px 26px rgba(40,56,130,.2)) drop-shadow(0 2px 3px rgba(40,56,130,.12))}
+}
 /* key moment (19 Dec): while the "problem behind" step (.tp) crosses the middle of the screen, everything else
    on the page dims to 35%; the step itself stays as it is (it is already inverted). js/keydark.js marks the parts. */
 .kdx{transition:opacity .7s ease}
@@ -41,7 +55,8 @@ html.kdon .kdx{opacity:.35}
 .ctile>[style*="New York"],.kstat [style*="New York"],.sg [style*="New York"]{font-size:56px!important;line-height:56px!important}
 .sg [style*="New York"]>span{font-size:inherit!important}
 @media (min-width:761px) and (max-width:1279px){.ctile>[style*="New York"],.kstat [style*="New York"],.sg [style*="New York"]{font-size:clamp(44px,4.4vw,56px)!important;line-height:1!important}}
-@media (max-width:760px){.ctile>[style*="New York"],.kstat [style*="New York"],.sg [style*="New York"]{font-size:48px!important;line-height:48px!important}}
+/* phones: 36/36 (19 Dec: a quarter smaller than 48, Hannes) */
+@media (max-width:760px){.ctile>[style*="New York"],.kstat [style*="New York"],.sg [style*="New York"]{font-size:36px!important;line-height:36px!important}}
 
 /* tablet: every section heading scales like Aliado's (clamp 46-64px) */
 @media (min-width:761px) and (max-width:1439px){section:not(#contact) h2:not([style*="New York"]){font-size:clamp(46px,4.6vw,64px)!important}}
@@ -53,34 +68,35 @@ html.kdon .kdx{opacity:.35}
 .fx .ft{margin:0 -1px -1px 0}
 .bleed.ph .ft-i{transform:rotateY(180deg)}
 @media (max-width:760px){
- [style*="padding:0 40px"]{padding-left:16px!important;padding-right:16px!important}
- [style*="padding:80px 40px 0"]{padding:48px 16px 0!important}
- [style*="padding:160px 40px 160px"]{padding:72px 16px!important}
- [style*="padding:160px 40px 56px"]{padding:72px 16px 40px!important}
- [style*="margin:0 -40px"],[style*="margin:80px -40px 0"]{margin-left:-16px!important;margin-right:-16px!important}
- [style*="margin:80px -40px 0"]{margin-top:40px!important}
- [style*="margin:72px 0 0 calc"]{margin-top:40px!important}
- [style*="padding:48px 40px 48px"]{padding:32px 16px!important}
- [style*="padding:40px 40px"]{padding:24px 16px 28px!important}
- [style*="padding:28px 40px 32px"],[style*="padding:32px 40px 32px"],[style*="padding:40px 40px 44px"]{padding:24px 16px!important}
- [style*="grid-template-columns"]{grid-template-columns:1fr!important}
- [style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr 1fr!important}
- [style*="grid-template-columns:repeat(4"]{grid-template-columns:1fr 1fr!important}
- [style*="grid-column:"]{grid-column:auto!important}[style*="grid-row:"]{grid-row:auto!important}
+ /* the generic phone swaps below never reach inside a scaled-down visual (stage, goals, hero, solution phones): those keep their desktop layout and only shrink as a whole (19 Dec) */
+ [style*="padding:0 40px"]:not(:where(.kv,.kgoal,.khero,.kblue) *){padding-left:16px!important;padding-right:16px!important}
+ [style*="padding:80px 40px 0"]:not(:where(.kv,.kgoal,.khero,.kblue) *){padding:48px 16px 0!important}
+ [style*="padding:160px 40px 160px"]:not(:where(.kv,.kgoal,.khero,.kblue) *){padding:72px 16px!important}
+ [style*="padding:160px 40px 56px"]:not(:where(.kv,.kgoal,.khero,.kblue) *){padding:72px 16px 40px!important}
+ [style*="margin:0 -40px"]:not(:where(.kv,.kgoal,.khero,.kblue) *),[style*="margin:80px -40px 0"]:not(:where(.kv,.kgoal,.khero,.kblue) *){margin-left:-16px!important;margin-right:-16px!important}
+ [style*="margin:80px -40px 0"]:not(:where(.kv,.kgoal,.khero,.kblue) *){margin-top:40px!important}
+ [style*="margin:72px 0 0 calc"]:not(:where(.kv,.kgoal,.khero,.kblue) *){margin-top:40px!important}
+ [style*="padding:48px 40px 48px"]:not(:where(.kv,.kgoal,.khero,.kblue) *){padding:32px 16px!important}
+ [style*="padding:40px 40px"]:not(:where(.kv,.kgoal,.khero,.kblue) *){padding:24px 16px 28px!important}
+ [style*="padding:28px 40px 32px"]:not(:where(.kv,.kgoal,.khero,.kblue) *),[style*="padding:32px 40px 32px"]:not(:where(.kv,.kgoal,.khero,.kblue) *),[style*="padding:40px 40px 44px"]:not(:where(.kv,.kgoal,.khero,.kblue) *){padding:24px 16px!important}
+ [style*="grid-template-columns"]:not(:where(.kv,.kgoal,.khero,.kblue) *){grid-template-columns:1fr!important}
+ [style*="grid-template-columns:1fr 1fr"]:not(:where(.kv,.kgoal,.khero,.kblue) *){grid-template-columns:1fr 1fr!important}
+ [style*="grid-template-columns:repeat(4"]:not(:where(.kv,.kgoal,.khero,.kblue) *){grid-template-columns:1fr 1fr!important}
+ [style*="grid-column:"]:not(:where(.kv,.kgoal,.khero,.kblue) *){grid-column:auto!important}[style*="grid-row:"]:not(:where(.kv,.kgoal,.khero,.kblue) *){grid-row:auto!important}
  .bleed[style*="height:540px"]{grid-template-columns:1fr!important;height:auto!important}
  .bleed[style*="height:540px"]>div[style*="isolation:isolate"]{height:260px;order:-1}
  .bleed[style*="height:540px"] [style*="grid-template-rows:minmax"]{grid-template-rows:auto!important}
- div[style*="grid-template-columns:repeat(3,minmax(0,1fr))"]:not([aria-hidden])>div{text-align:center;align-items:center!important}
- [style*="height:640px"]{height:260px!important}
- [style*="height:min(56vw,880px)"]{height:300px!important;min-height:0!important}
- img[style*="height:96px"]{height:56px!important}
- [style*="font-size:76px"]{font-size:40px!important;line-height:44px!important;letter-spacing:-1.2px!important}
- [style*="font-size:72px"]{font-size:56px!important;line-height:56px!important}
- [style*="font-size:64px"]{font-size:48px!important;line-height:48px!important}
- [style*="font-size:44px"]{font-size:28px!important;line-height:34px!important;letter-spacing:-.7px!important}
- [style*="font-size:24px"]{font-size:20px!important;line-height:28px!important}
- ul[style*="grid-template-columns:repeat(3"]{display:none!important}
- [style*="flex-direction:column;gap:96px"]{gap:78px!important}
+ div[style*="grid-template-columns:repeat(3:not(:where(.kv,.kgoal,.khero,.kblue) *),minmax(0,1fr))"]:not([aria-hidden])>div{text-align:center;align-items:center!important}
+ [style*="height:640px"]:not(:where(.kv,.kgoal,.khero,.kblue) *){height:260px!important}
+ [style*="height:min(56vw:not(:where(.kv,.kgoal,.khero,.kblue) *),880px)"]{height:300px!important;min-height:0!important}
+ img[style*="height:96px"]:not(:where(.kv,.kgoal,.khero,.kblue) *){height:56px!important}
+ [style*="font-size:76px"]:not(:where(.kv,.kgoal,.khero,.kblue) *){font-size:40px!important;line-height:44px!important;letter-spacing:-1.2px!important}
+ [style*="font-size:72px"]:not(:where(.kv,.kgoal,.khero,.kblue) *){font-size:56px!important;line-height:56px!important}
+ [style*="font-size:64px"]:not(:where(.kv,.kgoal,.khero,.kblue) *){font-size:48px!important;line-height:48px!important}
+ [style*="font-size:44px"]:not(:where(.kv,.kgoal,.khero,.kblue) *){font-size:28px!important;line-height:34px!important;letter-spacing:-.7px!important}
+ [style*="font-size:24px"]:not(:where(.kv,.kgoal,.khero,.kblue) *){font-size:20px!important;line-height:28px!important}
+ ul[style*="grid-template-columns:repeat(3"]:not(:where(.kv,.kgoal,.khero,.kblue) *){display:none!important}
+ [style*="flex-direction:column;gap:96px"]:not(:where(.kv,.kgoal,.khero,.kblue) *){gap:78px!important}
  .fx{height:400px}
  .fx [style*="padding:40px 40px 36px"]>[style*="margin-top:auto"],.fx [style*="padding:40px 40px 36px"]>[style*="margin:auto 0 0"]{margin-top:20px!important}
  header>div{margin:0 16px!important;padding:0 16px!important}
@@ -105,10 +121,10 @@ html.kdon .kdx{opacity:.35}
  [style*="padding-left:40px;font-family"]{padding-left:16px!important;margin-left:0!important}
  [style*="max-width:1184px;margin:0 auto"]{margin-left:16px!important;margin-right:16px!important}
  .nxt{padding:32px 16px!important}
- /* steps: icon/number on top, text right below; icon matches the 28px numbers */
+ /* steps: icon/number on top, text right below; icons 14px on phones (19 Dec) */
  [style*="padding:28px 40px 32px"]{justify-content:flex-start!important;gap:12px!important;padding:24px 16px 28px!important}
- [style*="padding:28px 40px 32px"]>span[style*="width:52px"]{width:32px!important;height:32px!important;justify-content:flex-start!important}
- [style*="padding:28px 40px 32px"] svg{width:32px!important;height:32px!important}
+ [style*="padding:28px 40px 32px"]>span[style*="width:52px"]{width:14px!important;height:14px!important;justify-content:flex-start!important}
+ [style*="padding:28px 40px 32px"] svg{width:14px!important;height:14px!important}
  [style*="padding:28px 40px 32px"] [style*="font-size:72px"]{display:block}
  [style*="padding:28px 40px 32px"] [style*="font-size:17px"]{margin-top:0!important}
  /* fact and stat tiles: a row of two stays side by side (19 Dec, Hannes) */

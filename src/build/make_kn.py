@@ -135,9 +135,21 @@ for m in re.finditer(r'<div\b|</div>', process[mv0:]):
     depth += 1 if m.group() == '<div' else -1
     if depth == 0:
         mv1 = mv0 + m.end(); break
+# the MVP frame gets a wrapper that carries its position (19 Dec): on browsers without corner-shape the frame's smooth
+# corners are a mask, which would cut off its own shadow, so the shadow moves to the wrapper there (CASE_M)
+fr0 = process.rfind('<div style="align-self:flex-start;margin-top:56px;margin-right:60px;transform:rotate(-2deg);', 0, mv0)
+assert fr0 > 0 and process.index('>', fr0) + 1 == mv0, 'MVP frame'
+process = (process[:fr0] + '<div style="align-self:flex-start;margin-top:56px;margin-right:60px;transform:rotate(-2deg);flex-shrink:0">'
+           + process[fr0:mv0].replace('align-self:flex-start;margin-top:56px;margin-right:60px;transform:rotate(-2deg);', '', 1) + process[mv0:])
+_shift = len('<div style="align-self:flex-start;margin-top:56px;margin-right:60px;transform:rotate(-2deg);flex-shrink:0">') - len('align-self:flex-start;margin-top:56px;margin-right:60px;transform:rotate(-2deg);')
+mv0 += _shift; mv1 += _shift
+assert process[mv1:mv1 + 6] == '</div>'
+process = process[:mv1 + 6] + '</div>' + process[mv1 + 6:]
 process = (process[:mv0] + '<div style="position:relative;width:100%;height:100%;border-radius:39px;corner-shape:superellipse(1.5);overflow:hidden;background:#0B0B0C">'
            '<img src="/_blob/348f911e665c2ba10a2d790cc0476d96" alt="Homework scanner MVP: the answer, with follow-ups for step-by-step, shorter or simpler terms" '
-           'style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div>' + process[mv1:])
+           'style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block">'
+           # dynamic island (19 Dec): the screenshot has none; same island as the other phones, scaled to this 266px screen
+           '<div style="position:absolute;top:8px;left:50%;margin-left:-43px;width:86px;height:24px;border-radius:999px;background:#000;z-index:5"></div></div>' + process[mv1:])
 # ---- 5 cursor tags: roles, not names
 names = {'Benedict': 'CEO', 'Leon': 'PM', 'Linda': 'UX researcher', 'Hannes': 'Me'}
 def roles(x):
