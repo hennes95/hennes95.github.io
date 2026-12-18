@@ -35,6 +35,10 @@ def abar(label, href):
 ABAR_CSS='''
 /* iOS: no text autosizing. Visuals scaled with zoom (home cards, note stages) would otherwise get their small text enlarged and wrapped */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* one italic serif everywhere (19 Dec): New York switches to its thin display cut from ~60px up, so large italics
+   looked lighter than the 44px ones. Every italic from 36px up uses the 44px optical size. */
+[style*="New York"]:not([style*="font-size:1"]):not([style*="font-size:2"]){font-variation-settings:"opsz" 44}
+[style*="New York"] [style*="apple-system"]{font-variation-settings:normal}
 html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}section[id],article[id]{scroll-margin-top:64px}
 header{box-shadow:inset 0 1px 0 var(--seam,rgba(0,0,0,.1))}
 .rails::before,.rails::after{background:var(--seam,rgba(0,0,0,.1))!important}
@@ -134,18 +138,18 @@ mount=js[js.index('componentDidMount() {')+len('componentDidMount() {'):js.index
 mount=mount.rstrip().rstrip('}')
 body=body.replace('href="MainV12.dc.html"','href="../"')
 CASE_M='''
-/* key moment: the whole page goes dark with #proc.dk (js/keydark.js) */
-body,header,section:not(#proc),header *,section:not(#proc) h2,section:not(#proc) h3,section:not(#proc) p,section:not(#proc) span{transition:background-color .7s ease,color .7s ease,border-color .7s ease,opacity .7s ease}
-html.kdk,html.kdk body{background:#121212}
-html.kdk header{background:#121212!important;color:#F6F6F3!important;border-color:#33342F!important;box-shadow:none!important}
-html.kdk header *{color:#F6F6F3!important;border-color:#33342F!important}
-html.kdk section:not(#proc):not(#contact){background:#121212!important}
-html.kdk section:not(#proc):not(#contact)>div{border-color:#33342F!important}
-html.kdk section:not(#proc):not(#contact) h2,html.kdk section:not(#proc):not(#contact) h3,html.kdk .nxt span{color:#F6F6F3!important}
-html.kdk section:not(#proc):not(#contact)>div>div:first-child>span,html.kdk section:not(#proc):not(#contact)>div>div:first-child>p{color:#A9AAA3!important}
-html.kdk section:not(#proc):not(#contact)>div>div:not(:first-child){opacity:.35}
-html.kdk{--seam:#33342F}
-html.kdk section{border-color:#33342F!important}html.kdk #toTop{background:#121212!important;color:#F6F6F3!important;border-color:#33342F!important}html.kdk .bleed,html.kdk .bleed-t{--line:#33342F!important}
+/* tile icons on phones (19 Dec): 24px, about 25-33% smaller than desktop's 32px, so two tiles fit side by side calmly */
+@media (max-width:760px){:is(.ctile,.kstat) svg{width:24px!important;height:24px!important}}
+/* key moment (19 Dec): while the "problem behind" step (.tp) crosses the middle of the screen, everything else
+   on the page dims to 35%; the step itself stays as it is (it is already inverted). js/keydark.js marks the parts. */
+.kdx{transition:opacity .7s ease}
+html.kdon .kdx{opacity:.35}
+/* dividers inside a section (19 Dec): a full-width block's top and bottom lines run on past the rails and fade
+   out towards the screen edges, like the home page's dividers (.fl, set by the build) */
+.fl{position:relative}
+.fl::before,.fl::after{content:"";position:absolute;left:50%;width:100vw;margin-left:-50vw;height:1px;background:linear-gradient(90deg,transparent 0,#E5E5E2 calc(50% - 600px),transparent calc(50% - 600px),transparent calc(50% + 600px),#E5E5E2 calc(50% + 600px),transparent 100%);pointer-events:none;z-index:3}
+.fl::before{top:-1px}.fl::after{bottom:-1px}
+@media (max-width:760px){.fl::before,.fl::after{content:none}}
 /* story sections 40% further apart (18 Dec): 96 -> 134px, the turning point's extra margin 64 -> 90px */
 @media (min-width:761px){[style*="flex-direction:column;gap:96px"]{gap:134px!important}.bleed.tp[style*="margin:64px 0"]{margin:90px 0!important}}
 /* rule: slight parallax on every visual: js/parallax.js */
@@ -358,9 +362,27 @@ def problem_dark(h, marker):
         else:
             h = h[:cs] + '<div class="' + cls + '" ' + h[cs + 5:]
     assert n_tp == 1, (marker, n_tp)
-    return h.replace('</style>', DARK_CSS + '</style>', 1)
+    return h
 for _f, _mk in (('knowunity/index.html', '04 · The problem behind it'),):
     _p = OUT + _f; _t = problem_dark(open(_p).read(), _mk); open(_p, 'w').write(_t); print('problem dark', _f)
+
+# ---------------- key moment + section dividers (19 Dec), all case pages
+def case_post(h):
+    # the key-moment script toggles 'kd' (dim the rest, js/keydark.js); the old dark '.dk' CSS stays unused
+    n = h.count("classList.toggle('dk',"); assert n == 1, n
+    h = h.replace("classList.toggle('dk',", "classList.toggle('kd',")
+    # full-width blocks with a top line get fading lines past the rails
+    def fl(m):
+        tag = m.group(0)
+        if 'class="' in tag: return tag.replace('class="', 'class="fl ', 1)
+        return tag.replace('<div ', '<div class="fl" ', 1)
+    h, k = re.subn(r'<div (?:class="[^"]*" )?(?:data-px )?style="margin:0 -40px;[^"]*border-top:1px solid #E5E5E2[^"]*"', fl, h)
+    # a block that clips its content (overflow:hidden) cannot draw outside itself: its wrapper carries the lines
+    h = h.replace('<div style="margin-top:80px"><div class="fl kgoal"', '<div class="fl" style="margin-top:80px"><div class="kgoal"')
+    print('fading dividers', k)
+    return h
+for _f in ('aliado/index.html', 'knowunity/index.html'):
+    _p = OUT + _f; _t = case_post(open(_p).read()); open(_p, 'w').write(_t)
 
 # ---------------- Aleph Alpha case (18 Dec): built from a private source, published only encrypted (see make_aa.py)
 import sys as _sys
@@ -374,6 +396,7 @@ if _sd:
     _html = page(_t, _h, _b, _amount, '../', CASE_M + '@media (max-width:1279px){[style*="right:56px;bottom:56px;transform:rotate(-6deg)"]{right:24px!important;bottom:24px!important;zoom:.8}}@media (max-width:760px){[style*="right:56px;bottom:56px;transform:rotate(-6deg)"]{right:12px!important;bottom:10px!important;zoom:.55}}@media (max-width:760px){[style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}[style*="grid-template-columns:repeat(2"],[style*="grid-template-columns:1fr 1fr"]:not(.kg){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}[style*="grid-template-columns"]>*{min-width:0}}', abar('All work', '../#work'), open(GEN + 'aa_case.js').read())
     _html = _solid(_html)
     _html = problem_dark(_html, '04 · Turning point')
+    _html = case_post(_html)
     _t2 = _html.count('<div style="background:#F6F6F3;' + TILE_OLD + '"')
     _html = _html.replace('<div style="background:#F6F6F3;' + TILE_OLD + '"', '<div class="ctile" style="background:#F6F6F3;' + TILE_NEW + '"')
     _html = _html.replace('</body>', '<script src="../js/tiles.js"></script>\n</body>', 1)

@@ -144,6 +144,10 @@ em.s{font-family:"New York",ui-serif,"Instrument Serif",Georgia,serif;font-style
 
 /* iOS: no text autosizing. Visuals scaled with zoom (home cards, note stages) would otherwise get their small text enlarged and wrapped */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* one italic serif everywhere (19 Dec): New York switches to its thin display cut from ~60px up, so large italics
+   looked lighter than the 44px ones. Every italic from 36px up uses the 44px optical size. */
+[style*="New York"]:not([style*="font-size:1"]):not([style*="font-size:2"]){font-variation-settings:"opsz" 44}
+[style*="New York"] [style*="apple-system"]{font-variation-settings:normal}
 html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}section[id],article[id]{scroll-margin-top:64px}
 header{box-shadow:inset 0 1px 0 var(--seam,#E5E5E2)}
 .rails::before,.rails::after{background:var(--seam,#E5E5E2)!important}

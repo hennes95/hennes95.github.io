@@ -240,6 +240,9 @@ assert 'finished all 10–12 steps' not in out
 # now plain text again and js/countup.js animates it, like every impact number on every case page
 out, _n = re.subn(r'<span style="([^"]*);--to:[\d.]+" class="cu[^"]*" aria-label="([^"]*)"></span>', r'<span class="cu" style="\1">\2</span>', out)
 assert _n == 6, _n
+# no captions inside the visuals (19 Dec): the step text says it; the phones stand on their own
+out, _n = re.subn(r'<figcaption>[^<]*</figcaption>', '', out)
+assert _n == 4, _n
 for p in (os.path.join(PAGES, 'KnowunityCase.dc.html'),):
     open(p, 'w').write(out)
 print('ok', len(out))
