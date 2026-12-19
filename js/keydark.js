@@ -18,6 +18,24 @@
       s.classList.add('kdx');
     }
   }
+  /* centred section headings (label, title, text) are not dimmed: their colours follow the page instead (CSS in CASE_M).
+     Their section stays dimmed except for the path down to the heading. */
+  [].forEach.call(document.querySelectorAll('[style*="text-align:center"]>h2'),function(h){
+    var box=h.parentElement,top=box;
+    while(top&&top!==document.body&&!top.classList.contains('kdx'))top=top.parentElement;
+    if(!top||top===document.body||top.contains(tp))return;
+    top.classList.remove('kdx');
+    for(var el=box;el&&el!==top;el=el.parentElement){
+      var sib=el.parentElement.children;
+      for(var i=0;i<sib.length;i++){
+        var s=sib[i];
+        if(s===el||SKIP[s.tagName]||s.tagName==='STYLE')continue;
+        s.classList.add('kdx');
+      }
+    }
+    var sib2=top.children;
+    for(var j=0;j<sib2.length;j++){var c=sib2[j];if(c.contains(box)||SKIP[c.tagName])continue;c.classList.add('kdx');}
+  });
   var st=document.createElement('style');document.head.appendChild(st);
   var last=-1,raf=0;
   function clamp(v){return v<0?0:v>1?1:v}
