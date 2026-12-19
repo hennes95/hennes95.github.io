@@ -43,13 +43,13 @@
     var c=document.getElementById('aaCmp');if(!c)return;
     var inp=c.querySelector('.aacmp-in'),W=1640;
     var p=50,used=false,drag=null,raf=0,io=null,skipClick=false,hideT=0;
-    function set(v){p=Math.max(0,Math.min(100,v));c.style.setProperty('--p',p+'%');inp.value=p;}
+    function set(v){p=Math.max(0,Math.min(100,v));c.style.setProperty('--p',p+'%');inp.value=p;c.classList.toggle('nb',p<=30);c.classList.toggle('na',p>=70);}
     function size(){var w=c.clientWidth;if(!w)return;c.style.setProperty('--s',(w/W).toFixed(5));c.style.setProperty('--k',Math.min(1,w/1040).toFixed(3));}
     size();addEventListener('resize',size);if(window.ResizeObserver)new ResizeObserver(size).observe(c);
     function stopIntro(){cancelAnimationFrame(raf);if(io){io.disconnect();io=null;}intro.done=true;}
     var intro={done:false};
     function firstUse(){if(used)return;used=true;c.classList.remove('hint');}
-    function chips(on){c.classList.toggle('on',on);}
+    function chips(){}
     function at(e){var r=c.getBoundingClientRect();return (e.clientX-r.left)/r.width*100;}
     c.addEventListener('pointerdown',function(e){
       if(e.pointerType==='mouse'&&e.button!==0)return;
