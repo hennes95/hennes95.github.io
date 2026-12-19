@@ -293,10 +293,14 @@ assert _n == 2, _n   # 4 until the step 02 phones (and their captions) gave way 
 out, _n = re.subn(r'<div style="display:flex;flex-direction:column;gap:4px"><span class="cu"[^>]*>\+10%</span><span[^>]*>AI use 2\+ days a week</span></div>', '', out)
 assert _n == 1, _n
 # 19 Dec: a solution step with two numbers shows them as two tiles split by a 1px divider, like the process steps' fact tiles
-_cell = re.compile(r'<div style="background:#F6F6F3;padding:72px 40px 40px;display:flex;flex-direction:column;justify-content:flex-start;gap:32px"><div class="kstat" style="display:flex;gap:32px">(<div style="display:flex;flex-direction:column;gap:4px">(<span.*?)</div>)(<div style="display:flex;flex-direction:column;gap:4px">(<span.*?)</div>)</div></div>')
+_kid = r'<div style="display:flex;flex-direction:column;gap:4px">(<span[^>]*>[^<]*</span><span[^>]*>[^<]*</span>)</div>'
+_cell = re.compile(r'<div style="background:#F6F6F3;padding:72px 40px 40px;display:flex;flex-direction:column;justify-content:flex-start;gap:32px"><div class="kstat" style="display:flex;gap:32px">' + _kid + '(?:' + _kid + ')?</div></div>')
 _tile = '<div class="ctile" style="background:#F6F6F3;padding:28px 40px 32px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px">%s</div>'
-out, _n = _cell.subn(lambda m: '<div style="background:#E5E5E2;display:grid;grid-template-columns:1fr 1fr;gap:1px">' + _tile % m.group(2) + _tile % m.group(4) + '</div>', out)
-assert _n == 2, _n
+def _tiles(m):
+    ks = [g for g in m.groups() if g]
+    return '<div style="background:#E5E5E2;display:grid;grid-template-columns:' + ('1fr 1fr' if len(ks) == 2 else '1fr') + ';gap:1px">' + ''.join(_tile % k for k in ks) + '</div>'
+out, _n = _cell.subn(_tiles, out)
+assert _n == 3, _n
 # plain wording: "plain AI chat", not "ChatGPT wrapper" (19 Dec)
 out = out.replace('a simple ChatGPT wrapper', 'a plain AI chat').replace('ChatGPT wrapper', 'plain AI chat')
 for p in (os.path.join(PAGES, 'KnowunityCase.dc.html'),):

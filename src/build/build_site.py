@@ -161,10 +161,10 @@ CASE_M='''
 html.kdon .kdx{opacity:.35}
 /* dividers inside a section (19 Dec): a full-width block's top and bottom lines run on past the rails and fade
    out towards the screen edges, like the home page's dividers (.fl, set by the build) */
-.fl{position:relative}
-.fl::before,.fl::after{content:"";position:absolute;left:50%;width:100vw;margin-left:-50vw;height:1px;background:linear-gradient(90deg,transparent 0,#E5E5E2 calc(50% - 600px),transparent calc(50% - 600px),transparent calc(50% + 600px),#E5E5E2 calc(50% + 600px),transparent 100%);pointer-events:none;z-index:3}
-.fl::before{top:-1px}.fl::after{bottom:-1px}
-@media (max-width:760px){.fl::before,.fl::after{content:none}}
+.fl,.flb{position:relative}
+.fl::before,.fl::after,.flb::after{content:"";position:absolute;left:50%;width:100vw;margin-left:-50vw;height:1px;background:linear-gradient(90deg,transparent 0,#E5E5E2 calc(50% - 600px),transparent calc(50% - 600px),transparent calc(50% + 600px),#E5E5E2 calc(50% + 600px),transparent 100%);pointer-events:none;z-index:3}
+.fl::before{top:-1px}.fl::after,.flb::after{bottom:-1px}
+@media (max-width:760px){.fl::before,.fl::after,.flb::after{content:none}}
 /* story sections 40% further apart (18 Dec): 96 -> 134px, the turning point's extra margin 64 -> 90px */
 @media (min-width:761px){[style*="flex-direction:column;gap:96px"]{gap:134px!important}.bleed.tp[style*="margin:64px 0"]{margin:90px 0!important}}
 /* rule: slight parallax on every visual: js/parallax.js */
@@ -398,6 +398,10 @@ def case_post(h):
     h = h.replace('<div style="margin-top:80px"><div class="fl kgoal"', '<div class="fl" style="margin-top:80px"><div class="kgoal"')
     # section top lines fade out towards the screen edges like Aliado's (.bleed-t draws them) (19 Dec)
     h = re.sub(r'<section( id="proc")? style="border-top:1px solid #E5E5E2">', r'<section\1 class="bleed-t" style="position:relative;--line:#E5E5E2">', h)
+    # a solution visual that sits above its step text gets its own bottom line (19 Dec)
+    h = h.replace('<div style="position:relative"><div class="kblue"', '<div class="flb" style="position:relative"><div class="kblue"')
+    # the dark "problem behind" step (Knowunity) gets the same fading lines as its neighbours (19 Dec)
+    h = h.replace('class="pstep tp kg" style="margin:0 -40px;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#33342F;height:540px"', 'class="fl pstep tp kg" style="margin:0 -40px;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#33342F;height:540px;border-top:1px solid #E5E5E2;border-bottom:1px solid #E5E5E2"')
     print('fading dividers', k)
     return h
 for _f in ('aliado/index.html', 'knowunity/index.html'):
