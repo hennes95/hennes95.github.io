@@ -163,7 +163,8 @@ CASE_M='''
 body{background:var(--kdbg)!important}
 header,#toTop,#abar{background:var(--kdbg)!important;color:var(--kdfg)!important;border-color:var(--kdln)!important}
 header *,#abar *{border-color:var(--kdln)!important}
-header a,header span,#toTop,#abar a{color:var(--kdfg)!important}
+header a,header span,#toTop,#abar a:not(.ab-main){color:var(--kdfg)!important}
+#abar .ab-main,#abar.inv .ab-main{background:#121212!important;color:#F6F6F3!important}
 #toTop svg,header svg{stroke:currentColor}
 .kdx{opacity:calc(1 - .65*var(--kd))}
 .bleed,.bleed-t{--line:var(--kdln)!important}
