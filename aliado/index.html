@@ -38,12 +38,21 @@ em.s{font-family:"New York",ui-serif,"Instrument Serif",Georgia,serif;font-style
 }
 /* key moment (19 Dec): while the "problem behind" step (.tp) crosses the middle of the screen, everything else
    on the page dims to 35%; the step itself stays as it is (it is already inverted). js/keydark.js marks the parts. */
-.kdx{transition:opacity .7s ease}
-html.kdon .kdx{opacity:.35}
+/* 19 Dec (Hannes): the page itself goes dark around the problem step. js/keydark.js sets --kd (0 bright, 1 dark) from the
+   scroll position: it starts at 20% of the step in view and is back to bright once only the last 20% is left on top. */
+:root{--kd:0;--kdbg:color-mix(in srgb,#121212 calc(var(--kd)*100%),#F6F6F3);--kdfg:color-mix(in srgb,#F6F6F3 calc(var(--kd)*100%),#121212);--kdln:color-mix(in srgb,#33342F calc(var(--kd)*100%),#E5E5E2)}
+body{background:var(--kdbg)!important}
+header,#toTop,#abar{background:var(--kdbg)!important;color:var(--kdfg)!important;border-color:var(--kdln)!important}
+header *,#abar *{border-color:var(--kdln)!important}
+header a,header span,#toTop,#abar a{color:var(--kdfg)!important}
+#toTop svg,header svg{stroke:currentColor}
+.kdx{opacity:calc(1 - .65*var(--kd))}
+.bleed-t{--line:var(--kdln)!important}
+[style*="solid #E5E5E2"]:not(.tp *),[style*="solid #E5E5E2"]:not(.tp *){border-color:var(--kdln)!important}
 /* dividers inside a section (19 Dec): a full-width block's top and bottom lines run on past the rails and fade
    out towards the screen edges, like the home page's dividers (.fl, set by the build) */
 .fl,.flb{position:relative}
-.fl::before,.fl::after,.flb::after{content:"";position:absolute;left:50%;width:100vw;margin-left:-50vw;height:1px;background:linear-gradient(90deg,transparent 0,#E5E5E2 calc(50% - 600px),transparent calc(50% - 600px),transparent calc(50% + 600px),#E5E5E2 calc(50% + 600px),transparent 100%);pointer-events:none;z-index:3}
+.fl::before,.fl::after,.flb::after{content:"";position:absolute;left:50%;width:100vw;margin-left:-50vw;height:1px;background:linear-gradient(90deg,transparent 0,var(--kdln) calc(50% - 600px),transparent calc(50% - 600px),transparent calc(50% + 600px),var(--kdln) calc(50% + 600px),transparent 100%);pointer-events:none;z-index:3}
 .fl::before{top:-1px}.fl::after,.flb::after{bottom:-1px}
 @media (max-width:760px){.fl::before,.fl::after,.flb::after{content:none}}
 /* story sections 40% further apart (18 Dec): 96 -> 134px, the turning point's extra margin 64 -> 90px */
