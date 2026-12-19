@@ -10,6 +10,8 @@
  [style*="grid-template-columns"]:not(:where(.aav *)){grid-template-columns:minmax(0,1fr)!important}
  [style*="grid-template-columns:repeat(2"]:not(:where(.aav *)),[style*="grid-template-columns:1fr 1fr"]:not(:where(.aav *)):not(.kg){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
  [style*="grid-template-columns"]:not(:where(.aav *))>*{min-width:0}
+ /* a step with one fact tile: heading cell above, tile below, so the heading spans the full width (19 Dec) */
+ [style*="grid-template-rows:minmax(0,1"]:has(>.ctile:nth-child(2):last-child):not(:has(>.ctile:first-child)){grid-template-columns:minmax(0,1fr)!important}
  /* paddings written in other shorthands than Aliado's */
  [style*="padding:48px 40px;"]:not(:where(.aav *)){padding:32px 16px!important}
  [style*="padding:40px;"]:not(:where(.aav *)):not(.aav){padding:24px 16px 28px!important}

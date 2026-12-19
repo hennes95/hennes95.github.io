@@ -396,6 +396,8 @@ def case_post(h):
     h, k = re.subn(r'<div (?:class="[^"]*" )?(?:data-px )?style="margin:0 -40px;[^"]*border-top:1px solid #E5E5E2[^"]*"', fl, h)
     # a block that clips its content (overflow:hidden) cannot draw outside itself: its wrapper carries the lines
     h = h.replace('<div style="margin-top:80px"><div class="fl kgoal"', '<div class="fl" style="margin-top:80px"><div class="kgoal"')
+    # section top lines fade out towards the screen edges like Aliado's (.bleed-t draws them) (19 Dec)
+    h = re.sub(r'<section( id="proc")? style="border-top:1px solid #E5E5E2">', r'<section\1 class="bleed-t" style="position:relative;--line:#E5E5E2">', h)
     print('fading dividers', k)
     return h
 for _f in ('aliado/index.html', 'knowunity/index.html'):
