@@ -166,7 +166,12 @@ header *,#abar *{border-color:var(--kdln)!important}
 header a,header span,#toTop,#abar a{color:var(--kdfg)!important}
 #toTop svg,header svg{stroke:currentColor}
 .kdx{opacity:calc(1 - .65*var(--kd))}
-.bleed-t{--line:var(--kdln)!important}
+.bleed,.bleed-t{--line:var(--kdln)!important}
+header{box-shadow:inset 0 1px 0 var(--kdln)!important}
+:root{--kdmut:color-mix(in srgb,#9A9B94 calc(var(--kd)*100%),#55574F);--kdtx2:color-mix(in srgb,#C9CAC3 calc(var(--kd)*100%),#3E4039)}
+[style*="text-align:center"]>h2{color:var(--kdfg)!important}
+[style*="text-align:center"]>span[style*="text-transform:uppercase"]{color:var(--kdmut)!important}
+[style*="text-align:center"]>p{color:var(--kdtx2)!important}
 [style*="solid #E5E5E2"]:not(.tp *),[style*="solid rgba(0,0,0,.1)"]:not(.tp *){border-color:var(--kdln)!important}
 /* dividers inside a section (19 Dec): a full-width block's top and bottom lines run on past the rails and fade
    out towards the screen edges, like the home page's dividers (.fl, set by the build) */
