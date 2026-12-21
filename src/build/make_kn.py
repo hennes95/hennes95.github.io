@@ -246,6 +246,8 @@ def rep(o, a_, b_, expect=None):
     return o.replace(a_, b_)
 out = rep(out, 'rgba(0,0,0,.12)', 'rgba(0,0,0,.1)')
 out = rep(out, "font-family:'Instrument Serif',serif", "font-family:'New York',ui-serif,'Instrument Serif',Georgia,serif")
+# the canvas export also wrote the family HTML-escaped and with spaces (the process heading's "the problem behind") (21 Dec)
+out = out.replace('font-family: &quot;Instrument Serif&quot;, serif;', "font-family:'New York',ui-serif,'Instrument Serif',Georgia,serif;")
 out = rep(out, 'width="48" height="48" aria-hidden="true" fill="none" stroke="#8A8B84"', 'width="32" height="32" aria-hidden="true" fill="none" stroke="#8A8B84"', 4)
 out = rep(out, 'font-size:17px;line-height:26px;font-weight:400;color:#55574F', 'font-size:17px;line-height:26px;font-weight:400;color:#3E4039')
 out = rep(out, 'font-size:56px;line-height:56px;color:#2B4BFF', 'font-size:72px;line-height:72px;color:#2B4BFF')
