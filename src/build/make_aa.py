@@ -101,7 +101,7 @@ html,body{margin:0;background:#F6F6F3;color:#121212;font-family:-apple-system,Bl
 .g-top a{display:inline-flex;align-items:center;gap:10px;color:#121212;text-decoration:none;font-size:15px;font-weight:600}
 main{max-width:1184px;margin:0 auto;padding:160px 40px;box-sizing:border-box;border-left:1px solid #E5E5E2;border-right:1px solid #E5E5E2;min-height:calc(100vh - 65px);text-align:center}
 .eb{display:block;font-size:12px;line-height:16px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:#55574F}
-h1{margin:16px auto 0;max-width:760px;font-weight:500;font-size:clamp(36px,5vw,64px);line-height:1.06;letter-spacing:-1.8px;text-wrap:balance}
+h1{margin:16px auto 0;max-width:760px;font-weight:500;font-size:clamp(36px,5vw,64px);line-height:1.06;letter-spacing:-1.8px;text-wrap:pretty}
 h1 em{font-family:'New York',ui-serif,'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#2B4BFF}
 p{margin:16px auto 0;max-width:460px;font-size:17px;line-height:26px;color:#3E4039}
 form{margin:48px auto 0;max-width:420px;display:flex;border:1px solid #121212;border-radius:0;overflow:hidden;background:#fff}

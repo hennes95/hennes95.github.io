@@ -93,7 +93,7 @@ assert balanced(block04)
 block05 = (
     '<div style="margin:0 -40px;background:#121212;padding:120px 40px;text-align:center">'
     '<span style="display:block;font-size:12px;line-height:16px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:#A9AAA3">05 · The problem behind it</span>'
-    '<h3 style="margin:16px auto 0;font-weight:500;font-size:64px;line-height:1.06;letter-spacing:-1.8px;text-wrap:balance;color:#F6F6F3;max-width:900px">They wanted to understand, <em style="font-family:\'Instrument Serif\',serif;font-style:italic;font-weight:400;color:#6F8BFF;">without being judged</em></h3>'
+    '<h3 style="margin:16px auto 0;font-weight:500;font-size:64px;line-height:1.06;letter-spacing:-1.8px;text-wrap:pretty;color:#F6F6F3;max-width:900px">They wanted to understand, <em style="font-family:\'Instrument Serif\',serif;font-style:italic;font-weight:400;color:#6F8BFF;">without being judged</em></h3>'
     '<p style="margin:24px auto 0;max-width:560px;font-size:17px;line-height:26px;color:#C9CAC3;text-wrap:pretty">The flow data, our Lower Grades research, our UX researcher’s study and my teacher interviews all pointed the same way: students want help without the frustration and judgement they know from school.</p></div>')
 # Option A (18 Dec): no separate research step. The data step (03) shows what students did; this panel says why,
 # naming its sources, with the student quote on its left (the original layout).
@@ -305,6 +305,15 @@ out, _n = _cell.subn(_tiles, out)
 assert _n == 3, _n
 # plain wording: "plain AI chat", not "ChatGPT wrapper" (19 Dec)
 out = out.replace('a simple ChatGPT wrapper', 'a plain AI chat').replace('ChatGPT wrapper', 'plain AI chat')
+# widget glow (29 Dec): Safari clipped the blurred avatar behind the check-in widgets to a square box, not to the
+# card's rounded corners, so a dark edge showed on the right. The glow now sits in its own rounded clip
+out, _n = re.subn(r'(<img aria-hidden="true" alt="" src="/_blob/[0-9a-f]{32}" style="position:absolute;z-index:-1;right:-70px;top:-60px;[^"]*">)',
+                  r'<span aria-hidden="true" style="position:absolute;inset:0;z-index:-1;border-radius:20px;overflow:hidden;clip-path:inset(0 round 20px);display:block">\1</span>', out)
+assert _n == 2, _n
+# rule (29 Dec): the description links the company's website
+out = rep(out, 'I helped turn Knowunity, a notes app', 'I helped turn <a href="https://knowunity.com" target="_blank" rel="noopener" style="color:#2B4BFF;text-decoration:none">Knowunity</a>, a notes app', 1)
+# rule (29 Dec): every text wraps 'pretty' (no lone word on the last line), never 'balance'
+out = out.replace('text-wrap:balance', 'text-wrap:pretty')
 for p in (os.path.join(PAGES, 'KnowunityCase.dc.html'),):
     open(p, 'w').write(out)
 print('ok', len(out))

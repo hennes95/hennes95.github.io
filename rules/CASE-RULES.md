@@ -14,6 +14,7 @@ Every case page (Aliado, Knowunity, next Aleph Alpha) follows these rules. Aliad
 - Full-bleed blocks use `margin:0 -40px` so they sit between the rails.
 - Section padding: 160px top and bottom on desktop (72px on phones). Process blocks: 2-column grids 540px tall, with 1px gaps as dividers.
 - Type tokens: label 12/16 uppercase with 1px tracking, `#55574F`; H2 64px (clamp 40–64); H3 44/50; body 17/26 `#3E4039`.
+- Text wrapping: every text uses `text-wrap: pretty` (no lone word on the last line); never `balance` or the default. Set once on `html` in the shared CSS; a deliberate line break is a real break (`<br>` or a newline with `white-space:pre-line`), not a narrower box (29 Dec).
 - Serif (italic words in headlines, big numbers): `'New York', ui-serif, 'Instrument Serif', Georgia, serif`, italic, blue `#2B4BFF`. Never Instrument Serif alone.
 - Stat numbers: one style for every number on a case page (stat tiles, solution stats, problem figures): 56/56, 44–56 on tablets, 36/36 on phones (19 Dec); the % is the same size as the digits (19 Dec). Every impact number (blue) counts up from 0 when it scrolls into view (`js/countup.js`); effort numbers and figures don't. Blue only for impact numbers (results, e.g. retention); every other number (effort: interviews, tests, days; context: problem figures such as Aliado's +47%) is grey `#8A8B84` (19 Dec: no black numbers). Numbers inside a mockup keep the mockup's own colours. Stat labels: 17/26, weight 400, `#3E4039`.
 - Fact icons (above a short fact in a grid cell): 32px (28px on phones, 19 Dec: twice the 14px tried first), grey `#8A8B84`, about 2px line weight (Phosphor regular, or a 16-unit icon with stroke 1).
@@ -58,6 +59,9 @@ Every case page (Aliado, Knowunity, next Aleph Alpha) follows these rules. Aliad
 - Story steps: 134px apart on desktop (78px on phones). The "problem behind" step (`.tp`) turns the whole process section dark while it crosses the middle of the screen; the other steps fade to 35%.
 - Intro: the paragraphs under the hero (what it is, my role) read as one block, 16px apart, not as separate blocks.
 - Key moment rule: every case has one "problem behind" step (`.tp`, already inverted). While it crosses the middle of the screen everything else on the page dims to 35% (top bar and fixed bars excepted; `js/keydark.js`), and comes back once it has passed. The step itself stays as it is; the page doesn't go dark (19 Dec).
+
+- Company link (29 Dec): the intro's first mention of the company links its website in blue, opening in a new tab: Knowunity → knowunity.com; Aleph Alpha → the developer-platform page on aleph-alpha.com.
+- The dark moment's rules only apply while `html.kdon` is set (js/keydark.js, while the step is darkening the page). Past the step the class goes and the page is plainly light again (29 Dec: on iOS a section stayed dark when only the `--kd` variable went back to 0).
 
 ## Product mock-ups (app screens built in HTML, e.g. Aleph Alpha's Studio)
 - Corner radii: 8px on windows, 4px on tags and buttons, 3px on checkboxes and keys.

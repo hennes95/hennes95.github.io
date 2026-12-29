@@ -47,6 +47,7 @@
     var p=Math.round(Math.min(enter,leave)*500)/500;
     if(p===last)return;last=p;
     st.textContent=':root{--kd:'+p+'}';
+    R.classList.toggle('kdon',p>0); /* the dark rules apply only while this is set (CASE_M) */
   }
   function req(){if(!raf)raf=requestAnimationFrame(update)}
   addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('load',req);update();

@@ -34,6 +34,8 @@ def abar(label, href):
             + ic(PH_ENV,'Email','mailto:hannes@designspace.studio') + ic(PH_LI,'LinkedIn','https://www.linkedin.com/in/hannes-m/')
             + f'<a class="ab-main" href="{href}"><span id="abLabel">{label}</span>{ARW}</a></div></nav>')
 ABAR_CSS='''
+/* rule (29 Dec): all text wraps 'pretty'; it is inherited, so this covers every element without its own setting */
+html{text-wrap:pretty}
 /* iOS: no text autosizing. Visuals scaled with zoom (home cards, note stages) would otherwise get their small text enlarged and wrapped */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* one italic serif everywhere (19 Dec): New York switches to its thin display cut from ~60px up, so large italics
@@ -159,21 +161,23 @@ CASE_M='''
    on the page dims to 35%; the step itself stays as it is (it is already inverted). js/keydark.js marks the parts. */
 /* 19 Dec (Hannes): the page itself goes dark around the problem step. js/keydark.js sets --kd (0 bright, 1 dark) from the
    scroll position: it starts at 20% of the step in view and is back to bright once only the last 20% is left on top. */
+/* 29 Dec: every dark-moment rule only applies while html.kdon is set (js/keydark.js, while --kd > 0). Past the step
+   the class goes and the page is plainly light again: iOS Safari kept one section dark when only the variable changed. */
 :root{--kd:0;--kdbg:color-mix(in srgb,#121212 calc(var(--kd)*100%),#F6F6F3);--kdfg:color-mix(in srgb,#F6F6F3 calc(var(--kd)*100%),#121212);--kdln:color-mix(in srgb,#33342F calc(var(--kd)*100%),#E5E5E2)}
-body{background:var(--kdbg)!important}
-header,#toTop,#abar{background:var(--kdbg)!important;color:var(--kdfg)!important;border-color:var(--kdln)!important}
-header *,#abar *{border-color:var(--kdln)!important}
-header a,header span,#toTop,#abar a:not(.ab-main){color:var(--kdfg)!important}
+html.kdon body{background:var(--kdbg)!important}
+html.kdon header,html.kdon #toTop,html.kdon #abar{background:var(--kdbg)!important;color:var(--kdfg)!important;border-color:var(--kdln)!important}
+html.kdon header *,html.kdon #abar *{border-color:var(--kdln)!important}
+html.kdon header a,html.kdon header span,html.kdon #toTop,html.kdon #abar a:not(.ab-main){color:var(--kdfg)!important}
 #abar .ab-main,#abar.inv .ab-main{background:#121212!important;color:#F6F6F3!important}
 #toTop svg,header svg{stroke:currentColor}
-.kdx{opacity:calc(1 - .65*var(--kd))}
-.bleed,.bleed-t{--line:var(--kdln)!important}
-header{box-shadow:inset 0 1px 0 var(--kdln)!important}
+html.kdon .kdx{opacity:calc(1 - .65*var(--kd))}
+html.kdon .bleed,html.kdon .bleed-t{--line:var(--kdln)!important}
+html.kdon header{box-shadow:inset 0 1px 0 var(--kdln)!important}
 :root{--kdmut:color-mix(in srgb,#9A9B94 calc(var(--kd)*100%),#55574F);--kdtx2:color-mix(in srgb,#C9CAC3 calc(var(--kd)*100%),#3E4039)}
-[style*="text-align:center"]>h2{color:var(--kdfg)!important}
-[style*="text-align:center"]>span[style*="text-transform:uppercase"]{color:var(--kdmut)!important}
-[style*="text-align:center"]>p{color:var(--kdtx2)!important}
-[style*="solid #E5E5E2"]:not(.tp *),[style*="solid rgba(0,0,0,.1)"]:not(.tp *){border-color:var(--kdln)!important}
+html.kdon [style*="text-align:center"]>h2{color:var(--kdfg)!important}
+html.kdon [style*="text-align:center"]>span[style*="text-transform:uppercase"]{color:var(--kdmut)!important}
+html.kdon [style*="text-align:center"]>p{color:var(--kdtx2)!important}
+html.kdon [style*="solid #E5E5E2"]:not(.tp *),html.kdon [style*="solid rgba(0,html.kdon 0,html.kdon 0,html.kdon .1)"]:not(.tp *){border-color:var(--kdln)!important}
 /* dividers inside a section (19 Dec): a full-width block's top and bottom lines run on past the rails and fade
    out towards the screen edges, like the home page's dividers (.fl, set by the build) */
 .fl,.flb{position:relative}

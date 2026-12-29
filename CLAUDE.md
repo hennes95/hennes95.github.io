@@ -50,6 +50,7 @@ Instructions for Claude (Claude Code or a claude.ai chat) when working on this r
   - whether the engineer in the session photo has agreed to appear
 - **Small leftovers:**
   - Aleph Alpha (19 Dec): rebuilt with the shared rules (parallax.js, countup.js, dimming key moment, fading dividers, number/heading/tile sizes). Its own phone/tablet CSS is `src/build/aa_case.css`; its visuals carry the class `aav` (added by `make_aa.py`) and are excluded from the shared phone swaps in `build_site.py`. `js/px.js` is gone. The before/after slider is one component (markup in the board source, script at the end of `src/build/aa_case.js`); the After is the Studio eval table (A4), the detail view is B3, the Vision step is out for now (the board still has the image `527fa296…`, unused).
+  - Aleph Alpha (29 Dec, Mac only): link "Aleph Alpha" in the intro to the developer-platform page on aleph-alpha.com (company-link rule); a rebuild also picks up `text-wrap:pretty` everywhere and the `html.kdon` dark-moment fix
   - the "Final" page captures on the canvas are from before 18 Dec afternoon
 
 ## Style of working with Hannes
