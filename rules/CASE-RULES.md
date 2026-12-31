@@ -27,6 +27,7 @@ Every case page (Aliado, Knowunity, next Aleph Alpha) follows these rules. Aliad
 - Phone mockups: smooth corners (`corner-shape:superellipse(1.5)`); where a browser lacks it (Safari) the build draws the same corner as a mask and moves the shadow to the frame's parent. Every phone has a dynamic island, including screenshots placed in a frame.
 - Visuals carry no captions inside them: the step text says what they show (19 Dec). Photo captions under a picture are fine.
 - Italic serif: one look everywhere. Large italics (36px and up) use New York's 44px optical size, so headline words aren't thinner than numbers (19 Dec).
+- Parallax strength is the same on every page, home included (31 Dec): at most ±7px. Composed visuals drift in layers: front pieces ±7px, pieces further back less (home Knowunity card: 7 / 4.9 / 2.8px).
 - Parallax: every image, video and visual block drifts subtly (±7px, eased so it glides; 19 Dec) as you scroll, handled for the whole page by `js/parallax.js` (no tagging needed). Pictures that fill their frame are scaled up just enough that no edge shows. Composed visuals (boards, phone rows, note stages) can carry `data-px` so their children drift together. Aliado's photos (`img.pxi`) drift through the same script. A section with its own motion opts out with `data-nopx`. Off for reduced motion.
 - Hero visual: edge to edge (`margin-left: calc(50% - 50vw); width: 100vw`).
 - Footer: 40px padding at top, left and right, content aligned to the top (761px and up).
