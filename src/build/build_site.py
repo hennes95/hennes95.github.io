@@ -177,7 +177,8 @@ html.kdon header{box-shadow:inset 0 1px 0 var(--kdln)!important}
 html.kdon [style*="text-align:center"]>h2{color:var(--kdfg)!important}
 html.kdon [style*="text-align:center"]>span[style*="text-transform:uppercase"]{color:var(--kdmut)!important}
 html.kdon [style*="text-align:center"]>p{color:var(--kdtx2)!important}
-html.kdon [style*="solid #E5E5E2"]:not(.tp *),html.kdon [style*="solid rgba(0,html.kdon 0,html.kdon 0,html.kdon .1)"]:not(.tp *){border-color:var(--kdln)!important}
+html.kdon [style*="background:#121212"][style*="text-align:center"]>p{color:#F6F6F3!important}
+html.kdon [style*="solid #E5E5E2"]:not(.tp *),html.kdon [style*="solid rgba(0,0,0,.1)"]:not(.tp *){border-color:var(--kdln)!important}
 /* dividers inside a section (19 Dec): a full-width block's top and bottom lines run on past the rails and fade
    out towards the screen edges, like the home page's dividers (.fl, set by the build) */
 .fl,.flb{position:relative}
