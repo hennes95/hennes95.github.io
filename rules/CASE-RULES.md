@@ -9,7 +9,8 @@ Every case page (Aliado, Knowunity, next Aleph Alpha) follows these rules. Aliad
 - Shared scripts on every page: `pt.js`, `hs.js`, `tilefix.js` (tile text alignment), `hdr.js` (header slides away on phones), `video.js`.
 
 ## Page structure (copy from Aliado)
-- Header, `#contact` footer and the "Next up" link (`.nxt`) are copied from the Aliado source. Never rebuild them.
+- Header and `#contact` footer are copied from the Aliado source. Never rebuild them.
+- "Next up" (31 Dec, canvas E8): built by `next_up()` in `build_site.py` for every case page. A full-width row between the rails: label "Next up · <project>", the project title (44/50; 24/30 on phones) and an arrow on the left, the project's picture (520×368) on the right, on top on phones; a 160px gap (72 on phones) before the footer. Order: Aleph Alpha → Knowunity → Aliado → Rewind (home `#now`).
 - Content column: `max-width:1184px`, side padding 40px, 1px rails `rgba(0,0,0,.1)` left and right.
 - Full-bleed blocks use `margin:0 -40px` so they sit between the rails.
 - Section padding: 160px top and bottom on desktop (72px on phones). Process blocks: 2-column grids 540px tall, with 1px gaps as dividers.

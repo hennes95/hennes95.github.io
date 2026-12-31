@@ -403,6 +403,47 @@ def problem_dark(h, marker):
 for _f, _mk in (('knowunity/index.html', '04 · The problem behind it'),):
     _p = OUT + _f; _t = problem_dark(open(_p).read(), _mk); open(_p, 'w').write(_t); print('problem dark', _f)
 
+# ---------------- "Next up" (31 Dec, canvas boards E8a/E8b/E8d): a full-width row between the rails, title and arrow on the
+# left, the next project's picture on the right (on top on phones), then a 160px gap (72 on phones) before the footer.
+# The row replaces the old text-only .nxt; its target follows the old link: Aleph Alpha -> Knowunity -> Aliado -> Rewind.
+NEXT_UP = {
+    '../knowunity/': ('../knowunity/', 'Knowunity', 'Turned a plain AI chat into a learning companion used by 10M+ students',
+                      'b1c2c81c91b0cd6553478ed9c603fb93.webp', '#DCE3FE', True),
+    '../aliado/': ('../aliado/', 'Aliado', 'Designed an AI system with surgeons to support cancer treatment decisions',
+                   '5764e983a9a646b44b9b806ce8a543e2.jpg', '', False),
+    '../': ('../#now', 'Design Space', 'How building one app a week taught me to leverage AI for my work',
+            'ca895a1ec88c6787625a0a94fb574942.webp', '#050505', False),
+}
+NU_CSS = """
+.nu{position:relative}
+.nu-a{display:grid;grid-template-columns:minmax(0,1fr) 520px;min-height:368px;margin:0 -40px;color:#121212;text-decoration:none}
+.nu-a:focus-visible{outline:3px solid #2B4BFF;outline-offset:-3px}
+.nu-v{position:relative;overflow:hidden;height:368px;order:2}.nu-v>img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}.nu-v>img.ct{object-fit:contain}
+.nu-a:hover .nu-v>img{transform:scale(1.02)}
+.nu-tx{padding:40px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:16px}
+.nu-lb{display:block;font-size:12px;line-height:16px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:#55574F}
+.nu-h{margin:16px 0 0;max-width:551px;font-weight:500;font-size:44px;line-height:50px;letter-spacing:-1.2px;text-wrap:pretty}
+.nu-ar{flex:none;margin-left:-5px;transition:transform .3s cubic-bezier(.2,.7,.2,1)}.nu-a:hover .nu-ar{transform:translateX(8px)}
+.nu-gap{height:160px}
+.nu+.nu-gap+#contact{border-top:1px solid #E5E5E2}
+@media (prefers-reduced-motion:reduce){.nu-v>img,.nu-ar{transition:none}.nu-a:hover .nu-v>img,.nu-a:hover .nu-ar{transform:none}}
+/* the column carries the page's inline column style, so the shared tablet/phone rules ([style*="max-width:1184px"]) place its rails */
+@media (max-width:760px){.nu-a{grid-template-columns:minmax(0,1fr);margin:0 -16px}.nu-v{height:auto;aspect-ratio:520/368;order:0}
+ .nu-tx{padding:32px 16px}.nu-h{font-size:24px;line-height:30px;font-weight:600;letter-spacing:-.4px;margin-top:12px}.nu-ar{width:28px;height:28px;margin-left:-3px}.nu-gap{height:72px}}
+"""
+def next_up(h):
+    m = re.search(r'<section class="bleed-t" style="position:relative;--line:#E5E5E2"><div style="[^"]*"><a href="([^"]*)" class="nxt".*?</section>', h, re.S)
+    assert m, 'no next-up section'
+    href, name, title, img, bg, contain = NEXT_UP[m.group(1)]
+    row = ('<section class="bleed-t flb nu" style="--line:#E5E5E2"><div class="nu-c" style="max-width:1184px;margin:0 auto;padding:0 40px;border-left:1px solid #E5E5E2;border-right:1px solid #E5E5E2"><a class="nu-a" href="' + href + '">'
+           '<div class="nu-v" data-crop' + (' style="background:' + bg + '"' if bg else '') + '><img' + (' class="ct"' if contain else '') +
+           ' src="../assets/' + img + '" alt=""></div>'
+           '<div class="nu-tx"><div><span class="nu-lb">Next up · ' + name + '</span><h3 class="nu-h">' + title + '</h3></div>'
+           '<svg class="nu-ar" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M5 20h28M22 9l11 11-11 11" stroke="currentColor" stroke-width="3.6"/></svg>'
+           '</div></a></div></section><div class="nu-gap" style="max-width:1184px;margin:0 auto;padding:0 40px;border-left:1px solid #E5E5E2;border-right:1px solid #E5E5E2"></div>')
+    h = h[:m.start()] + row + h[m.end():]
+    assert h.count('</head>') == 1
+    return h.replace('</head>', '<style>' + NU_CSS + '</style>\n</head>', 1)
 # ---------------- key moment + section dividers (19 Dec), all case pages
 def case_post(h):
     # the key-moment script toggles 'kd' (dim the rest, js/keydark.js); the old dark '.dk' CSS stays unused
@@ -423,7 +464,7 @@ def case_post(h):
     # the dark "problem behind" step (Knowunity) gets the same fading lines as its neighbours (19 Dec)
     h = h.replace('class="pstep tp kg" style="margin:0 -40px;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#33342F;height:540px"', 'class="fl pstep tp kg" style="margin:0 -40px;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#33342F;height:540px;border-top:1px solid #E5E5E2;border-bottom:1px solid #E5E5E2"')
     print('fading dividers', k)
-    return h
+    return next_up(h)
 for _f in ('aliado/index.html', 'knowunity/index.html'):
     _p = OUT + _f; _t = case_post(open(_p).read()); open(_p, 'w').write(_t)
 
