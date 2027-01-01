@@ -192,9 +192,9 @@ def roles(x):
     return x
 hero, status, process, solution = map(roles, (hero, status, process, solution))
 
-# ---- 6 next up -> Aliado (Aliado page's .nxt markup)
+# ---- 6 next up -> Aleph Alpha (1 Jan; Aliado before). build_site's next_up() turns this into the picture row
 an = ab.index('class="nxt"'); s0 = ab.rfind('<section', 0, an); s1 = ab.index('</section>', an) + 10
-nxt = ab[s0:s1].replace('href="MainV12.dc.html"', 'href="AliadoCaseV12.dc.html"').replace('>Back to all work<', '>Aliado<')
+nxt = ab[s0:s1].replace('href="MainV12.dc.html"', 'href="../aleph-alpha/"').replace('>Back to all work<', '>Aleph Alpha<')
 
 # ---- assemble
 root = ab[:ab.index('<header')]

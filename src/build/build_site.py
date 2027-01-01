@@ -405,12 +405,14 @@ for _f, _mk in (('knowunity/index.html', '04 · The problem behind it'),):
 
 # ---------------- "Next up" (31 Dec, canvas boards E8a/E8b/E8d): a full-width row between the rails, title and arrow on the
 # left, the next project's picture on the right (on top on phones), then a 160px gap (72 on phones) before the footer.
-# The row replaces the old text-only .nxt; its target follows the old link: Aleph Alpha -> Knowunity -> Aliado -> Rewind.
+# The row replaces the old text-only .nxt; its target follows the old link: Knowunity -> Aleph Alpha (1 Jan), Aleph Alpha -> Knowunity, Aliado -> Rewind.
 NEXT_UP = {
     '../knowunity/': ('../knowunity/', 'Knowunity', 'Turned a plain AI chat into a learning companion used by 10M+ students',
                       'b1c2c81c91b0cd6553478ed9c603fb93.webp', '#DCE3FE', True),
     '../aliado/': ('../aliado/', 'Aliado', 'Designed an AI system with surgeons to support cancer treatment decisions',
                    '5764e983a9a646b44b9b806ce8a543e2.jpg', '', False),
+    '../aleph-alpha/': ('../aleph-alpha/', 'Aleph Alpha', 'Built a tool 0→1 for AI engineers to prototype, evaluate and monitor their workflows',
+                        'b83d9400a0cbde3e754ab23d8d2add65.webp', '#0E0E10', True),
     '../': ('../#now', 'Design Space', 'How building one app a week taught me to leverage AI for my work',
             'ca895a1ec88c6787625a0a94fb574942.webp', '#050505', False),
 }
@@ -419,6 +421,11 @@ NU_CSS = """
 .nu-a{display:grid;grid-template-columns:minmax(0,1fr) 520px;min-height:368px;margin:0 -40px;color:#121212;text-decoration:none}
 .nu-a:focus-visible{outline:3px solid #2B4BFF;outline-offset:-3px}
 .nu-v{position:relative;overflow:hidden;height:368px;order:2}.nu-v>img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}.nu-v>img.ct{object-fit:contain}
+.nu-v.dots{background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1.2px);background-size:16px 16px}.nu-v.dots>img{padding:32px;box-sizing:border-box}
+/* the row's own bottom line between the rails (the fading .flb line only runs outside them) */
+.nu-a{border-top:1px solid #E5E5E2;border-bottom:1px solid #E5E5E2}
+/* "Explore more projects": the section heading style (as "The solution"), above the row (1 Jan) */
+.nu-hd{padding:160px 0 80px;text-align:center}
 .nu-a:hover .nu-v>img{transform:scale(1.02)}
 .nu-tx{padding:40px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:16px}
 .nu-lb{display:block;font-size:12px;line-height:16px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:#55574F}
@@ -428,17 +435,18 @@ NU_CSS = """
 .nu+.nu-gap+#contact{border-top:1px solid #E5E5E2}
 @media (prefers-reduced-motion:reduce){.nu-v>img,.nu-ar{transition:none}.nu-a:hover .nu-v>img,.nu-a:hover .nu-ar{transform:none}}
 /* the column carries the page's inline column style, so the shared tablet/phone rules ([style*="max-width:1184px"]) place its rails */
-@media (max-width:760px){.nu-a{grid-template-columns:minmax(0,1fr);margin:0 -16px}.nu-v{height:auto;aspect-ratio:520/368;order:0}
+@media (max-width:760px){.nu-hd{padding:72px 0 40px}.nu-a{grid-template-columns:minmax(0,1fr);margin:0 -16px}.nu-v{height:auto;aspect-ratio:520/368;order:0}
  .nu-tx{padding:32px 16px}.nu-h{font-size:24px;line-height:30px;font-weight:600;letter-spacing:-.4px;margin-top:12px}.nu-ar{width:28px;height:28px;margin-left:-3px}.nu-gap{height:72px}}
 """
 def next_up(h):
     m = re.search(r'<section class="bleed-t" style="position:relative;--line:#E5E5E2"><div style="[^"]*"><a href="([^"]*)" class="nxt".*?</section>', h, re.S)
     assert m, 'no next-up section'
     href, name, title, img, bg, contain = NEXT_UP[m.group(1)]
-    row = ('<section class="bleed-t flb nu" style="--line:#E5E5E2"><div class="nu-c" style="max-width:1184px;margin:0 auto;padding:0 40px;border-left:1px solid #E5E5E2;border-right:1px solid #E5E5E2"><a class="nu-a" href="' + href + '">'
-           '<div class="nu-v" data-crop' + (' style="background:' + bg + '"' if bg else '') + '><img' + (' class="ct"' if contain else '') +
+    row = ('<section class="bleed-t nu" style="--line:#E5E5E2"><div class="nu-c" style="max-width:1184px;margin:0 auto;padding:0 40px;border-left:1px solid #E5E5E2;border-right:1px solid #E5E5E2">'
+           '<div class="nu-hd"><h2 style="margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,\'SF Pro Display\',Inter,system-ui,sans-serif;font-weight:500;font-size:clamp(40px,4.6vw,64px);line-height:1.06;letter-spacing:-1.8px;text-wrap:pretty;max-width:900px">Explore more projects</h2></div><a class="nu-a fl" href="' + href + '">'
+           '<div class="nu-v' + (' dots' if bg == '#0E0E10' else '') + '" data-crop' + (' style="background-color:' + bg + '"' if bg else '') + '><img' + (' class="ct"' if contain else '') +
            ' src="../assets/' + img + '" alt=""></div>'
-           '<div class="nu-tx"><div><span class="nu-lb">Next up · ' + name + '</span><h3 class="nu-h">' + title + '</h3></div>'
+           '<div class="nu-tx"><div><span class="nu-lb">' + name + '</span><h3 class="nu-h">' + title + '</h3></div>'
            '<svg class="nu-ar" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M5 20h28M22 9l11 11-11 11" stroke="currentColor" stroke-width="3.6"/></svg>'
            '</div></a></div></section><div class="nu-gap" style="max-width:1184px;margin:0 auto;padding:0 40px;border-left:1px solid #E5E5E2;border-right:1px solid #E5E5E2"></div>')
     h = h[:m.start()] + row + h[m.end():]
