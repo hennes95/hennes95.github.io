@@ -212,6 +212,8 @@ header{box-shadow:inset 0 1px 0 var(--seam,#E5E5E2)}
 }</style>
 <style>
 .nu{position:relative}
+/* the row sits outside the Aleph Alpha page's font wrapper, so it sets the page font itself (1 Jan) */
+.nu{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,system-ui,sans-serif}
 .nu-a{display:grid;grid-template-columns:minmax(0,1fr) 520px;min-height:368px;margin:0 -40px;color:#121212;text-decoration:none}
 .nu-a:focus-visible{outline:3px solid #2B4BFF;outline-offset:-3px}
 .nu-v{position:relative;overflow:hidden;height:368px;order:2}.nu-v>img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}.nu-v>img.ct{object-fit:contain}

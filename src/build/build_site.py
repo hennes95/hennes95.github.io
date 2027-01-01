@@ -411,7 +411,7 @@ for _f, _mk in (('knowunity/index.html', '04 · The problem behind it'),):
 # The row replaces the old text-only .nxt; its target follows the old link: Knowunity -> Aleph Alpha (1 Jan), Aleph Alpha -> Knowunity, Aliado -> Rewind.
 NEXT_UP = {
     '../knowunity/': ('../knowunity/', 'Knowunity', 'Turned a plain AI chat into a learning companion used by 10M+ students',
-                      'b1c2c81c91b0cd6553478ed9c603fb93.webp', '#DCE3FE', True),
+                      'debaa7b02eccecda59a8787529d2d600.webp', '#DCE4FE', False),  # the home card's visual, rendered (1 Jan)
     '../aliado/': ('../aliado/', 'Aliado', 'Designed an AI system with surgeons to support cancer treatment decisions',
                    '5764e983a9a646b44b9b806ce8a543e2.jpg', '', False),
     '../aleph-alpha/': ('../aleph-alpha/', 'Aleph Alpha', 'Built a tool 0→1 for AI engineers to prototype, evaluate and monitor their workflows',
@@ -421,6 +421,8 @@ NEXT_UP = {
 }
 NU_CSS = """
 .nu{position:relative}
+/* the row sits outside the Aleph Alpha page's font wrapper, so it sets the page font itself (1 Jan) */
+.nu{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,system-ui,sans-serif}
 .nu-a{display:grid;grid-template-columns:minmax(0,1fr) 520px;min-height:368px;margin:0 -40px;color:#121212;text-decoration:none}
 .nu-a:focus-visible{outline:3px solid #2B4BFF;outline-offset:-3px}
 .nu-v{position:relative;overflow:hidden;height:368px;order:2}.nu-v>img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}.nu-v>img.ct{object-fit:contain}
