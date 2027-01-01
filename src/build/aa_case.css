@@ -19,3 +19,5 @@
  [style*="padding:32px 40px 40px"]:not(:where(.aav *)){padding:24px 16px 28px!important}
  [style*="padding:64px 40px"]:not(:where(.aav *)){padding:48px 16px!important}
 }
+/* Impact board (I8): the design measures boxes border-box, like the handoff (1 Jan) */
+[data-sc="1184x600"] *{box-sizing:border-box}
