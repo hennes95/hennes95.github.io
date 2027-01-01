@@ -162,7 +162,7 @@ def check_gate(ctx, base):
     pg = ctx.new_page(viewport={'width': 1024, 'height': 900})
     pg.goto(base + '/aleph-alpha/', wait_until='networkidle')
     pg.fill('#pw', pw); pg.click('button[type=submit]')
-    try: pg.wait_for_function('() => !document.getElementById("pw") && document.querySelector("header") && /Next up/.test(document.body.textContent)', timeout=20000)
+    try: pg.wait_for_function('() => !document.getElementById("pw") && document.querySelector("header") && /Next up|Explore more projects/.test(document.body.textContent)', timeout=20000)
     except Exception: fail(w, 'the right password does not unlock the case')
     pg.close()
 
