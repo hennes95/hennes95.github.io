@@ -200,7 +200,7 @@ html.kdon [style*="solid #E5E5E2"]:not(.tp *),html.kdon [style*="solid #E5E5E2"]
 /* rule (29 Dec): all text wraps 'pretty'; it is inherited, so this covers every element without its own setting */
 html{text-wrap:pretty}
 /* centred section headings balance their lines instead (1 Jan): pretty fills the first line and leaves a short second one */
-[style*="text-align:center"] h2,[style*="text-align: center"] h2,h2[style*="text-align:center"],h2[style*="margin:16px auto"],.nu-hd h2{text-wrap:balance!important}
+[style*="text-align:center"] :is(h1,h2),[style*="text-align: center"] :is(h1,h2),:is(h1,h2)[style*="text-align:center"],h2[style*="margin:16px auto"],.nu-hd h2{text-wrap:balance!important}
 /* iOS: no text autosizing. Visuals scaled with zoom (home cards, note stages) would otherwise get their small text enlarged and wrapped */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* one italic serif everywhere (19 Dec): New York switches to its thin display cut from ~60px up, so large italics
