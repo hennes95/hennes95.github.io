@@ -188,7 +188,9 @@ header{box-shadow:inset 0 1px 0 var(--seam,#E5E5E2)}
 #abar{display:none}.mnav-btn,#mnav{display:none}
 @media (max-width:760px){
  #abar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#F6F6F3;border-top:1px solid #E5E5E2;transform:translateY(0);transition:transform .35s cubic-bezier(.2,.8,.2,1),background-color .4s,border-color .4s}
- #abar.hide{transform:translateY(100%)}
+ #abar.hide{transform:translateY(100%);background-color:transparent!important;border-color:transparent!important}
+ /* a hidden bar must not tint the browser's bottom bar (2 Jan): iOS Safari/Arc sample fixed elements at the bottom edge, so it turns see-through once it has slid away */
+ #abar.hide .ab-in{visibility:hidden;transition:visibility 0s .35s}
  #abar .ab-in,#abar .ab-s,#abar .ab-main{transition:background-color .4s,color .4s,border-color .4s}
  #abar .ab-in{margin:0;height:calc(56px + env(safe-area-inset-bottom));display:flex;align-items:stretch}
  #abar .ab-s{width:64px;display:flex;align-items:center;justify-content:center;padding-bottom:env(safe-area-inset-bottom);box-sizing:border-box;border-right:1px solid #E5E5E2;color:#121212}
