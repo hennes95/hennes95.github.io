@@ -24,7 +24,7 @@ import os, re, sys, threading, functools, http.server, socketserver, urllib.pars
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 WIDTHS = (1440, 1024, 390)
-PAGES = [('home', '/'), ('aliado', '/aliado/'), ('knowunity', '/knowunity/')]
+PAGES = [('home', '/'), ('aliado', '/aliado/'), ('knowunity', '/knowunity/'), ('rewind', '/rewind/')]
 AA_PLAIN = os.environ.get('AA_PLAIN')
 AA_PLAIN_URL = '/aleph-alpha/__plain__.html'  # served from AA_PLAIN, so '../' paths resolve like the real page
 fails, notes = [], []
@@ -35,7 +35,7 @@ def fail(where, msg): fails.append(f'{where}: {msg}')
 
 # ---------- static: two class attributes on one element
 def static_checks():
-    files = ['index.html', 'aliado/index.html', 'knowunity/index.html']
+    files = ['index.html', 'aliado/index.html', 'knowunity/index.html', 'rewind/index.html']
     srcs = [(f, open(os.path.join(ROOT, f)).read()) for f in files]
     if AA_PLAIN and os.path.exists(AA_PLAIN): srcs.append(('aleph-alpha (readable)', open(AA_PLAIN).read()))
     for name, s in srcs:

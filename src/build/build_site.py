@@ -304,6 +304,13 @@ os.makedirs(OUT+'knowunity',exist_ok=True)
 html=page(title,helmet,body,kmount,'../',CASE_M+KN_M,abar('All work','../#work'),KN_JS)
 open(OUT+'knowunity/index.html','w').write(html); print('knowunity',len(html))
 
+# ---------------- Rewind case (2 Jan 2027): board RW9 inside Aliado's header, "Next up" and footer (see make_rw.py); no parallax (data-nopx)
+import sys as _sys0; _sys0.path.insert(0, GEN); import make_rw
+title,helmet,body=make_rw.assemble(ROOT)
+os.makedirs(OUT+'rewind',exist_ok=True)
+html=page(title,helmet,body,mount,'../',CASE_M,abar('All work','../#work'))
+open(OUT+'rewind/index.html','w').write(html); print('rewind',len(html))
+
 # ---------------- Landing
 title,helmet,body,js=split(PF+'MainV12.dc.html')
 body=body.replace('href="AliadoCaseV12.dc.html"','href="aliado/"').replace('<header style="--fg:{{ hFg }};','<header style="--hbg:{{ hBg }};--fg:{{ hFg }};',1)
@@ -327,7 +334,7 @@ html=f'''<!doctype html>
 <script src="js/pt.js"></script>
 <div id="dc-root">{fix_blobs(body,'')}</div>
 {abar('See the work','#work')}
-<script>window.ABAR_BG=['#contact','#dc-root .low'];window.ABAR_ZONES=[['#work','See the work','#work'],['#work-al','Explore Aliado','aliado/'],['#now','Get in touch','#contact'],['#voices','Get in touch','#contact'],['#about','Get in touch','#contact'],['#contact','Write me an email','mailto:hannes@designspace.studio']];</script>\n<script src="js/dc-lite.js"></script>
+<script>window.ABAR_BG=['#contact','#dc-root .low'];window.ABAR_ZONES=[['#work','See the work','#work'],['#work-al','Explore Aliado','aliado/'],['#approach','Get in touch','#contact'],['#voices','Get in touch','#contact'],['#about','Get in touch','#contact'],['#contact','Write me an email','mailto:hannes@designspace.studio']];</script>\n<script src="js/dc-lite.js"></script>
 <script src="js/hs.js"></script>
 <script src="js/tilefix.js"></script>
 <script src="js/hdr.js"></script>
@@ -354,7 +361,7 @@ def _solid(t):
     t = t.replace(keep, '@@KEEP@@')
     t = t.replace('rgba(0,0,0,.1)', SEAM).replace('#DDDDDA', SEAM)
     return t.replace('@@KEEP@@', keep)
-for _f in ('index.html', 'aliado/index.html', 'knowunity/index.html'):
+for _f in ('index.html', 'aliado/index.html', 'knowunity/index.html', 'rewind/index.html'):
     _p = OUT + _f; _t = open(_p).read(); open(_p, 'w').write(_solid(_t))
 print('seams solid')
 
@@ -418,7 +425,7 @@ NEXT_UP = {
                    '5764e983a9a646b44b9b806ce8a543e2.jpg', '', False),
     '../aleph-alpha/': ('../aleph-alpha/', 'Aleph Alpha', 'Built a tool 0→1 for AI engineers to prototype, evaluate and monitor their workflows',
                         'b83d9400a0cbde3e754ab23d8d2add65.webp', '#0E0E10', True),
-    '../': ('../#now', 'Design Space', 'How building one app a week taught me to leverage AI for my work',
+    '../': ('../rewind/', 'Rewind', 'How building one app a week taught me to leverage AI for my work',  # Aliado -> Rewind (2 Jan: the case page replaces home's #now)
             'ca895a1ec88c6787625a0a94fb574942.webp', '#050505', False),
 }
 NU_CSS = """
@@ -480,7 +487,7 @@ def case_post(h):
     h = h.replace('class="pstep tp kg" style="margin:0 -40px;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#33342F;height:540px"', 'class="fl pstep tp kg" style="margin:0 -40px;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#33342F;height:540px;border-top:1px solid #E5E5E2;border-bottom:1px solid #E5E5E2"')
     print('fading dividers', k)
     return next_up(h)
-for _f in ('aliado/index.html', 'knowunity/index.html'):
+for _f in ('aliado/index.html', 'knowunity/index.html', 'rewind/index.html'):
     _p = OUT + _f; _t = case_post(open(_p).read()); open(_p, 'w').write(_t)
 
 # ---------------- Aleph Alpha case (18 Dec): built from a private source, published only encrypted (see make_aa.py)
