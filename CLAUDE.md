@@ -36,6 +36,8 @@ Instructions for Claude (Claude Code or a claude.ai chat) when working on this r
 ## Where each case's source lives (since 18 Dec)
 
 - **Aliado:** `src/pages/AliadoCaseV12c.dc.html` in this repo.
+- **Rewind (2 Jan 2027):** canvas board RW9, copied to `src/build/rewind-canvas/RW9.html`, wrapped in Aliado's header, next up and footer by `make_rw.py`. Edit RW9.html for content; the page has no parallax (every section `data-nopx`).
+- **Home (2 Jan 2027):** `src/pages/MainV12.dc.html`, with the H12/H12-M2 redesign ported in. The old homepage is the git tag `pre-2027-redesign`.
 - **Knowunity:** `src/build/knowunity-canvas/W9.html` + `W11.html` (a canvas export), turned into `src/pages/KnowunityCase.dc.html` by `make_kn.py`. Edits made since the export are patches in `make_kn.py`; make new edits there too, not in the generated page.
 - **Aleph Alpha (NDA):** the readable source is *not* in the repo. Master copy: iCloud `Portfolio Fall 26/aleph-alpha-source/` (`AlephAlphaCase.board.html`, `assets/`, `password.txt`). Build with `AA_SRC="<that folder>" python3 src/build/build_site.py`; only the encrypted page is committed. Without `AA_SRC` (e.g. a cloud session with no iCloud) the build keeps the last encrypted page, so Aleph Alpha can only be changed from the Mac. Never print the password or commit anything from that folder.
 - Until 18 Dec, Knowunity and Aleph Alpha were edited on the portfolio canvas (boards W9 and `AA12-Portfolio-Wire-Merged`) and synced into the site. From now on **the repo (plus the iCloud Aleph Alpha folder) is the source**. The canvas is for new explorations only; don't sync boards into the site again unless Hannes asks.

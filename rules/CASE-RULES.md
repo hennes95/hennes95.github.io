@@ -10,7 +10,7 @@ Every case page (Aliado, Knowunity, next Aleph Alpha) follows these rules. Aliad
 
 ## Page structure (copy from Aliado)
 - Header and `#contact` footer are copied from the Aliado source. Never rebuild them.
-- "Next up" (31 Dec, canvas E8): built by `next_up()` in `build_site.py` for every case page. Above it a centred section heading "Explore more projects" (the "The solution" heading style, 160px above and 80px below; 72/40 on phones). Then a full-width row between the rails, with a line above and below: label "<project>", the project title (44/50; 24/30 on phones) and an arrow on the left, the project's picture (520×368) on the right, on top on phones; a 160px gap (72 on phones) before the footer. Targets: Knowunity → Aleph Alpha, Aleph Alpha → Knowunity, Aliado → Rewind (home `#now`) (1 Jan).
+- "Next up" (31 Dec, canvas E8): built by `next_up()` in `build_site.py` for every case page. Above it a centred section heading "Explore more projects" (the "The solution" heading style, 160px above and 80px below; 72/40 on phones). Then a full-width row between the rails, with a line above and below: label "<project>", the project title (44/50; 24/30 on phones) and an arrow on the left, the project's picture (520×368) on the right, on top on phones; a 160px gap (72 on phones) before the footer. Targets: Knowunity → Aleph Alpha, Aleph Alpha → Knowunity, Aliado → Rewind (`rewind/`, 2 Jan), Rewind → Knowunity (2 Jan).
 - Content column: `max-width:1184px`, side padding 40px, 1px rails `rgba(0,0,0,.1)` left and right.
 - Full-bleed blocks use `margin:0 -40px` so they sit between the rails.
 - Section padding: 160px top and bottom on desktop (72px on phones). Process blocks: 2-column grids 540px tall, with 1px gaps as dividers.
